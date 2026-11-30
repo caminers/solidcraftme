@@ -1,0 +1,64 @@
+{
+  "archive_sha256": "071dddd5f91184cc21bf1b2f4f84f9e6a12592e31774a3ad806ae1e8006c7011",
+  "capture_guards": {
+    "binary_plugin_refused_without_losing_data": true,
+    "invalid_tolerance_refused": true,
+    "scope": "request_captured_in_memory_no_service",
+    "surface_sha256": "0f10827125330f1896367b56a48a14bce29b4f8c79cbbbae967c877b748c8904",
+    "tessellation": {
+      "certified_cad_error_bound": false,
+      "mode": "experimental_explicit_tolerance",
+      "tolerance_mm": 0.00025,
+      "weld": "host_size_scaled"
+    }
+  },
+  "current_host_native_codec_qualified": false,
+  "desktop_fallback_cpu_rhs": 41,
+  "desktop_gpu_cpu_rhs": 0,
+  "desktop_gpu_rhs": 41,
+  "fixture": {
+    "host_commit": "7591b9ff4822093d2040529072602266506ccfd0",
+    "scope": "synthetic fixture recaptured by current host; not native-codec qualification",
+    "source_format": "solidcraft/77",
+    "source_sha256": "a2c4390a2d6add5af20c249fa8d9e5075d81149f7317784896d456534ed438c8",
+    "study_preserved": true
+  },
+  "full_upstream_ci": "failed at the two existing capture-geometry sites; later CI stages are not implied green",
+  "host_commit": "7591b9ff4822093d2040529072602266506ccfd0",
+  "host_version": "0.53.0",
+  "known_geometry_sites": [
+    "crates/io/src/gendesign_capture.rs:face_selector",
+    "crates/io/src/gendesign_capture.rs:tagged_surface"
+  ],
+  "limitations": [
+    "current native geometry codec not requalified",
+    "synthetic numerical and integration tests; no new material, strength or physical print qualification",
+    "retained captures and revision chains not retagged",
+    "two existing capture-geometry functions remain outside the kernel; no ledger waiver"
+  ],
+  "native_codec_commit": "506f79c0922c1c25d0b3159f2b42485a1f2bccdb",
+  "native_codec_format": "solidcraft/42",
+  "passed_checks": [
+    "native desktop/CLI/workflow builds",
+    "selected host and project all-target Clippy -D warnings",
+    "wasm engine/UI compile with existing warnings",
+    "locale and command labels",
+    "headless capture, mock solve, exact export, import undo/redo, study reopen and reconnect",
+    "ten CUDA service generation/cancel/checkpoint/backend-identity/resume checks",
+    "desktop CUDA generation and import",
+    "desktop missing-worker CPU fallback and import",
+    "all 22 shared crates build/test independently",
+    "package boundaries and dependency layers",
+    "project/host formatting",
+    "fresh archive install; wrong-archive, tamper, symlink and no-clobber controls",
+    "offline resolution of both workspaces within checkout"
+  ],
+  "previous_fork_main": "c5cd9b095de7c65bd0f57200d0a1a8610c68d904",
+  "project_tests": {
+    "fixture_run_repeats_three_related_tests": true,
+    "ignored": 5,
+    "passed_unique": 403
+  },
+  "status": "reconciled_with_known_ci_debt",
+  "upstream_commits_integrated": 789
+}

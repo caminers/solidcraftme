@@ -4,8 +4,8 @@ import argparse,hashlib,json,os,subprocess,tarfile,tempfile
 from pathlib import Path
 import gendesign_source
 ROOT=Path(__file__).resolve().parents[1]
-REV='6e3ea97fc74c3caf3219e1b2b412b94b98b40363'
-ARCHIVE_SHA256='35f84ccb2626ca3b3fe6c5aa90a3b4c5bd51445d91c13470c4ad1dbb03b8dfe6'
+REV='7591b9ff4822093d2040529072602266506ccfd0'
+ARCHIVE_SHA256='071dddd5f91184cc21bf1b2f4f84f9e6a12592e31774a3ad806ae1e8006c7011'
 PATCH=ROOT/'integrations/solidcraft/stage-1.patch'
 RECEIPT=ROOT/'integrations/solidcraft/receipt.json'
 sha=lambda data:hashlib.sha256(data).hexdigest()

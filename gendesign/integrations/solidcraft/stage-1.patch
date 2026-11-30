@@ -333,7 +333,7 @@
  # the window's id, and the window manager request winit doesn't send (MIT OR Apache-2.0; both
 --- a/apps/solidcraft/src/main.rs
 +++ b/apps/solidcraft/src/main.rs
-@@ -1714,6 +1714,8 @@
+@@ -1757,6 +1757,8 @@
          solidcraft_3dx_client::stop();
      }
  }
@@ -342,7 +342,7 @@
  
  /// Ends the process with the CLI's status.
  ///
-@@ -1740,6 +1742,7 @@
+@@ -1783,6 +1785,7 @@
      // it has no window to lose and no design to restore.
      #[cfg(unix)]
      if solidcraft_cli::invoked_as_cli() {
@@ -350,7 +350,7 @@
          cli_exit(solidcraft_cli::run());
      }
      // macOS: the helper that starts the app again after a crash; it never shows anything.
-@@ -1753,6 +1756,8 @@
+@@ -1796,6 +1799,8 @@
      watchdog::supervise();
      // A start after a crash: open what the crashed run had open.
      let restart = watchdog::claim().flatten();
@@ -359,7 +359,7 @@
      #[cfg(target_os = "macos")]
      objc2_foundation::NSProcessInfo::processInfo().setProcessName(objc2_foundation::ns_string!("SolidCraft"));
      mark("main");
-@@ -2129,7 +2134,7 @@
+@@ -2172,7 +2177,7 @@
      #[cfg(all(unix, not(target_os = "macos")))]
      let mut options = options;
      #[cfg(all(unix, not(target_os = "macos")))]
@@ -368,7 +368,7 @@
          // SOLIDCRAFT_WAYLAND wins over Preferences › Graphics › Window system (#3083).
          let environment = solidcraft_engine::geom::env::var("WAYLAND");
          let preference = window_system_preference();
-@@ -2141,12 +2146,31 @@
+@@ -2184,12 +2189,31 @@
              std::env::var("XDG_CURRENT_DESKTOP").ok().as_deref(),
              wayland_override,
          );
@@ -477,7 +477,7 @@
  solidcraft-sketch = { workspace = true }
 --- a/crates/doc/src/document.rs
 +++ b/crates/doc/src/document.rs
-@@ -5559,6 +5559,11 @@
+@@ -5578,6 +5578,11 @@
      /// this build couldn't read and keeps for the next save ([`crate::newer_file`]).
      #[serde(skip)]
      pub newer_file: Option<std::sync::Arc<crate::newer_file::NewerFile>>,
@@ -489,7 +489,7 @@
      /// Named image intent and immutable embedded HDR sources. Active jobs and device state are not saved.
      #[serde(default, skip_serializing_if = "crate::render_settings::RenderSettings::is_empty")]
      pub render: std::sync::Arc<crate::render_settings::RenderSettings>,
-@@ -6031,6 +6036,8 @@
+@@ -6050,6 +6055,8 @@
          Document {
              load_warnings: Vec::new(),
              newer_file: None,
@@ -500,7 +500,7 @@
              format_pending: crate::format::pending_names(),
 --- a/crates/doc/src/format.rs
 +++ b/crates/doc/src/format.rs
-@@ -3769,6 +3769,96 @@
+@@ -3770,6 +3770,96 @@
          }
      }
  
@@ -794,7 +794,7 @@
  pub use body_transfer::valid_transfer_matrix;
 --- a/crates/doc/src/placement_reuse.rs
 +++ b/crates/doc/src/placement_reuse.rs
-@@ -749,6 +749,8 @@
+@@ -751,6 +751,8 @@
          load_warnings: _,
          newer_file: _,
          render,
@@ -803,7 +803,7 @@
          format,
          format_pending,
          name,
-@@ -805,6 +807,7 @@
+@@ -807,6 +809,7 @@
          welds: _,
      } = a;
      (Arc::ptr_eq(render, &b.render) || *render == b.render)
@@ -840,7 +840,7 @@
  mod board_import;
  mod board_layers;
  mod bom;
-@@ -333,6 +334,7 @@
+@@ -335,6 +336,7 @@
  pub mod sketch_selection;
  mod sketch_store;
  mod socket_reach;
@@ -848,7 +848,7 @@
  mod surface;
  mod surface_analysis;
  mod surface_boundary;
-@@ -734,6 +736,8 @@
+@@ -758,6 +760,8 @@
      v.extend(board_import::COMMANDS.iter());
      v.extend(print_face::COMMANDS.iter());
      v.extend(metadata::COMMANDS.iter());
@@ -864,10 +864,10 @@
  pub mod agent_setup;
  pub mod agent_tools;
 +pub mod analysis_study;
+ pub mod batch_failing;
  pub mod batch_params;
  pub mod batch_preflight;
- pub mod browser_find;
-@@ -62,6 +63,7 @@
+@@ -63,6 +64,7 @@
  pub mod snap;
  pub mod status_details;
  pub mod status_items;
@@ -875,7 +875,7 @@
  pub mod thumbnail;
  pub mod timing;
  pub mod title_block_text;
-@@ -922,6 +924,7 @@
+@@ -925,6 +927,7 @@
  pub struct Session {
      /// Active Forms draft. Idle sessions and their UI snapshots only reserve a pointer.
      pub forms_prototype: Option<Box<forms_prototype::Form>>,
@@ -883,7 +883,7 @@
      pub doc: Arc<Document>,
      pub model: Model,
      pub undo: Vec<Snapshot>,
-@@ -1749,6 +1752,7 @@
+@@ -1758,6 +1761,7 @@
              visibility,
              camera: None,
              render_viewport: None,
@@ -891,7 +891,7 @@
              render_jobs: Default::default(),
              dimension_values: Default::default(),
              drawing_scenes: Default::default(),
-@@ -3639,6 +3643,7 @@
+@@ -3650,6 +3654,7 @@
          }
          // The command, the evaluation it causes and the refresh after it: one profiler span.
          let _span = solidcraft_profile::span("command", spec.id);
@@ -899,7 +899,7 @@
          let host_viewport = self.render_viewport.clone();
          let model_focus = self.model_focus;
          let host_jobs = self.render_jobs.host.clone();
-@@ -3810,6 +3815,9 @@
+@@ -3830,6 +3835,9 @@
          };
          // New/open/recover can replace the Session. Device ownership belongs to the host,
          // so its capability metadata survives those document lifecycle commands.
@@ -909,7 +909,7 @@
          self.render_viewport = host_viewport;
          // Which workspace undoes what is the host's too, whichever design is open.
          self.model_focus = model_focus;
-@@ -4372,6 +4380,7 @@
+@@ -4399,6 +4407,7 @@
              visibility: self.visibility.clone(),
              camera: self.camera,
              render_viewport: self.render_viewport.clone(),
@@ -917,7 +917,7 @@
              render_jobs: self.render_jobs.scratch(),
              // The open drawing's lines are the sheet page's: a copy for an export takes them
              // (`scratch_as_shown`), the many others never read them.
-@@ -5489,6 +5498,8 @@
+@@ -5533,6 +5542,8 @@
      let Document {
          load_warnings: _,
          newer_file: _,
@@ -926,7 +926,7 @@
          render,
          format,
          format_pending,
-@@ -5539,6 +5550,8 @@
+@@ -5583,6 +5594,8 @@
      } = a;
      *plugin_data == b.plugin_data
          && *linked_bodies_left_out == b.linked_bodies_left_out
@@ -957,7 +957,7 @@
  mod gerber_set;
 --- a/crates/kernel/src/body.rs
 +++ b/crates/kernel/src/body.rs
-@@ -576,6 +576,16 @@
+@@ -583,6 +583,16 @@
      pub length: f64,
  }
  
@@ -974,7 +974,7 @@
  /// A B-rep face.
  #[derive(Clone, Debug, Serialize)]
  pub struct FaceInfo {
-@@ -1311,6 +1321,55 @@
+@@ -1346,6 +1356,55 @@
              | FaceSource::ShellPlanar { plane, .. } => Some(*plane),
              FaceSource::Imported { .. } => self.planar_face(index),
          }
@@ -1030,7 +1030,7 @@
      }
  
      /// Exact current planar surface for an explicitly fixed snapshot, without source lineage: the
-@@ -3506,3 +3565,34 @@
+@@ -3632,3 +3691,34 @@
  fn members_closest(c: solidcore_ops::measure::MembersClosest) -> solidcraft_kernel_api::MembersClosest {
      solidcraft_kernel_api::MembersClosest { distance: c.distance, from: c.from, to: c.to }
  }
@@ -1067,7 +1067,7 @@
 +}
 --- a/crates/kernel/src/lib.rs
 +++ b/crates/kernel/src/lib.rs
-@@ -259,6 +259,7 @@
+@@ -265,6 +265,7 @@
  pub use body::PointClass;
  pub use body::RayPick;
  pub use body::Refusal;
@@ -1077,7 +1077,7 @@
  pub use body::ShapeLimit;
 --- a/crates/look/icons/design/requested_icons.txt
 +++ b/crates/look/icons/design/requested_icons.txt
-@@ -378,6 +378,7 @@
+@@ -379,6 +379,7 @@
  status_error	false
  status_pin	false
  status_recovery	false
@@ -1106,7 +1106,7 @@
  pub mod gizmo;
  pub mod gpu;
  pub mod help;
-@@ -5109,6 +5111,7 @@
+@@ -5145,6 +5147,7 @@
          if resume_ui::is_long_pause(self.now, frame_time) {
              resume_ui::after_long_pause(ctx);
          }
@@ -1114,7 +1114,7 @@
          frame_watch::begin(self);
          refused_part::next_frame(self, ctx);
          gpu::tick_tessellation(self);
-@@ -5205,6 +5208,7 @@
+@@ -5241,6 +5244,7 @@
          workshop::tick(self, ctx);
          if self.issue_report.draft.is_none() && self.file_picker.is_none() {
              // Files dropped on the theme Import tile are themes (#8226).
@@ -1143,7 +1143,7 @@
          self.viewport.host_windows.get_or_insert_with(Vec::new);
 --- a/crates/ui-egui/src/prefs.rs
 +++ b/crates/ui-egui/src/prefs.rs
-@@ -3699,6 +3699,7 @@
+@@ -3740,6 +3740,7 @@
  }
  
  /// Files dropped on the theme Import tile are themes to import, not designs to open (#8226).
@@ -1195,7 +1195,7 @@
  pub fn raster(h: &mut Harness, textures: &HashMap<TextureId, ColorImage>, out: egui::FullOutput) -> image::RgbaImage {
 --- a/crates/window-gpu/src/runner.rs
 +++ b/crates/window-gpu/src/runner.rs
-@@ -216,8 +216,16 @@
+@@ -224,8 +224,16 @@
              None => run_without_window(ctx, immediate),
          }
      });
@@ -1214,7 +1214,7 @@
      event_loop.run_app(&mut runner)?;
      match runner.error.take() {
          Some(error) => Err(error),
-@@ -595,6 +603,35 @@
+@@ -634,6 +642,35 @@
      drop(ctx.run_ui(raw, |ui| viewport_ui_cb(ui)));
  }
  
@@ -1250,7 +1250,7 @@
  struct Runner<'a> {
      shared: Rc<RefCell<Shared>>,
      /// Made once the main window is up.
-@@ -607,6 +644,7 @@
+@@ -646,6 +683,7 @@
      error: Option<RunError>,
      /// The app's requests for a new device ([`Created::reset`]).
      reset: DeviceReset,
@@ -1258,7 +1258,7 @@
  }
  
  impl Runner<'_> {
-@@ -642,17 +680,16 @@
+@@ -681,17 +719,16 @@
          ctx.request_repaint();
      }
  
@@ -1279,7 +1279,7 @@
          let mut shared = self.shared.borrow_mut();
          if let Some(viewport) = shared.viewports.get_mut(&ViewportId::ROOT)
              && let (Some(window), Some(state)) = (viewport.window.clone(), viewport.state.as_mut())
-@@ -722,7 +759,7 @@
+@@ -761,7 +798,7 @@
          // No borrow is held here: immediate viewports shown by this pass take it.
          let root = ui_cb.is_none();
          if root {
@@ -1288,9 +1288,9 @@
          }
          let close_requested = root && input.viewport().close_requested();
          let output = match &ui_cb {
-@@ -966,6 +1003,89 @@
- 
-     use super::{DueRepaint, due_repaint, paints_without_redraw_request, throttled_repaint_at};
+@@ -1037,6 +1074,89 @@
+         assert_eq!(new_surface(true, true), NewSurface::Drawn);
+     }
  
 +    /// Control requests can wake several logic-only ticks between two real UI passes.
 +    /// Hook input (including the last release) must survive those ticks, in order and once.
@@ -5037,7 +5037,7 @@
 +}
 --- /dev/null
 +++ b/crates/engine/examples/experimental_capture.rs
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,133 @@
 +//! Exercise native capture without a socket; the sink records the request only.
 +use gendesign_contracts::{LoadCase, Objective, Region, RegionRole, Request, Study, VERSION};
 +use serde_json::json;
@@ -5096,6 +5096,16 @@
 +    s.execute("study.create", &json!({"study":study})).map_err(|e| e.to_string())?;
 +    let sink = Arc::new(Sink::default());
 +    s.study.host = Some(sink.clone());
++    let binary_key = "capture-replay/state.bin";
++    s.doc_mut().plugin_data.insert(binary_key.into(), vec![0, 255].into());
++    let refusal = s.execute("study.capture", &json!({})).err().ok_or("binary plugin data was accepted")?.to_string();
++    if !refusal.contains(solidcraft_io::JSON_CANT_CARRY)
++        || !sink.0.lock().map_err(|e| e.to_string())?.is_empty()
++        || s.doc.plugin_data.get(binary_key).map(|p| p.as_bytes()) != Some(&[0, 255][..])
++    {
++        return Err("binary plugin refusal lost data or submitted a request".into());
++    }
++    s.doc_mut().plugin_data.remove(binary_key);
 +    if s.execute("study.capture", &json!({"tessellation_tolerance_mm":0.00001})).is_ok() {
 +        return Err("invalid tolerance accepted".into());
 +    }
@@ -5118,7 +5128,7 @@
 +    .map_err(|e| e.to_string())?;
 +    println!(
 +        "{}",
-+        json!({"surface_sha256":gendesign_contracts::digest(&capture.surface.bytes), "tessellation":capture.face_map["tessellation"], "invalid_tolerance_refused":true, "scope":"request_captured_in_memory_no_service"})
++        json!({"surface_sha256":gendesign_contracts::digest(&capture.surface.bytes), "tessellation":capture.face_map["tessellation"], "invalid_tolerance_refused":true, "binary_plugin_refused_without_losing_data":true, "scope":"request_captured_in_memory_no_service"})
 +    );
 +    Ok(())
 +}

@@ -964,3 +964,76 @@ upstream `a6c5fdd259c099f1fc5dc471fbbfe1d8e34119c8`, **32 commits newer** than t
 validated host. Fork main is still `f35909ecbffee698f6bcdd697cbf756ced701854` before this
 push. The newer upstream commits remain a separate reconciliation; the host pin
 records the validated snapshot rather than claiming the moving main is frozen.
+
+
+## 2026-11-30 — Upstream reconciliation after fork publication
+
+Merged upstream `7591b9ff4822093d2040529072602266506ccfd0` (SolidCraft
+**0.53.0**), 789 commits after the previous validated base `6e3ea97f`, into
+fork main `c5cd9b0` in the isolated checkout. The one conflict in the engine's
+module declarations retains both our `analysis_study` and upstream
+`batch_failing`, in sorted order. Upstream code and the complete `gendesign/`
+workspace are retained. The archive SHA-256 is
+`071dddd5f91184cc21bf1b2f4f84f9e6a12592e31774a3ad806ae1e8006c7011`.
+The archive pins, host pin, patch, host lockfile and receipt are updated together.
+The merged lockfile retains upstream package resolutions except the integration's
+already-required UUID resolution; the existing five host package differences are
+integration dependencies, not a replacement of upstream's lockfile.
+
+Both old and new hosts write **`solidcraft/77`**, but the migrations differ.
+Disabled placements and sketch-line symmetry are folded; Voronoi grid and
+extend-to-face picks are new pending changes. The previous `/77` fixture was
+actually reopened and recaptured by the new compiled host, preserving its study
+and material card. Its new source SHA-256 is
+`a2c4390a2d6add5af20c249fa8d9e5075d81149f7317784896d456534ed438c8`.
+The fixture README now describes this capture, replacing its stale `/76` account.
+The old capture is preserved at `.work/reconcile-20261130/analysis-capture-before.json`.
+No retained scientific capture or revision chain was retagged.
+
+`SUPPORTED_HOST_COMMIT` stays at **`506f79c0`**, qualified only for
+`solidcraft/42`. The existing guard rejects `/77` even with rebound provenance.
+Current native preparation remains unqualified. A separate read-only audit found
+no unfinished retained dependency: the live catalog has zero jobs, research jobs,
+generation jobs, analysis requests and queued analysis; retained level-five work
+is completed/exported or terminal with resource-limit refusals. Previous source,
+archives, runtimes and historical evidence remain available locally.
+
+The native desktop, CLI and workflow builds pass. The existing capture example
+now additionally proves that binary plugin data is refused without submitting a
+request or losing its bytes; tolerance refusal and capture provenance checks also
+pass. Headless capture, mock solve, exact export, save/reopen, import undo/redo and
+reconnection pass against the freshly built packaged service. `test-host.py` now
+accepts `--service` so the replay uses that exact executable without relying on an
+older debug build.
+
+The project suite passes 379 tests plus all 24 tests deferred until recapture;
+five tests are ignored. The fixture run also repeats three related passing tests.
+Project all-target Clippy passes with warnings denied. The rebuilt local CUDA
+runtime passes all ten service generation/cancellation/checkpoint/identity/resume
+checks. Both native desktop flows pass: 41 GPU solves with no CPU fallback, and
+41 CPU solves with the missing-worker fallback warning. Selection, undo/redo,
+save/reopen, small-window controls and outcome import pass. Screenshots were
+reviewed. These are synthetic numerical and integration checks, not new material,
+strength, physical-print or native-codec qualification.
+
+Evidence is under `outputs/upstream-sync/reconcile-20261130/`, including
+`initial-upstream.json`, `lockfile-audit.json`, `fixture-recapture.json`,
+`capture-guards.json`, `headless/`, both project-test logs, `service-cuda.json`,
+and desktop `gpu-ui/` and `fallback-ui/` receipts.
+
+Selected host all-target Clippy (desktop, CLI, engine, IO, UI and service-client
+crates) passes with warnings denied. The wasm engine/UI compile check passes
+with existing unused/dead-code warnings. Locale and command-label checks pass;
+partial catalogs remain incomplete. No warning-free wasm build or translation
+completion is claimed.
+
+The required `cargo xtask ci --base origin/main` run passes formatting, assets,
+licences, lists, skills, dependency layers, package boundaries and independent
+build/tests of all 22 shared crates. UI containers and mesh-decision checks pass.
+It then fails at the same two integration geometry sites in
+`crates/io/src/gendesign_capture.rs`: `face_selector` and `tagged_surface`.
+The guard and ledger are unchanged. Full upstream CI is **not green**, and later
+CI stages are not implied by this run. Selected native Clippy and wasm checks
+were completed separately as recorded above. Both workspaces resolve offline;
+all 72 local host packages and seven project packages stay inside the fresh
+checkout. Fresh-install tamper, symlink and no-clobber checks pass.

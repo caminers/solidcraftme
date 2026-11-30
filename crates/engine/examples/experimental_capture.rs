@@ -56,6 +56,16 @@ fn run() -> Result<(), String> {
     s.execute("study.create", &json!({"study":study})).map_err(|e| e.to_string())?;
     let sink = Arc::new(Sink::default());
     s.study.host = Some(sink.clone());
+    let binary_key = "capture-replay/state.bin";
+    s.doc_mut().plugin_data.insert(binary_key.into(), vec![0, 255].into());
+    let refusal = s.execute("study.capture", &json!({})).err().ok_or("binary plugin data was accepted")?.to_string();
+    if !refusal.contains(solidcraft_io::JSON_CANT_CARRY)
+        || !sink.0.lock().map_err(|e| e.to_string())?.is_empty()
+        || s.doc.plugin_data.get(binary_key).map(|p| p.as_bytes()) != Some(&[0, 255][..])
+    {
+        return Err("binary plugin refusal lost data or submitted a request".into());
+    }
+    s.doc_mut().plugin_data.remove(binary_key);
     if s.execute("study.capture", &json!({"tessellation_tolerance_mm":0.00001})).is_ok() {
         return Err("invalid tolerance accepted".into());
     }
@@ -78,7 +88,7 @@ fn run() -> Result<(), String> {
     .map_err(|e| e.to_string())?;
     println!(
         "{}",
-        json!({"surface_sha256":gendesign_contracts::digest(&capture.surface.bytes), "tessellation":capture.face_map["tessellation"], "invalid_tolerance_refused":true, "scope":"request_captured_in_memory_no_service"})
+        json!({"surface_sha256":gendesign_contracts::digest(&capture.surface.bytes), "tessellation":capture.face_map["tessellation"], "invalid_tolerance_refused":true, "binary_plugin_refused_without_losing_data":true, "scope":"request_captured_in_memory_no_service"})
     );
     Ok(())
 }
