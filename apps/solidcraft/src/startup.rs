@@ -46,6 +46,25 @@ pub fn settings_directory(override_path: Option<&std::ffi::OsStr>, default: Opti
     }
 }
 
+/// Refuse missing keyboard libraries before winit uses its panic-on-missing handles.
+/// Missing X11 support may use an available Wayland session only when X11 was not selected.
+/// The return value requests Wayland alone, preventing winit from falling back to broken X11.
+#[cfg(all(unix, not(target_os = "macos")))]
+pub fn require_keyboard_libraries(base_available: bool, x11_available: bool, x11_selected: bool, wayland_available: bool) -> Result<bool, String> {
+    if !base_available {
+        return Err(
+            "The keyboard library libxkbcommon is unavailable. Install your system's libxkbcommon runtime package before starting SolidCraft.".into(),
+        );
+    }
+    if x11_available {
+        return Ok(false);
+    }
+    if x11_selected || !wayland_available {
+        return Err("The X11 keyboard library libxkbcommon-x11 is unavailable. Install your system's libxkbcommon-x11 runtime package, or choose an available Wayland session.".into());
+    }
+    Ok(true)
+}
+
 /// Whether an environment value switches something on.
 pub fn env_on(v: Option<&str>) -> bool {
     v.map(str::trim).is_some_and(|v| !v.is_empty() && v != "0" && !v.eq_ignore_ascii_case("false"))
@@ -789,6 +808,31 @@ mod tests {
         assert_eq!(open_url_argument(args(&["--control", "1234", "part.sc"])), None);
         // The crafted text is refused by the link parser, so nothing is looked up.
         assert!(solidcraft_ui_egui::workshop::link::parse(crafted).is_none());
+    }
+
+    #[cfg(all(unix, not(target_os = "macos")))]
+    #[test]
+    fn missing_keyboard_libraries_refuse_startup_without_changing_a_selected_backend() {
+        for x11_available in [false, true] {
+            for x11_selected in [false, true] {
+                for wayland_available in [false, true] {
+                    assert!(
+                        super::require_keyboard_libraries(false, x11_available, x11_selected, wayland_available)
+                            .unwrap_err()
+                            .contains("libxkbcommon")
+                    );
+                    if x11_available {
+                        assert!(!super::require_keyboard_libraries(true, true, x11_selected, wayland_available).unwrap());
+                    } else if x11_selected || !wayland_available {
+                        assert!(
+                            super::require_keyboard_libraries(true, false, x11_selected, wayland_available).unwrap_err().contains("libxkbcommon-x11")
+                        );
+                    } else {
+                        assert!(super::require_keyboard_libraries(true, false, false, true).unwrap());
+                    }
+                }
+            }
+        }
     }
 
     use super::*;

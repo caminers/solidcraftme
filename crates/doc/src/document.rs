@@ -5559,6 +5559,11 @@ pub struct Document {
     /// this build couldn't read and keeps for the next save ([`crate::newer_file`]).
     #[serde(skip)]
     pub newer_file: Option<std::sync::Arc<crate::newer_file::NewerFile>>,
+    /// Exact selected external numerical run; no result fields or applicability claims.
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::analysis_selection::read")]
+    pub gendesign_analysis: Option<gendesign_contracts::analysis_selection::AnalysisSelection>,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::generative_study::read")]
+    pub gendesign_study: Option<gendesign_contracts::Study>,
     /// Named image intent and immutable embedded HDR sources. Active jobs and device state are not saved.
     #[serde(default, skip_serializing_if = "crate::render_settings::RenderSettings::is_empty")]
     pub render: std::sync::Arc<crate::render_settings::RenderSettings>,
@@ -6031,6 +6036,8 @@ impl Document {
         Document {
             load_warnings: Vec::new(),
             newer_file: None,
+            gendesign_analysis: None,
+            gendesign_study: None,
             render: Default::default(),
             format: default_format(),
             format_pending: crate::format::pending_names(),

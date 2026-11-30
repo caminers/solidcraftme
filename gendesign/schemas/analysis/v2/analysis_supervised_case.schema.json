@@ -1,0 +1,79 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "case_name": {
+      "type": "string"
+    },
+    "generation": {
+      "format": "uint64",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "mesh_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 2,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "supervision": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "verification": {
+      "$ref": "#/$defs/Artifact"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "request_sha256",
+    "case_name",
+    "mesh_sha256",
+    "verification",
+    "supervision"
+  ],
+  "title": "SupervisedCase",
+  "type": "object"
+}

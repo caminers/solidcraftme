@@ -50,6 +50,13 @@
 
 *A Raspberry Pi 4 case from an empty design: a sketch dimensioned with the board's parameters, extrude, fillet, shell, the rim rounded in one pick, an M2.5 standoff patterned on the 58 × 49 mm hole rectangle, port cut-outs, vent slots, "Pi 4" engraved in DejaVu Sans Bold and a PETG material defined in the design, with its mass in Properties, then height 24 → 32 mm in Parameters and it all rebuilds. 6× playback with the idle pauses cut. [Full video](https://github.com/tangency-labs/solidcraft/raw/refs/heads/main/docs/screenshots/demo.mp4), recorded with the [demo script](examples/demo/record_ui.sh).*
 
+## Generative design in this fork
+
+This fork includes the desktop generative-design integration and its Rust service
+in [`gendesign/`](gendesign/README.md). See its build instructions and
+[usage guide](gendesign/docs/stage-1-usage.md) for creating studies and selecting
+the optional NVIDIA CUDA generation solver.
+
 ## Download
 
 - **Windows:** the [installer][windows-msi].

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_frozen",
+  "printer": {
+    "manufacturer": "Creality",
+    "model": "Ender-3 S1 (plain S1; not Pro, not Plus); open frame; bed-slinger (bed moves in Y, gantry moves in X); build volume 220 x 220 x 270 mm",
+    "firmware": null,
+    "machine_calibration": null
+  },
+  "filament": {
+    "manufacturer": null,
+    "material": "PLA",
+    "grade": null,
+    "batch": null,
+    "diameter_mm": null,
+    "drying_and_storage": null
+  },
+  "slicer": {
+    "name": null,
+    "version": null,
+    "effective_profile_sha256": null
+  },
+  "process": {
+    "nozzle_diameter_mm": null,
+    "layer_height_mm": null,
+    "extrusion_width_mm": null,
+    "wall_count": null,
+    "top_bottom_layers": null,
+    "infill_pattern": "rectilinear straight lines (not grid, not gyroid, not concentric)",
+    "infill_fraction": 1.0,
+    "raster_sequence": "alternating +45 / -45 degrees per layer, angles measured from build-plate +X (material axis 1) toward +Y (axis 2); every layer of every coupon, first and last layers included",
+    "nozzle_temperature_c": null,
+    "bed_temperature_c": null,
+    "enclosure_temperature_c": null,
+    "print_speed_mm_s": null,
+    "cooling": null,
+    "other_settings": {
+      "material_frame": "1 = build-plate X, 2 = build-plate Y, 3 = build Z (right-handed); print coordinates are material coordinates",
+      "coupon_zero_wall_modifier": "every coupon carries a modifier volume covering the whole part (coupons/stl/<ID>__zero-wall-modifier.stl) that sets wall/perimeter count = 0 and top/bottom shell layers = 0, so the gauge region (and the rest of the coupon) is 100% +/-45 alternating infill; declared method deviation, no machining",
+      "gauge_region_wall_count": 0,
+      "production_wall_count": null,
+      "enclosure": "none (open frame); ambient temperature and RH logged at the printer for every batch",
+      "infill_line_connection_at_boundaries": null,
+      "gap_fill_thin_wall_ironing": null,
+      "minimum_layer_time_s_and_slowdown": null,
+      "fan_schedule": null,
+      "acceleration_jerk_linear_advance_from_firmware_M503": null,
+      "bed_surface_and_adhesion": null,
+      "z_offset_and_mesh_bed_leveling": null,
+      "brim": "none except on Z-direction coupons, where it touches only the bottom grip zone (value to be frozen)",
+      "label_objects_in_gcode": "required (specimen ID = slicer object name)",
+      "coupon_flat_thickness_rule": "odd number of layers (21 layers at 0.20 mm = 4.2 mm) so the alternating stack is mid-plane symmetric",
+      "layer_time_band_s": null,
+      "freeze_checklist": "PLAN.md section 3"
+    }
+  },
+  "test_conditions": {
+    "temperature_k": null,
+    "relative_humidity_fraction": null,
+    "specimen_age_s": null,
+    "strain_rate_per_s": null,
+    "fixture_and_instrument": null,
+    "uncertainty_method": null
+  },
+  "notes": "Draft for the S2-10 profile 'PLA on Creality Ender-3 S1'. Null means not yet chosen or not yet recorded; nothing here is a measurement. Only the choices the owner has already made are filled in: printer, PLA, +/-45 alternating lines, 100% infill, zero walls in gauge regions via modifiers, and the material frame. Freeze every null field (PLAN.md section 3), save the slicer project and the effective profile, record their SHA-256, and set status to 'frozen' before printing pilot batch P1. After the freeze the same record applies to every coupon orientation and mode; only part placement and orientation may vary."
+}

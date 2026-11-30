@@ -1,0 +1,258 @@
+{
+  "request": {
+    "boundary_evidence": null,
+    "cases": [
+      {
+        "load_case_name": "bending",
+        "name": "bending",
+        "support_case_name": "support"
+      },
+      {
+        "load_case_name": "off_axis",
+        "name": "off_axis",
+        "support_case_name": "support"
+      }
+    ],
+    "conditions": {
+      "load_duration_s": 1.0,
+      "relative_humidity_fraction": null,
+      "schema_version": 1,
+      "strain_rate_per_s": null,
+      "temperature_k": 293.15
+    },
+    "geometry_evidence": null,
+    "input": {
+      "bytes": 1696,
+      "digest": "493e0121b422c8073c433bb5ba94cfc7d69fe16d4db5e47768f00ec33842e980",
+      "media_type": "application/json",
+      "role": "analysis_input"
+    },
+    "material_evidence": null,
+    "material_profile": {
+      "bytes": 579,
+      "digest": "240ac99df051ebc15c473f54e1398c6cc4d3186012beb5c48b688db80a66be33",
+      "media_type": "application/json",
+      "role": "analysis_material_profile"
+    },
+    "material_to_part": [
+      [
+        0.8,
+        -0.6,
+        0
+      ],
+      [
+        0.6,
+        0.8,
+        0
+      ],
+      [
+        0,
+        0,
+        1.0
+      ]
+    ],
+    "mesh_sha256": "29533c95d892b4eae67a2ee9e2c776bfb3cf91888f1d3756064aa8b93c0671c4",
+    "process_sha256": "4d84b2b9960db13bde5cc5d0cf700e2b9f49c4b1480e53c6ce8689d5ab022ed7",
+    "project_id": "268e9f4e-e2e2-4bd6-b955-01f7099813b7",
+    "purpose": "numerical_verification",
+    "request_id": "ad6fbd7c-bd46-4907-943a-f05584ea40ab",
+    "revision_id": "0d943c23-321a-477c-95d4-8d36a59a004d",
+    "revision_sha256": "53085f11d6f6ee0134f662e07e394c0450385c1f2ed5cfe4648496d66afabcc4",
+    "schema_version": 1,
+    "solver": "rust_hex8_v1",
+    "study_id": "f79b10b1-db7d-444a-8fa2-2c7af54a5baa"
+  },
+  "run": {
+    "generation": 1,
+    "project_id": "268e9f4e-e2e2-4bd6-b955-01f7099813b7",
+    "recorded_at_ms": 1793267959272,
+    "request_sha256": "6c549976fd5b1f2b28d1fabfdf72d11d4a59a6792001ae14cb4be560f627f4f5",
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 1,
+    "state": {
+      "evidence": {
+        "bytes": 2002,
+        "digest": "d5b211a43ccaa59e51eac7dffa1053d60dd761db8737c3946aba3907d0427083",
+        "media_type": "application/json",
+        "role": "analysis_result_evidence"
+      },
+      "execution": {
+        "bytes": 791,
+        "digest": "b3ae82bd7bd861559549d5ffa699e9651fd3efaecbd7834222f833c89de95f65",
+        "media_type": "application/json",
+        "role": "analysis_execution_record"
+      },
+      "kind": "completed"
+    },
+    "study_id": "f79b10b1-db7d-444a-8fa2-2c7af54a5baa"
+  },
+  "plan": {
+    "generation": 1,
+    "limits": {
+      "cpu_seconds": 120,
+      "file_bytes": 67108864,
+      "virtual_bytes": 2147483648,
+      "wall_ms": 300000
+    },
+    "project_id": "268e9f4e-e2e2-4bd6-b955-01f7099813b7",
+    "request_sha256": "6c549976fd5b1f2b28d1fabfdf72d11d4a59a6792001ae14cb4be560f627f4f5",
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 1,
+    "work_order": {
+      "bytes": 167,
+      "digest": "f4fa33fba00616b7fa3504fbbb294bb1bcad41c5ea6dbeac6f721d09fc320f85",
+      "media_type": "application/json",
+      "role": "analysis_work_order"
+    },
+    "worker_observation": {
+      "authenticated": false,
+      "bytes": 1624216,
+      "execution_binding": "linux_sealed_memfd",
+      "launcher": {
+        "bytes": 645176,
+        "sha256": "f07a3f991e45f23ab88c19528f0bca020e3a14f96f22b25895401f48015190fa"
+      },
+      "sha256": "14f5f18d49d32f3814e277796b2a1629966f36420220b66f0537e3c5c75b9755",
+      "status": "sealed_elf_snapshot"
+    }
+  },
+  "order": {
+    "generation": 1,
+    "request_sha256": "6c549976fd5b1f2b28d1fabfdf72d11d4a59a6792001ae14cb4be560f627f4f5",
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 1
+  },
+  "evidence": {
+    "cases": [
+      {
+        "case_name": "bending",
+        "displacement": {
+          "bytes": 480,
+          "digest": "79fbfddd2cf55f36ba638dd4cd7f75e60e7b8084a34869a20d98720b27ed86e0",
+          "media_type": "application/json",
+          "role": "analysis_displacement_manifest"
+        },
+        "mesh_sha256": "29533c95d892b4eae67a2ee9e2c776bfb3cf91888f1d3756064aa8b93c0671c4",
+        "numerical_receipt": {
+          "bytes": 618,
+          "digest": "04d012a7890abd09162b38b4b3f36febb029e329a82d59b805983eb6dbc4fdc1",
+          "media_type": "application/json",
+          "role": "analysis_numerical_receipt"
+        },
+        "strain": {
+          "bytes": 487,
+          "digest": "e9fb23d80da16436a35c7ac3ee6b28fa4426b5105b0a009e79ece8f1ab6a4ade",
+          "media_type": "application/json",
+          "role": "analysis_strain_manifest"
+        },
+        "stress": {
+          "bytes": 487,
+          "digest": "f6bf3ce082ad7514ed586f11b782651d64b8c847b397d6ed9219f1ab25f13550",
+          "media_type": "application/json",
+          "role": "analysis_stress_manifest"
+        }
+      },
+      {
+        "case_name": "off_axis",
+        "displacement": {
+          "bytes": 481,
+          "digest": "ff55fe13fa49e58a3675443c6937f4dc511578107884bc980eef190711f10fe7",
+          "media_type": "application/json",
+          "role": "analysis_displacement_manifest"
+        },
+        "mesh_sha256": "29533c95d892b4eae67a2ee9e2c776bfb3cf91888f1d3756064aa8b93c0671c4",
+        "numerical_receipt": {
+          "bytes": 619,
+          "digest": "c9ccd4548137645269224e2de0e7d0c23ca739410ac306874c0bfd36f25acf4c",
+          "media_type": "application/json",
+          "role": "analysis_numerical_receipt"
+        },
+        "strain": {
+          "bytes": 488,
+          "digest": "a6514351dd1a934146adfe059f060f991273471c98167f2069d265fcd77ce268",
+          "media_type": "application/json",
+          "role": "analysis_strain_manifest"
+        },
+        "stress": {
+          "bytes": 488,
+          "digest": "bd9205796a7788dcbd749bb9bbfba5f970be82f8e12e4107ecc9f1e97d0f0e1f",
+          "media_type": "application/json",
+          "role": "analysis_stress_manifest"
+        }
+      }
+    ],
+    "execution": {
+      "bytes": 791,
+      "digest": "b3ae82bd7bd861559549d5ffa699e9651fd3efaecbd7834222f833c89de95f65",
+      "media_type": "application/json",
+      "role": "analysis_execution_record"
+    },
+    "generation": 1,
+    "request": {
+      "bytes": 1300,
+      "digest": "6c549976fd5b1f2b28d1fabfdf72d11d4a59a6792001ae14cb4be560f627f4f5",
+      "media_type": "application/json",
+      "role": "analysis_request"
+    },
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 1
+  },
+  "wrapper": {
+    "case_name": "bending",
+    "generation": 1,
+    "mesh_sha256": "29533c95d892b4eae67a2ee9e2c776bfb3cf91888f1d3756064aa8b93c0671c4",
+    "request_sha256": "6c549976fd5b1f2b28d1fabfdf72d11d4a59a6792001ae14cb4be560f627f4f5",
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 2,
+    "supervision": {
+      "bytes": 832,
+      "digest": "86e59a0dcb2718d5476af84af4f360aa234bb0f50a02597ad31de6ff3cfc3bdb",
+      "media_type": "application/json",
+      "role": "analysis_supervision_receipt"
+    },
+    "verification": {
+      "bytes": 1933,
+      "digest": "2643b999e62a2ecd6b510d8a3a6066d2fa5e6ea89436e3323ddd762b7347b704",
+      "media_type": "application/json",
+      "role": "analysis_numerical_receipt"
+    }
+  },
+  "supervision": {
+    "execution": {
+      "bytes": 791,
+      "digest": "b3ae82bd7bd861559549d5ffa699e9651fd3efaecbd7834222f833c89de95f65",
+      "media_type": "application/json",
+      "role": "analysis_execution_record"
+    },
+    "exit_code": 0,
+    "finished_at_ms": 1793267959252,
+    "generation": 1,
+    "observed_limits": {
+      "cpu_seconds": {
+        "hard": 120,
+        "soft": 120
+      },
+      "file_bytes": {
+        "hard": 67108864,
+        "soft": 67108864
+      },
+      "sampled_at_ms": 1793267958984,
+      "status": "requested_limits_observed_at_sample",
+      "virtual_bytes": {
+        "hard": 2147483648,
+        "soft": 2147483648
+      }
+    },
+    "observed_worker_sha256": "14f5f18d49d32f3814e277796b2a1629966f36420220b66f0537e3c5c75b9755",
+    "output": {
+      "bytes": 521,
+      "digest": "1c96ecf364c1189a6087633987625b5f473e83c92ceab3ca09da0bd518eb0452",
+      "media_type": "application/json",
+      "role": "analysis_worker_output"
+    },
+    "pid": 3385896,
+    "run_id": "2a33dba6-8a9e-4971-94a1-db14221dce01",
+    "schema_version": 1,
+    "started_at_ms": 1793267958982
+  }
+}

@@ -1,0 +1,9 @@
+# Indexed voxel mesh research client
+
+`gendesign research-indexed-voxel-mesh SOCKET PROJECT_ID REVISION_ID OBJECT_ID MAX_SPACING_M NX NY NZ --ack-heuristic-unqualified OUTPUT_JSON` requests the explicitly unqualified indexed mesh and creates a new canonical JSON mesh file. Units are metres; grid dimensions must satisfy the requested maximum spacing. The destination must not already exist.
+
+The client checks request identity, declared dimensions and spacing, mesh digest and bounded structure, and the non-admission and heuristic flags. It reports topology diagnostics, but neither those checks nor the service-supplied surface identities authenticate the source or establish CAD fidelity, boundary transfer or physical material calibration. The mesh is not admitted as an engineering analysis. The experimental indexed candidate bounds have not been proved conservative, and requests may be refused for ambiguous centers or work and mesh limits. The smaller map-based solver cannot necessarily consume an indexed mesh of this size.
+
+The bracket example was exercised through an in-process service ([receipt](../../outputs/stage2-benchmarks/bracket-index-client-lifecycle-20261027.json)); live socket and desktop integration remain unverified. Use the separate boundary and material preparation path before any research solve, and do not treat exploratory results as physical validation.
+
+The SolidCraft command `study.generate_research_indexed_voxel` accepts `path`, `object_id`, `max_spacing_m`, `dimensions`, and `acknowledge_heuristic: true`, with optional `revision_id`. It runs asynchronously and checks the result against the requested project, revision, object, grid and path. Omitting the revision requires a current captured study. The desktop boundary panel also exposes this command with a spacing input and explicit acknowledgement. The desktop build was checked, but no interactive desktop workflow has been verified.

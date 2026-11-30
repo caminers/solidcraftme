@@ -1,0 +1,1271 @@
+{
+  "cxx_compiler": "Ubuntu GCC 14.2.0",
+  "date": "2026-10-26",
+  "experimental_worker_process": {
+    "abrupt_kill_leaves_no_published_manifest": true,
+    "analysis_is_explicitly_unqualified": true,
+    "existing_destination_refused": true,
+    "fields_sha256": "d7096c175283ae9860d35616661b7e4197730c27d37f98be20d7adaaf8c3623e",
+    "passed": true,
+    "publication_integrity": true,
+    "worker_input_sha256": "17b06d38d69b3916df32e8dc3a2d7878f895f5cba5f640338124d7a50a7f6835",
+    "worker_pid": 78
+  },
+  "fixture": "uniform_traction_cantilever_v1",
+  "independent_tetra_comparison": {
+    "fixture": "same 2 mm quartet bracket mesh with synthetic isotropic material; mesher warned about feature matching",
+    "mfem_relative_residual": 1.7106296153999886e-10,
+    "relative_compliance_difference": 3.708144902248023e-14,
+    "relative_displacement_l2_difference": 1.7107744847775591e-12,
+    "relative_max_component_difference": 1.539167520667465e-12,
+    "result": "algebra agrees for same explicitly supplied mesh and loads; this does not qualify the mesh or mapping",
+    "rust_relative_residual": 8.643570680786915e-11
+  },
+  "last_two_relative_changes": {
+    "compliance": 0.01041917476228127,
+    "tip_midpoint_displacement": 0.0104123984761757
+  },
+  "limitations": [
+    "isotropic bending comparison only",
+    "MFEM orthotropic operator not compared",
+    "independent bar comparison pending",
+    "captured CAD self-intersections not checked",
+    "geometry-to-volume-mesh boundary transfer not qualified",
+    "no service integration or physical profile qualification"
+  ],
+  "mfem_archive_sha256": "d5aabe991b8b5569aa26e2b5d4b59ac617ee10ebac3d45fd6ff9c74b2c1a47dd",
+  "mfem_binary_sha256": "82298c4dc42ce45b20ab04c4d5443d55518f12959b09ed11c7d890a3f6b91774",
+  "mfem_example_sha256": "81d950c7c385e21948eec1af5933823f09ecb3811806178080944ba51cdd04dc",
+  "mfem_release": "4.10",
+  "quartet_reference": {
+    "archive_sha256": "cd95679ae8a04bab62524b89420085ca0f42468d481497fbb997958e4ed622d5",
+    "binary_sha256": "8210a6c9a1319a0863f9680c7e26337e6bc619365f6cc34bd77d605ba8a18592",
+    "fine_0.00035_diagnostic": {
+      "analysis_ready": false,
+      "boundary_components": 1,
+      "boundary_faces": 44756,
+      "boundary_nonmanifold_edges": 0,
+      "fixture": "solidcraft_bracket_object_2",
+      "nodes": 82033,
+      "nonmanifold_volume_faces": 0,
+      "nonpositive_tets": 0,
+      "note": "Research diagnostics; no certified boundary map, surface-distance bound, or finite-element qualification",
+      "plane_tolerance_m": 0.0001,
+      "regions": [
+        {
+          "candidate_triangles": 1511,
+          "method": "approximate triangle centroid classification; not certified boundary identity",
+          "name": "support",
+          "relative_area_difference": 0.00021097863115904225,
+          "remeshed_area_m2": 0.00038304049167119965,
+          "remeshed_centroid_m": [
+            0.013560185216028059,
+            -0.05999999502931691,
+            -0.008632742215353302
+          ],
+          "source_area_m2": 0.0003831213220833006,
+          "source_centroid_m": [
+            0.013565548604271106,
+            -0.06,
+            -0.008632059284088453
+          ]
+        },
+        {
+          "candidate_triangles": 9449,
+          "method": "approximate triangle centroid classification; not certified boundary identity",
+          "name": "load",
+          "relative_area_difference": 0.00014268610288525885,
+          "remeshed_area_m2": 0.0023000246330934955,
+          "remeshed_centroid_m": [
+            0.01978240033378821,
+            -0.029998392573166832,
+            -2.018232516125092e-08
+          ],
+          "source_area_m2": 0.0022996964983623253,
+          "source_centroid_m": [
+            0.019781920132267233,
+            -0.030000000000000002,
+            0.0
+          ]
+        }
+      ],
+      "relative_volume_difference": 0.000179273153304349,
+      "surface_euler_characteristic": -2,
+      "tetrahedra": 404466,
+      "tool_log_findings": [
+        "ERROR: No valid path between feature endpoints:"
+      ],
+      "volume_m3": 2.2389471426872347e-05
+    },
+    "license": "ISC, predicates identify public domain; additional dependency/policy audit pending",
+    "limitation": "centroid-based mapping only; no certified source-to-mesh region identity or independent surface-distance qualification",
+    "results": [
+      {
+        "analysis_ready": false,
+        "boundary_components": 1,
+        "boundary_faces": 1570,
+        "boundary_nonmanifold_edges": 0,
+        "fixture": "solidcraft_bracket_object_2",
+        "nodes": 992,
+        "nonmanifold_volume_faces": 0,
+        "nonpositive_tets": 0,
+        "note": "Research diagnostics; no certified boundary map, surface-distance bound, or finite-element qualification",
+        "plane_tolerance_m": 0.0002,
+        "regions": [
+          {
+            "candidate_triangles": 32,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "support",
+            "relative_area_difference": 0.024991697227232823,
+            "remeshed_area_m2": 0.0003735464700004976,
+            "remeshed_centroid_m": [
+              0.012919411632887649,
+              -0.05999999851626179,
+              -0.008754428545389686
+            ],
+            "source_area_m2": 0.0003831213220833006,
+            "source_centroid_m": [
+              0.013565548604271106,
+              -0.06,
+              -0.008632059284088453
+            ]
+          },
+          {
+            "candidate_triangles": 614,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "load",
+            "relative_area_difference": 0.0023223400744187828,
+            "remeshed_area_m2": 0.0023050371756994726,
+            "remeshed_centroid_m": [
+              0.019783827263600794,
+              -0.02994168281748488,
+              -4.4213547978051685e-07
+            ],
+            "source_area_m2": 0.0022996964983623253,
+            "source_centroid_m": [
+              0.019781920132267233,
+              -0.030000000000000002,
+              0.0
+            ]
+          }
+        ],
+        "relative_volume_difference": 0.00012849556991234579,
+        "surface_euler_characteristic": -2,
+        "tetrahedra": 3130,
+        "volume_m3": 2.2388334747395984e-05
+      },
+      {
+        "analysis_ready": false,
+        "boundary_components": 1,
+        "boundary_faces": 4612,
+        "boundary_nonmanifold_edges": 0,
+        "fixture": "solidcraft_bracket_object_2",
+        "nodes": 4290,
+        "nonmanifold_volume_faces": 0,
+        "nonpositive_tets": 0,
+        "note": "Research diagnostics; no certified boundary map, surface-distance bound, or finite-element qualification",
+        "plane_tolerance_m": 0.0002,
+        "regions": [
+          {
+            "candidate_triangles": 149,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "support",
+            "relative_area_difference": 0.11816067646162498,
+            "remeshed_area_m2": 0.0003378514474990657,
+            "remeshed_centroid_m": [
+              0.012246604831871358,
+              -0.059999962360099475,
+              -0.009095330376512051
+            ],
+            "source_area_m2": 0.0003831213220833006,
+            "source_centroid_m": [
+              0.013565548604271106,
+              -0.06,
+              -0.008632059284088453
+            ]
+          },
+          {
+            "candidate_triangles": 1168,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "load",
+            "relative_area_difference": 0.001603873646019549,
+            "remeshed_area_m2": 0.002303384920969892,
+            "remeshed_centroid_m": [
+              0.01979045282949267,
+              -0.02999811946704118,
+              -3.127631296915709e-07
+            ],
+            "source_area_m2": 0.0022996964983623253,
+            "source_centroid_m": [
+              0.019781920132267233,
+              -0.030000000000000002,
+              0.0
+            ]
+          }
+        ],
+        "relative_volume_difference": 0.0011595193129274595,
+        "surface_euler_characteristic": -2,
+        "tetrahedra": 17656,
+        "volume_m3": 2.235950194392685e-05
+      },
+      {
+        "analysis_ready": false,
+        "boundary_components": 1,
+        "boundary_faces": 18304,
+        "boundary_nonmanifold_edges": 0,
+        "fixture": "solidcraft_bracket_object_2",
+        "nodes": 28124,
+        "nonmanifold_volume_faces": 0,
+        "nonpositive_tets": 0,
+        "note": "Research diagnostics; no certified boundary map, surface-distance bound, or finite-element qualification",
+        "plane_tolerance_m": 0.0002,
+        "regions": [
+          {
+            "candidate_triangles": 722,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "support",
+            "relative_area_difference": 0.0010459885542646319,
+            "remeshed_area_m2": 0.00038272058156550677,
+            "remeshed_centroid_m": [
+              0.013538795414677956,
+              -0.05999999898327537,
+              -0.008635538872518238
+            ],
+            "source_area_m2": 0.0003831213220833006,
+            "source_centroid_m": [
+              0.013565548604271106,
+              -0.06,
+              -0.008632059284088453
+            ]
+          },
+          {
+            "candidate_triangles": 4558,
+            "method": "approximate triangle centroid classification; not certified boundary identity",
+            "name": "load",
+            "relative_area_difference": 0.0012328453575658482,
+            "remeshed_area_m2": 0.002296861328210509,
+            "remeshed_centroid_m": [
+              0.019774889910826845,
+              -0.02997527666962578,
+              -3.366720560988497e-07
+            ],
+            "source_area_m2": 0.0022996964983623253,
+            "source_centroid_m": [
+              0.019781920132267233,
+              -0.030000000000000002,
+              0.0
+            ]
+          }
+        ],
+        "relative_volume_difference": 0.00030379511841927,
+        "surface_euler_characteristic": -2,
+        "tetrahedra": 134803,
+        "volume_m3": 2.2378657722212297e-05
+      }
+    ],
+    "settings": "sharp features auto-detected at 110 degrees; quality optimization enabled",
+    "tool_log_findings": {
+      "0.0005": [],
+      "0.001": [
+        "ERROR: No valid path between feature endpoints:"
+      ],
+      "0.002": [
+        "WARNING: Unable to fully match feature (vertices already used) with endpoints:"
+      ]
+    }
+  },
+  "refinement_change_last_two": {
+    "compliance": 0.03885516728284655,
+    "maximum_displacement": 0.13784273091654375,
+    "status": "failed; boundary mappings differ and maximum displacement may sample a singular location"
+  },
+  "rows": [
+    {
+      "mfem": {
+        "applied_work_j": 7.113745548415566e-07,
+        "cells": 32,
+        "fixture": "uniform_traction_cantilever_v1",
+        "free_relative_residual": 1.9945014278497875e-10,
+        "iterations": 71,
+        "mesh": [
+          8,
+          2,
+          2
+        ],
+        "nodes": 81
+      },
+      "mfem_peak_rss_kib": 7772,
+      "mfem_wall_seconds": 0.0,
+      "n": 2,
+      "relative_compliance_difference": 4.166000877603437e-12,
+      "rust": {
+        "applied_work_j": 7.11374554838593e-07,
+        "cells": 32,
+        "fixture": "uniform_traction_cantilever_v1",
+        "force_imbalance_n": [
+          -8.837375276016246e-14,
+          -4.539466025299532e-12,
+          2.864375403532904e-13
+        ],
+        "free_relative_residual": 8.012643668082222e-11,
+        "iterations": 63,
+        "mesh": [
+          8,
+          2,
+          2
+        ],
+        "moment_imbalance_nm": [
+          2.5225793676142416e-12,
+          -4.227729277772596e-13,
+          -1.313960051874119e-11
+        ],
+        "nodes": 81,
+        "reference_euler_bernoulli_compliance_m_per_n": 1.024e-06,
+        "solve_elapsed_s": 0.002283571,
+        "strain_energy_j": 3.5568727741925584e-07,
+        "tip_midpoint_y_m": -7.113831883453654e-07
+      },
+      "rust_peak_rss_kib": 2760,
+      "rust_wall_seconds": 0.0
+    },
+    {
+      "mfem": {
+        "applied_work_j": 9.208491548760207e-07,
+        "cells": 256,
+        "fixture": "uniform_traction_cantilever_v1",
+        "free_relative_residual": 1.615427962272201e-10,
+        "iterations": 129,
+        "mesh": [
+          16,
+          4,
+          4
+        ],
+        "nodes": 425
+      },
+      "mfem_peak_rss_kib": 9968,
+      "mfem_wall_seconds": 0.02,
+      "n": 4,
+      "relative_compliance_difference": 1.6390222512541186e-11,
+      "rust": {
+        "applied_work_j": 9.208491548609277e-07,
+        "cells": 256,
+        "fixture": "uniform_traction_cantilever_v1",
+        "force_imbalance_n": [
+          -7.838174553853605e-13,
+          -2.403421905938785e-11,
+          1.863897924891944e-12
+        ],
+        "free_relative_residual": 8.22457027928438e-11,
+        "iterations": 128,
+        "mesh": [
+          16,
+          4,
+          4
+        ],
+        "moment_imbalance_nm": [
+          1.373096081280778e-11,
+          -1.8989254613188677e-12,
+          -1.0396128402589966e-10
+        ],
+        "nodes": 425,
+        "reference_euler_bernoulli_compliance_m_per_n": 1.024e-06,
+        "solve_elapsed_s": 0.025799842,
+        "strain_energy_j": 4.60424577429737e-07,
+        "tip_midpoint_y_m": -9.208336454455195e-07
+      },
+      "rust_peak_rss_kib": 5000,
+      "rust_wall_seconds": 0.02
+    },
+    {
+      "mfem": {
+        "applied_work_j": 9.758545791367532e-07,
+        "cells": 864,
+        "fixture": "uniform_traction_cantilever_v1",
+        "free_relative_residual": 1.4556100975396688e-10,
+        "iterations": 185,
+        "mesh": [
+          24,
+          6,
+          6
+        ],
+        "nodes": 1225
+      },
+      "mfem_peak_rss_kib": 16232,
+      "mfem_wall_seconds": 0.08,
+      "n": 6,
+      "relative_compliance_difference": 8.651612759535965e-11,
+      "rust": {
+        "applied_work_j": 9.758545792211803e-07,
+        "cells": 864,
+        "fixture": "uniform_traction_cantilever_v1",
+        "force_imbalance_n": [
+          2.647826402579767e-12,
+          1.1505747743445482e-10,
+          2.91627832993413e-12
+        ],
+        "free_relative_residual": 8.092589009459014e-11,
+        "iterations": 196,
+        "mesh": [
+          24,
+          6,
+          6
+        ],
+        "moment_imbalance_nm": [
+          -5.380244860742067e-11,
+          -2.356448369766895e-13,
+          5.944362779786161e-10
+        ],
+        "nodes": 1225,
+        "reference_euler_bernoulli_compliance_m_per_n": 1.024e-06,
+        "solve_elapsed_s": 0.138646518,
+        "strain_energy_j": 4.87927289611054e-07,
+        "tip_midpoint_y_m": -9.758243356637057e-07
+      },
+      "rust_peak_rss_kib": 10696,
+      "rust_wall_seconds": 0.14
+    },
+    {
+      "mfem": {
+        "applied_work_j": 9.971910644667231e-07,
+        "cells": 2048,
+        "fixture": "uniform_traction_cantilever_v1",
+        "free_relative_residual": 2.10681246489418e-10,
+        "iterations": 229,
+        "mesh": [
+          32,
+          8,
+          8
+        ],
+        "nodes": 2673
+      },
+      "mfem_peak_rss_kib": 27816,
+      "mfem_wall_seconds": 0.23,
+      "n": 8,
+      "relative_compliance_difference": 1.2459466791625573e-10,
+      "rust": {
+        "applied_work_j": 9.971910643424784e-07,
+        "cells": 2048,
+        "fixture": "uniform_traction_cantilever_v1",
+        "force_imbalance_n": [
+          -2.33241204128376e-12,
+          -9.546358235162922e-11,
+          1.1673439992421208e-11
+        ],
+        "free_relative_residual": 1.1327775547898498e-10,
+        "iterations": 263,
+        "mesh": [
+          32,
+          8,
+          8
+        ],
+        "moment_imbalance_nm": [
+          5.022560232298412e-11,
+          -8.907374837718862e-12,
+          -5.214001522202416e-10
+        ],
+        "nodes": 2673,
+        "reference_euler_bernoulli_compliance_m_per_n": 1.024e-06,
+        "solve_elapsed_s": 1.126049215,
+        "strain_energy_j": 4.985955321713749e-07,
+        "tip_midpoint_y_m": -9.971506147532935e-07
+      },
+      "rust_peak_rss_kib": 21384,
+      "rust_wall_seconds": 1.12
+    },
+    {
+      "mfem": {
+        "applied_work_j": 1.007580972397126e-06,
+        "cells": 4000,
+        "fixture": "uniform_traction_cantilever_v1",
+        "free_relative_residual": 2.713712156942547e-10,
+        "iterations": 274,
+        "mesh": [
+          40,
+          10,
+          10
+        ],
+        "nodes": 4961
+      },
+      "mfem_peak_rss_kib": 47080,
+      "mfem_wall_seconds": 0.5,
+      "n": 10,
+      "relative_compliance_difference": 8.324696487704841e-11,
+      "rust": {
+        "applied_work_j": 1.007580972313248e-06,
+        "cells": 4000,
+        "fixture": "uniform_traction_cantilever_v1",
+        "force_imbalance_n": [
+          -3.2751579226442118e-15,
+          -2.074856562603311e-11,
+          -2.5438956496870446e-12
+        ],
+        "free_relative_residual": 1.6140451744372338e-10,
+        "iterations": 347,
+        "mesh": [
+          40,
+          10,
+          10
+        ],
+        "moment_imbalance_nm": [
+          1.4467097225051573e-11,
+          1.1144973832699634e-12,
+          -1.7290618589682616e-10
+        ],
+        "nodes": 4961,
+        "reference_euler_bernoulli_compliance_m_per_n": 1.024e-06,
+        "solve_elapsed_s": 3.060426078,
+        "strain_energy_j": 5.037904861564013e-07,
+        "tip_midpoint_y_m": -1.0075333442948684e-06
+      },
+      "rust_peak_rss_kib": 38516,
+      "rust_wall_seconds": 3.06
+    }
+  ],
+  "rust_binary_sha256": "43dd197174344f7bbfaec89ac3839fad1c0f4819117cc1435decea3909c00f68",
+  "rust_compiler": "rustc 1.99.0",
+  "rust_example_sha256": "0f65f581bab6f29bba18c545a7f3b071552bb34de65779797d6d5445c563b446",
+  "sample_specimen_inspection": {
+    "calibration_accepted": false,
+    "measurement_sha256": "1192642a66c0b9620d4f6116b4c81cfe8d388b63349d2ce97af0a9a81059994d",
+    "missing_evidence": [
+      "original_measurement_not_present",
+      "original_hash_unknown",
+      "specimen_dimensions_unknown",
+      "specimen_mass_unknown",
+      "specimen_axes_unknown",
+      "specimen_age_unknown",
+      "test_temperature_unknown",
+      "humidity_unknown",
+      "strain_rate_unknown",
+      "measurement_uncertainty_unknown",
+      "conditioning_unknown",
+      "source_quality_issues_unresolved",
+      "source_and_review_not_authenticated"
+    ],
+    "origin": "converted_measurement_file",
+    "process_sha256": "71a4522c4031746b0b3bcdac96690068f97aa2fd7f6ec63983c989d0bb3e975c",
+    "specimen_id": "b0d8af1d-07f7-54c7-9db6-5c7a0496ed28"
+  },
+  "service_analysis_preflight": {
+    "admitted": false,
+    "analysis_available": false,
+    "blockers": [
+      "BACKEND_NOT_QUALIFIED",
+      "MATERIAL_MISSING",
+      "MESH_AND_BOUNDARY_TRANSFER_NOT_QUALIFIED",
+      "SURFACE_SELF_INTERSECTION_NOT_CHECKED"
+    ],
+    "face_map_sha256": "94cd8fd8e860f374881360d681a6d0e07faaa8c7feede1d587677c3e72265a71",
+    "material": {
+      "status": "missing"
+    },
+    "process_sha256": "b8e6e9f0fed27938b26b42fb9662fb2692630a78a2909103d88cbced5bd652bd",
+    "regions": [
+      {
+        "centroid_m": [
+          0.013565548604271106,
+          -0.06,
+          -0.008632059284088453
+        ],
+        "face_index": 0,
+        "max_plane_deviation_m": 0.0,
+        "name": "support",
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "object_id": 2,
+        "relative_area_difference": 0.0007650815294837354,
+        "role": "support",
+        "source_area_m2": 0.0003828284271247462,
+        "status": "partial_surface_check_passed",
+        "surface_area_m2": 0.0003831213220833006
+      },
+      {
+        "centroid_m": [
+          0.019781920132267233,
+          -0.030000000000000002,
+          0.0
+        ],
+        "face_index": 1,
+        "max_plane_deviation_m": 0.0,
+        "name": "load",
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object_id": 2,
+        "relative_area_difference": 0.001143178421121549,
+        "role": "load",
+        "source_area_m2": 0.0023023284705882357,
+        "status": "partial_surface_check_passed",
+        "surface_area_m2": 0.0022996964983623253
+      }
+    ],
+    "revision_id": "ba2605b1-1bac-4eb3-a26d-3f00f4e445f6",
+    "schema_version": 1,
+    "scope": "planar-face preliminary checks, not self-intersection, volume mesh or engineering validation",
+    "status": "experimental_preflight_only",
+    "surface_sha256": "2cfac363e7b7d50f6d5461b41ce01769df76dd5ac601bdada0be7d5618ecd1ff"
+  },
+  "solidcraft_face_area_comparisons": [
+    {
+      "face": "F2:bottom",
+      "mesh_area_m2": 0.0003831213220833006,
+      "native_area_m2": 0.0003828284271247462,
+      "relative_area_difference": 0.0007650815294837354
+    },
+    {
+      "face": "F2:side:a",
+      "mesh_area_m2": 0.0022996964983623253,
+      "native_area_m2": 0.0023023284705882357,
+      "relative_area_difference": 0.001143178421121549
+    },
+    {
+      "face": "F2:side:b",
+      "mesh_area_m2": 0.00023999999999999998,
+      "native_area_m2": 0.00023999999999999992,
+      "relative_area_difference": 2.220446049250313e-16
+    },
+    {
+      "face": "F2:side:c",
+      "mesh_area_m2": 0.0018196964983623262,
+      "native_area_m2": 0.0018223284705882353,
+      "relative_area_difference": 0.0014442907897166402
+    },
+    {
+      "face": "F2:side:d",
+      "mesh_area_m2": 0.0014399999999999999,
+      "native_area_m2": 0.0014399999999999999,
+      "relative_area_difference": 0.0
+    },
+    {
+      "face": "F2:side:e",
+      "mesh_area_m2": 0.00035999999999999997,
+      "native_area_m2": 0.00035999999999999997,
+      "relative_area_difference": 0.0
+    },
+    {
+      "face": "F2:side:f",
+      "mesh_area_m2": 0.0018,
+      "native_area_m2": 0.0018,
+      "relative_area_difference": 0.0
+    },
+    {
+      "face": "F2:start",
+      "mesh_area_m2": 0.0003831213220833006,
+      "native_area_m2": 0.0003828284271247462,
+      "relative_area_difference": 0.0007650815294837354
+    },
+    {
+      "face": "F3:blend:F2:side:b|F2:side:c",
+      "mesh_area_m2": 0.00018819105456713847,
+      "native_area_m2": 0.00018368804746426182,
+      "relative_area_difference": 0.024514426306114112
+    },
+    {
+      "face": "F5:side:c1#2",
+      "mesh_area_m2": 7.535555046046994e-05,
+      "native_area_m2": 7.485819622775772e-05,
+      "relative_area_difference": 0.006643951601492004
+    },
+    {
+      "face": "F5:side:c1#1",
+      "mesh_area_m2": 7.535555046047181e-05,
+      "native_area_m2": 7.48581962277586e-05,
+      "relative_area_difference": 0.006643951601505327
+    },
+    {
+      "face": "F5:side:c2#2",
+      "mesh_area_m2": 7.535555046046996e-05,
+      "native_area_m2": 7.485819622775774e-05,
+      "relative_area_difference": 0.006643951601492004
+    },
+    {
+      "face": "F5:side:c2#1",
+      "mesh_area_m2": 7.535555046047183e-05,
+      "native_area_m2": 7.485819622775905e-05,
+      "relative_area_difference": 0.006643951601499332
+    }
+  ],
+  "solidcraft_surface_inspection": {
+    "area_by_face_m2": {
+      "0": 0.0003831213220833006,
+      "1": 0.0022996964983623253,
+      "10": 7.535555046047181e-05,
+      "11": 7.535555046046996e-05,
+      "12": 7.535555046047183e-05,
+      "2": 0.00023999999999999998,
+      "3": 0.0018196964983623262,
+      "4": 0.0014399999999999999,
+      "5": 0.00035999999999999997,
+      "6": 0.0018,
+      "7": 0.0003831213220833006,
+      "8": 0.00018819105456713847,
+      "9": 7.535555046046994e-05
+    },
+    "bounds_max_m": [
+      0.04,
+      0.0,
+      0.0
+    ],
+    "bounds_min_m": [
+      0.0,
+      -0.06,
+      -0.03
+    ],
+    "max_weld_displacement_m": 0.0,
+    "object_id": 2,
+    "self_intersections_checked": false,
+    "signed_volume_m3": 2.2385458315172025e-05,
+    "triangles": 1486,
+    "vertices": 741,
+    "weld_tolerance_m": 1e-09
+  },
+  "status": "partial; not Stage 2 acceptance",
+  "surface_source_sha256": "2cfac363e7b7d50f6d5461b41ce01769df76dd5ac601bdada0be7d5618ecd1ff",
+  "synthetic_bracket_tetra_probes": [
+    {
+      "analysis_ready": false,
+      "applied_work_j": 4.621955240609653e-06,
+      "boundary_map_not_certified": true,
+      "cells": 3130,
+      "fixture": "captured_solidcraft_bracket_research_only",
+      "force_imbalance_n": [
+        5.020511784081805e-12,
+        4.48126535879112e-11,
+        -2.827436895724844e-11
+      ],
+      "forces_n": [
+        0.0,
+        -10.00000000000001,
+        0.0
+      ],
+      "free_relative_residual": 9.53885995590041e-11,
+      "full_result_sha256": "2604e99d669f877b167239aa7cf0f4caef8472eae3a364a05f111cc4d21bca0e",
+      "iterations": 458,
+      "load_area_m2": 0.002305037175699471,
+      "load_moment_nm": [
+        -4.421354797805175e-06,
+        0.0,
+        -0.1978382726360083
+      ],
+      "max_displacement_m": 3.4577996307450297e-06,
+      "mesh_sha256": "fe04645f2ec946ffe749098369b1d6226a09dcf24cac0aeab86e51ecd587bc9d",
+      "moment_imbalance_nm": [
+        2.222593853754007e-12,
+        7.224954141904494e-13,
+        1.0277111193307542e-12
+      ],
+      "nodes": 992,
+      "peak_rss_kib": 9260,
+      "solve_elapsed_s": 0.072095918,
+      "spacing_m": 0.002,
+      "strain_energy_j": 2.3109776203048155e-06,
+      "synthetic_material_not_calibrated": true,
+      "wall_s": 0.07
+    },
+    {
+      "analysis_ready": false,
+      "applied_work_j": 5.116191785269925e-06,
+      "boundary_map_not_certified": true,
+      "cells": 17656,
+      "fixture": "captured_solidcraft_bracket_research_only",
+      "force_imbalance_n": [
+        -2.0768858854935957e-11,
+        -2.7909209665555323e-11,
+        -3.104562440459091e-11
+      ],
+      "forces_n": [
+        0.0,
+        -10.000000000000023,
+        0.0
+      ],
+      "free_relative_residual": 9.073082191767506e-11,
+      "full_result_sha256": "688a6118ddcdc8209d18a515def6cf4ecfc3f3d5fe5e63fa28c57107e646a40e",
+      "iterations": 845,
+      "load_area_m2": 0.00230338492096989,
+      "load_moment_nm": [
+        -3.127631296915706e-06,
+        0.0,
+        -0.19790452829492658
+      ],
+      "max_displacement_m": 4.7948650153834225e-06,
+      "mesh_sha256": "323a2f1952892c5bb771d59ddf1c18eac085c350d4319ab88d57a05fe9ffcf23",
+      "moment_imbalance_nm": [
+        1.513060426192371e-12,
+        8.148777876429425e-13,
+        -1.617701578162517e-12
+      ],
+      "nodes": 4290,
+      "peak_rss_kib": 37460,
+      "solve_elapsed_s": 1.954277643,
+      "spacing_m": 0.001,
+      "strain_energy_j": 2.5580958926348135e-06,
+      "synthetic_material_not_calibrated": true,
+      "wall_s": 1.98
+    },
+    {
+      "analysis_ready": false,
+      "applied_work_j": 5.314982272937714e-06,
+      "boundary_map_not_certified": true,
+      "cells": 134803,
+      "fixture": "captured_solidcraft_bracket_research_only",
+      "force_imbalance_n": [
+        1.2348001093842598e-11,
+        1.2801683324514812e-11,
+        1.3177412720027926e-11
+      ],
+      "forces_n": [
+        0.0,
+        -10.000000000000023,
+        0.0
+      ],
+      "free_relative_residual": 9.685906310883286e-11,
+      "full_result_sha256": "cae3c5f28078012ef26ea3988117ff3e3cefc057aa31666a86423abaad9808c1",
+      "iterations": 1648,
+      "load_area_m2": 0.0022968613282105046,
+      "load_moment_nm": [
+        -3.3667205609884954e-06,
+        0.0,
+        -0.1977488991082685
+      ],
+      "max_displacement_m": 5.4558023034800685e-06,
+      "mesh_sha256": "1d8631a89607f57aa5a00d8eb408cee9b1d4e467be3b5bfd7676c9445b0a2d11",
+      "moment_imbalance_nm": [
+        -6.47994028227239e-13,
+        -2.4846636792301424e-13,
+        8.161817575957908e-13
+      ],
+      "nodes": 28124,
+      "peak_rss_kib": 263212,
+      "solve_elapsed_s": 41.184272897,
+      "spacing_m": 0.0005,
+      "strain_energy_j": 2.6574911364686926e-06,
+      "synthetic_material_not_calibrated": true,
+      "wall_s": 41.43
+    }
+  ],
+  "voxel_probes": [
+    {
+      "analysis_ready": false,
+      "cells": 856,
+      "nodes": 1437,
+      "regions": [
+        {
+          "name": "support",
+          "passes_one_percent": false,
+          "relative_area_difference": 0.03797724812796599,
+          "role": "support",
+          "source_area_m2": 0.0003831213220833006,
+          "transferred_area_m2": 0.0003685714285714287,
+          "voxel_faces": 43
+        },
+        {
+          "name": "load",
+          "passes_one_percent": false,
+          "relative_area_difference": 0.06074562380810433,
+          "role": "load",
+          "source_area_m2": 0.0022996964983623253,
+          "transferred_area_m2": 0.0021599999999999927,
+          "voxel_faces": 252
+        }
+      ],
+      "self_intersections_checked": false,
+      "spacing_m": [
+        0.002857142857142857,
+        0.003,
+        0.003
+      ],
+      "volume_error": 0.016708603347645012
+    },
+    {
+      "analysis_ready": false,
+      "cells": 1200,
+      "nodes": 1995,
+      "regions": [
+        {
+          "name": "support",
+          "passes_one_percent": false,
+          "relative_area_difference": 0.1680181142967152,
+          "role": "support",
+          "source_area_m2": 0.0003831213220833006,
+          "transferred_area_m2": 0.00031874999999999997,
+          "voxel_faces": 51
+        },
+        {
+          "name": "load",
+          "passes_one_percent": false,
+          "relative_area_difference": 0.04335202424899265,
+          "role": "load",
+          "source_area_m2": 0.0022996964983623253,
+          "transferred_area_m2": 0.0021999999999999984,
+          "voxel_faces": 352
+        }
+      ],
+      "self_intersections_checked": false,
+      "spacing_m": [
+        0.0025,
+        0.0025,
+        0.0025
+      ],
+      "volume_error": 0.1624026751647094
+    }
+  ],
+  "voxel_refused_0.002_m": "VOXEL_CLASSIFICATION_AMBIGUOUS",
+  "workspace_tests": {
+    "host_engine_ui_native_check": "passed offline and locked after calibration schema addition on 2026-10-26",
+    "passed_count": 27,
+    "service_process_regression": "not run: sandbox denied local socket binding",
+    "workspace_clippy": "passed",
+    "workspace_format": "passed"
+  },
+  "analysis_contract_foundation_20261029": {
+    "status": "passed_contract_layer_only",
+    "receipt": "outputs/stage2-analysis-contracts-20261029/receipt.json",
+    "new_contract_tests": 8,
+    "contracts_service_cli_tests": 63,
+    "cli_negative_controls": 23,
+    "schemas": 5,
+    "analysis_admitted": false,
+    "production_integration_complete": false,
+    "new_root_changes_full_host_ci_run": false,
+    "prior_host_checks_scope": "retained baseline snapshot",
+    "gate": "S2-02 remains open"
+  },
+  "analysis_input_binding_20261029": {
+    "status": "passed_input_binding_and_live_read_only_service_checks",
+    "receipt": "outputs/stage2-analysis-input-binding-20261029/receipt.json",
+    "default_workspace_tests": 175,
+    "exact_feature_workspace_tests": 186,
+    "new_input_binding_tests": 7,
+    "live_negative_controls": 5,
+    "native_mesh_cells": 110592,
+    "binding_read_only": true,
+    "source_corruption_refused_after_restart": true,
+    "analysis_admitted": false,
+    "production_scheduler_integrated": false,
+    "current_source_full_host_ci_run": false,
+    "gate": "S2-02 remains open"
+  },
+  "versioned_analysis_runs_20261029": {
+    "status": "passed_versioned_registration_lifecycle_only",
+    "receipt": "outputs/stage2-versioned-runs-20261029/receipt.json",
+    "default_workspace_tests": 184,
+    "exact_feature_workspace_tests": 195,
+    "new_lifecycle_tests": 9,
+    "native_registration_cells": 110592,
+    "live_history_records_after_restart": 3,
+    "analysis_admitted": false,
+    "execution_available": false,
+    "current_source_full_host_ci_run": false,
+    "remaining": "worker/scheduler/result publication, host/export integration and engineering qualification",
+    "gates": "S2-02/S2-06 remain open"
+  },
+  "versioned_worker_component_20261029": {
+    "status": "passed_versioned_worker_verifier_component_only",
+    "receipt": "outputs/stage2-versioned-worker-20261029/receipt.json",
+    "default_workspace_tests": 189,
+    "exact_feature_workspace_tests": 200,
+    "worker_output_tests": 5,
+    "native_cells": 110592,
+    "byte_identical_case_files": 95,
+    "verified_artifact_descriptors": 98,
+    "worker_sha256": "f9425f7817daeb5dd5fdf6c37cb1134d919a771d4694f3b9566bc91486eb870e",
+    "analysis_admitted": false,
+    "service_scheduler_integration": false,
+    "current_source_full_host_ci_run": false,
+    "remaining": "versioned supervisor/scheduler/completion integration, full runtime qualification, host/export and engineering qualification"
+  },
+  "versioned_numerical_supervisor_20261029": {
+    "status": "passed_versioned_numerical_supervisor_only",
+    "receipt": "outputs/stage2-versioned-supervisor-20261029/receipt.json",
+    "default_workspace_tests": 191,
+    "exact_feature_workspace_tests": 202,
+    "supervisor_transaction_tests": 2,
+    "live_completed_runs": 3,
+    "rotated_orthotropic_cases": 2,
+    "byte_identical_native_files": 95,
+    "actual_cancel_crash_stop_retry": true,
+    "actual_precommit_crash_rollback": true,
+    "analysis_admitted": false,
+    "engineering_admission": "unavailable",
+    "host_export_integration_complete": false,
+    "current_source_full_host_ci_run": false,
+    "gates": "S2-02/S2-06 remain open pending qualified engineering path and complete requirements"
+  },
+  "public_execution_contracts_20261029": {
+    "status": "passed_shared_contract_consistency_only",
+    "receipt": "outputs/stage2-public-execution-contracts-20261029/receipt.json",
+    "new_contract_tests": 5,
+    "historical_runs": 4,
+    "historical_cases": 6,
+    "historical_canonical_records_unchanged": true,
+    "portable_bundle_implemented": false,
+    "numerical_checks_rerun": false,
+    "analysis_admitted": false,
+    "current_source_full_host_ci_run": false,
+    "remaining": "portable versioned export and offline numerical inspection; engineering admission and remaining Stage 2 qualification gates",
+    "default_workspace_tests": 196,
+    "exact_feature_workspace_tests": 207,
+    "schema_refusal_controls": 57
+  },
+  "versioned_numerical_export_20261029": {
+    "status": "passed_historical_export_and_offline_numerical_inspection",
+    "receipt": "outputs/stage2-versioned-export-20261029/receipt.json",
+    "default_workspace_tests": 203,
+    "exact_feature_workspace_tests": 214,
+    "new_bundle_tests": 7,
+    "live_exported_runs": 2,
+    "live_exported_cases": 3,
+    "native_cells": 110592,
+    "offline_field_samples": 5,
+    "historical_reexport_byte_identical": true,
+    "numerical_receipts_recomputed": true,
+    "new_worker_process_run": false,
+    "analysis_admitted": false,
+    "source_authenticated": false,
+    "host_integration_complete": false,
+    "current_source_full_host_ci_run": false,
+    "remaining": "native host versioned integration; engineering admission, geometry/boundary/material qualification and remaining full Stage 2 gates",
+    "schema_refusal_controls": 36,
+    "independent_binary64_and_entity_checks": true
+  },
+  "versioned_native_analysis_candidate_20261029": {
+    "status": "passed_native_lifecycle_and_source_identical_local_promotion",
+    "evidence": "docs/evidence/versioned-native-analysis-20261029.md",
+    "lifecycle_receipt": "outputs/stage2-versioned-host-20261029/desktop/receipt.json",
+    "ci_process": "outputs/stage2-versioned-host-20261029/ci-process.json",
+    "default_workspace_tests": 207,
+    "exact_feature_workspace_tests": 218,
+    "native_cells": 110592,
+    "saved_selection_reopened": true,
+    "historical_export_byte_identical": true,
+    "offline_field_quantities": 4,
+    "native_binary_precedes_only_stock_icon_assignments": false,
+    "final_source_full_ci_passed": false,
+    "overlay_promoted": true,
+    "analysis_admitted": false,
+    "source_authenticated": false,
+    "remaining": "independent clean reproducible builds and distribution qualification; full geometry/boundary/material and engineering qualification",
+    "final_app_rebuild_and_native_rerun_passed": true,
+    "native_ui_p95_ms": 10.281593314721249,
+    "source_preserved": true,
+    "validation_receipt": "outputs/stage2-versioned-host-20261029/validation-receipt.json",
+    "promotion_receipt": "outputs/stage2-versioned-host-20261029/promotion.json",
+    "all_current_source_ci_gates_verified_across_retained_runs": true,
+    "single_full_ci_command_passed": false,
+    "host_workspace_tests": 9533,
+    "existing_host_skips": 69,
+    "fresh_source_files_match": 3403,
+    "integrated_files": 109,
+    "prior_host_preserved": true,
+    "outstanding_upstream_commits": 205
+  },
+  "current_source_clean_builds_20261029": {
+    "status": "passed_two_fresh_offline_builds_and_clean_native_lifecycle",
+    "receipt": "outputs/stage2-clean-versioned-build-20261029/builds/receipt.json",
+    "source_files": 3578,
+    "host_registry_packages_verified": 584,
+    "runtime_registry_packages_verified": 82,
+    "requested_iterations": 2,
+    "binary_comparison_passed": true,
+    "analysis_admitted": false,
+    "matched_binaries": 6,
+    "host_compiled_registry_packages": 413,
+    "runtime_compiled_registry_packages": 65,
+    "all_compiler_artifacts_fresh": true,
+    "vendor_before_after_equal": true,
+    "native_receipt": "outputs/stage2-clean-native-20261029/desktop/receipt.json",
+    "native_replay": "outputs/stage2-clean-native-20261029/native-replay.json",
+    "native_ui_p95_ms": 2.9444642190355808,
+    "engineering_admission": false,
+    "remaining": "full distribution/system/toolchain and security review; geometry/meshing, boundary/material and full Stage2 engineering qualification",
+    "upstream_check_utc": "2026-10-29T14:08:44.444262+00:00",
+    "outstanding_upstream_commits": 216,
+    "upstream_main": "be8bd43a18c456ba33806ebdd3bcbd1e9416dab2",
+    "applies_to_pre_median_hex_frozen_snapshot": true
+  },
+  "independent_native_polygon_source_20261029": {
+    "status": "passed_bounded_research_correspondence_only",
+    "receipt": "outputs/stage2-native-convex-captures-20261029/correspondence-check.json",
+    "evidence": "docs/evidence/native-convex-source-correspondence-20261029.md",
+    "native_capture_cases": 5,
+    "accepted_convex_domain_cases": 4,
+    "concave_domain_refusals": 1,
+    "retained_exact_zero_refusals": 3,
+    "semantic_refusal_controls": 13,
+    "intake_controls": 7,
+    "error_bound_controls": 2,
+    "actual_si_pair_intersections": 0,
+    "actual_si_weld_displacement_m": 0,
+    "volume_mesh_generated": false,
+    "boundary_transfer_qualified": false,
+    "analysis_admitted": false,
+    "gates": "S2-04/S2-05 remain open"
+  },
+  "median_hex_component_20261029": {
+    "status": "passed_component_and_research_mesh_verification",
+    "receipt": "outputs/stage2-native-median-hex-20261029/receipt.json",
+    "evidence": "docs/evidence/native-median-hex-20261029.md",
+    "native_meshes": 4,
+    "hex_cells": [
+      32,
+      80,
+      176,
+      64
+    ],
+    "default_workspace_tests": 207,
+    "exact_feature_workspace_tests": 224,
+    "new_component_tests": 6,
+    "cli_controls": 6,
+    "wasm_exact_libraries": 3,
+    "all_distinct_bilinear_boundary_pairs_certified": true,
+    "full_field_affine_cases": 4,
+    "analysis_admitted": false,
+    "whole_volume_qualified": false,
+    "physical_transfer_qualified": false,
+    "integrated_into_service_or_host": false,
+    "new_component_in_prior_clean_binaries": false,
+    "gates": "S2-04/S2-05 and full Stage2 remain open"
+  },
+  "native_patch_transfer_20261029": {
+    "status": "passed_research_explicit_native_face_transfer",
+    "receipt": "outputs/stage2-native-patch-transfer-20261029/receipt.json",
+    "replay": "outputs/stage2-native-patch-transfer-20261029/verification.json",
+    "native_faces": 29,
+    "patch_axis_cases": 116,
+    "refusal_and_no_clobber_controls": 6,
+    "analysis_admitted": false,
+    "gate_newly_closed": false,
+    "stage_2_complete": false
+  },
+  "native_global_map_20261029": {
+    "status": "passed_exact_reference_and_global_small_rounding_injectivity_certificate",
+    "receipt": "outputs/stage2-native-global-map-20261029/receipt.json",
+    "replay": "outputs/stage2-native-global-map-20261029/replay.json",
+    "proof": "docs/research/median-global-map-proof.md",
+    "native_meshes": 4,
+    "hex_cells": 352,
+    "maximum_displacement_lipschitz_bound": 1.8316212744038139e-13,
+    "refusal_controls": 8,
+    "analysis_admitted": false,
+    "formal_proof_assistant_verification": false,
+    "gate_newly_closed": false,
+    "stage_2_complete": false
+  },
+  "rust_global_median_20261029": {
+    "status": "passed_rust_global_geometry_and_independent_exact_bounds",
+    "receipt": "outputs/stage2-rust-global-median-20261029/receipt.json",
+    "replay": "outputs/stage2-rust-global-median-20261029/replay.json",
+    "native_cases": 4,
+    "hex_cells": 352,
+    "exact_cell_bounds_matching_python": 352,
+    "workspace_tests": 207,
+    "exact_workspace_tests": 229,
+    "new_unit_tests": 5,
+    "cli_controls": 8,
+    "analysis_admitted": false,
+    "worker_service_calls_checker": false,
+    "gate_newly_closed": false,
+    "stage_2_complete": false
+  },
+  "native_source_adapter_20261029": {
+    "status": "passed_native_source_derived_geometry_and_regions",
+    "receipt": "outputs/stage2-native-source-adapter-20261029/receipt.json",
+    "replay": "outputs/stage2-native-source-adapter-20261029/replay.json",
+    "native_cases": 4,
+    "hex_cells": 272,
+    "native_face_counts": [
+      5,
+      7,
+      10,
+      7
+    ],
+    "resolved_regions": 8,
+    "refusal_and_no_clobber_controls": 21,
+    "default_workspace_tests": 207,
+    "exact_feature_workspace_tests": 233,
+    "source_files": 188,
+    "analysis_admitted": false,
+    "service_worker_invokes_adapter": false,
+    "new_gate_closed": false,
+    "stage_2_complete": false
+  },
+  "native_versioned_worker_20261029": {
+    "status": "passed_source_bound_native_numerical_service_worker_export_replay",
+    "receipt": "outputs/stage2-native-versioned-worker-20261029/receipt.json",
+    "replay": "outputs/stage2-native-versioned-worker-20261029/replay.json",
+    "controls": "outputs/stage2-native-versioned-worker-20261029/controls.json",
+    "native_cases": 4,
+    "hex_cells": 272,
+    "all_four_fields": true,
+    "actual_sealed_worker_execution": true,
+    "worker_native_input_binding_required": true,
+    "actual_refusal_controls": 8,
+    "default_workspace_tests": 208,
+    "exact_workspace_tests": 236,
+    "source_files": 191,
+    "analysis_admitted": false,
+    "current_native_desktop_exercised": false,
+    "fixed_geometry_refinement_qualified": false,
+    "new_full_gate_closed": false,
+    "stage_2_complete": false
+  },
+  "native_refinement_20261029": {
+    "status": "native_refinement_implemented_but_convergence_or_execution_gate_failed",
+    "receipt": "outputs/stage2-native-refinement-20261029/receipt.json",
+    "geometry_verification": "outputs/stage2-native-refinement-20261029/geometry-verification.json",
+    "mfem_discrete_reference": "outputs/stage2-native-refinement-20261029/mfem-reference/receipt.json",
+    "replay": "outputs/stage2-native-refinement-20261029/replay.json",
+    "native_cases": 4,
+    "actual_sealed_worker_lifecycles": 16,
+    "one_revision_per_geometry": true,
+    "refinement_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "all_four_fields": true,
+    "convergence_cases_passed": 0,
+    "convergence_cases_failed": 4,
+    "required_final_two_changes_below": 0.02,
+    "default_workspace_tests": 209,
+    "exact_workspace_tests": 240,
+    "source_files": 192,
+    "analysis_admitted": false,
+    "native_desktop_package_exercised": false,
+    "new_full_gate_closed": false,
+    "stage_2_complete": false
+  },
+  "native_swept_20261029": {
+    "status": "one_native_convergence_case_passed_three_failed",
+    "receipt": "outputs/stage2-native-swept-20261029/receipt.json",
+    "geometry_verification": "outputs/stage2-native-swept-20261029/geometry-verification.json",
+    "mfem_discrete_reference": "outputs/stage2-native-swept-20261029/mfem-reference/receipt.json",
+    "controls": "outputs/stage2-native-swept-20261029/controls.json",
+    "replay": "outputs/stage2-native-swept-20261029/replay.json",
+    "actual_sealed_worker_runs": 21,
+    "convergence_cases_passed": [
+      "triangle"
+    ],
+    "convergence_cases_failed": [
+      "pentagon",
+      "octagon",
+      "skewed-pentagon"
+    ],
+    "resource_refusal_controls": 3,
+    "worker_refusal_controls": 5,
+    "recovered_completed_run_export_without_resolve": true,
+    "default_workspace_tests": 209,
+    "exact_workspace_tests": 243,
+    "source_files": 193,
+    "analysis_admitted": false,
+    "native_desktop_package_exercised": false,
+    "new_full_gate_closed": false,
+    "stage_2_complete": false
+  }
+}

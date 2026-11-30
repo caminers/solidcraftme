@@ -20,6 +20,7 @@ macro_rules! planned {
     };
 }
 
+mod analysis;
 mod board_import;
 mod board_layers;
 mod bom;
@@ -333,6 +334,7 @@ mod sketch_rational;
 pub mod sketch_selection;
 mod sketch_store;
 mod socket_reach;
+mod study;
 mod surface;
 mod surface_analysis;
 mod surface_boundary;
@@ -734,6 +736,8 @@ fn gather_command_specs() -> Vec<&'static CommandSpec> {
     v.extend(board_import::COMMANDS.iter());
     v.extend(print_face::COMMANDS.iter());
     v.extend(metadata::COMMANDS.iter());
+    v.extend(analysis::COMMANDS.iter());
+    v.extend(study::COMMANDS.iter());
     v.extend(inspect::COMMANDS.iter());
     v.extend(hole_callout::COMMANDS.iter());
     v.extend(compare::COMMANDS.iter());

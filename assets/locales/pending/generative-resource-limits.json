@@ -1,0 +1,82 @@
+{
+  "ar": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "de": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "en": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "he": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "ja": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "ko": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "vi": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  },
+  "zh": {
+    "ui.gendesign.cpu_invalid": "The worker CPU-time request was invalid.",
+    "ui.gendesign.cpu_requested": "Requested worker CPU time",
+    "ui.gendesign.cpu_unset": "No worker CPU-time limit requested.",
+    "ui.gendesign.file_invalid": "The worker per-file size request was invalid.",
+    "ui.gendesign.file_requested": "Requested per-file size limit",
+    "ui.gendesign.file_unset": "No worker per-file size limit requested.",
+    "ui.gendesign.launcher_configured": "Launcher path configured; effective limits are not verified.",
+    "ui.gendesign.launcher_missing": "No launcher configured; CPU and file requests are not enforced by this path."
+  }
+}

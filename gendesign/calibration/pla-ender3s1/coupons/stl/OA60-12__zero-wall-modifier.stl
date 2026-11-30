@@ -1,0 +1,86 @@
+solid OA60-12_zero_wall_modifier
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 59.669900 191.442300 0.000000
+      vertex 160.330100 28.557700 0.000000
+      vertex 59.669900 28.557700 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 59.669900 191.442300 5.200000
+      vertex 59.669900 28.557700 5.200000
+      vertex 160.330100 28.557700 5.200000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 160.330100 28.557700 0.000000
+      vertex 59.669900 191.442300 0.000000
+      vertex 160.330100 191.442300 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 160.330100 28.557700 5.200000
+      vertex 160.330100 191.442300 5.200000
+      vertex 59.669900 191.442300 5.200000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 59.669900 28.557700 0.000000
+      vertex 160.330100 28.557700 0.000000
+      vertex 160.330100 28.557700 5.200000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 59.669900 28.557700 0.000000
+      vertex 160.330100 28.557700 5.200000
+      vertex 59.669900 28.557700 5.200000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 160.330100 28.557700 0.000000
+      vertex 160.330100 191.442300 0.000000
+      vertex 160.330100 191.442300 5.200000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 160.330100 28.557700 0.000000
+      vertex 160.330100 191.442300 5.200000
+      vertex 160.330100 28.557700 5.200000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 160.330100 191.442300 0.000000
+      vertex 59.669900 191.442300 0.000000
+      vertex 59.669900 191.442300 5.200000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 160.330100 191.442300 0.000000
+      vertex 59.669900 191.442300 5.200000
+      vertex 160.330100 191.442300 5.200000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 59.669900 191.442300 0.000000
+      vertex 59.669900 28.557700 0.000000
+      vertex 59.669900 28.557700 5.200000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 59.669900 191.442300 0.000000
+      vertex 59.669900 28.557700 5.200000
+      vertex 59.669900 191.442300 5.200000
+    endloop
+  endfacet
+endsolid OA60-12_zero_wall_modifier

@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Exercise shear CSV normalization and fit on a synthetic fixture only."""
+import hashlib,json,math,subprocess,tempfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];NORMALIZER=ROOT/'scripts/normalize-shear-csv.py';CLI=Path('/tmp/gendesign-stage2-fresh-20261026/debug/gendesign');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory(prefix='gendesign-shear-csv-') as d:
+ root=Path(d);source=root/'synthetic.csv';source.write_text('strain_percent,stress_mpa\n0,0\n0.05,0.75\n0.10,1.5\n0.15,2.25\n');mapping=root/'mapping.json';mapped={'specimen_id':'synthetic','mode':'g23','delimiter':',','shear_strain_column':'strain_percent','shear_strain_to_fraction':0.01,'shear_stress_column':'stress_mpa','shear_stress_to_pa':1e6,'sample_start':0,'sample_end':4,'normalization_notes':'synthetic measured-column fixture'};mapping.write_text(json.dumps(mapped));output=root/'normalized.json';args=['python3',str(NORMALIZER),'--csv',str(source),'--mapping',str(mapping),'--output',str(output)]
+ subprocess.run(args,check=True,capture_output=True,text=True);data=json.loads(output.read_text());assert data['source_sha256']==sha(source) and sha(mapping) in data['normalization_description'];fit=json.loads(subprocess.run([str(CLI),'calibration-fit-shear',str(output),str(source)],check=True,capture_output=True,text=True).stdout);assert fit['mode']=='g23' and math.isclose(fit['shear_modulus_pa'],1.5e9,rel_tol=1e-12)
+ assert subprocess.run(args,capture_output=True).returncode!=0
+ invalid=root/'invalid.json';bad=dict(mapped,shear_stress_to_pa=0);invalid.write_text(json.dumps(bad));bad_output=root/'bad-output.json';bad_args=['python3',str(NORMALIZER),'--csv',str(source),'--mapping',str(invalid),'--output',str(bad_output)];assert subprocess.run(bad_args,capture_output=True).returncode!=0 and not bad_output.exists()
+ invalid.write_text('{"mode":"g12","mode":"g23"}');assert subprocess.run(bad_args,capture_output=True).returncode!=0
+ invalid.write_text(json.dumps(mapped));source.write_text('strain_percent,stress_mpa\n0,0\n.05,nan\n.1,1\n');assert subprocess.run(bad_args,capture_output=True).returncode!=0 and not bad_output.exists()
+ changed=subprocess.run([str(CLI),'calibration-fit-shear',str(output),str(source)],capture_output=True,text=True);assert changed.returncode!=0
+ report={'synthetic_only':True,'mode':'g23','shear_modulus_pa':fit['shear_modulus_pa'],'mapping_and_source_hashes_retained':True,'existing_output_invalid_scale_duplicate_mapping_nonfinite_and_changed_source_refused':True,'normalizer_sha256':sha(NORMALIZER),'test_sha256':sha(Path(__file__)),'cli_sha256':sha(CLI),'qualification':'unverified_pilot_fit','limitations':['synthetic numerical example','column meaning, conversion, axes, method and source provenance require independent review','no physical calibration']}
+ (ROOT/'outputs/stage2-benchmarks/synthetic-shear-csv-normalization.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

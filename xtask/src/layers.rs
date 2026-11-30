@@ -72,6 +72,7 @@ pub const TABLE: &[(&str, Class)] = &[
     // the stable snapshot analysis tools read designs through (reads designs with io)
     ("exchange", Class::Layer(3)),
     ("engine", Class::Layer(4)),
+    ("gendesign-client", Class::Layer(5)),
     ("ui-egui", Class::Layer(5)),
     ("gpu", Class::Layer(5)),
     ("mcp", Class::Layer(5)),

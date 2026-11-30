@@ -3699,6 +3699,7 @@ pub fn take_theme_paste(app: &mut SolveApp, ctx: &egui::Context) {
 }
 
 /// Files dropped on the theme Import tile are themes to import, not designs to open (#8226).
+#[cfg(not(target_arch = "wasm32"))]
 pub fn take_theme_drops(app: &mut SolveApp, ctx: &egui::Context) {
     if !theme_drop_target(app, ctx) || !ctx.input(|i| !i.raw.dropped_files.is_empty()) {
         return;

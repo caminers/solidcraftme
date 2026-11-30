@@ -1,0 +1,42 @@
+{
+  "ar": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "de": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "en": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "he": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "ja": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "ko": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "vi": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  },
+  "zh": {
+    "ui.gendesign.summary_launcher_snapshot": "Sealed launcher snapshot SHA-256",
+    "ui.gendesign.summary_snapshot_scope": "These hashes identify immutable executable snapshots used for launch. The record is unauthenticated and excludes dynamic libraries.",
+    "ui.gendesign.summary_worker_snapshot": "Sealed worker snapshot SHA-256"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "AnalysisLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_seconds": {
+          "format": "uint64",
+          "maximum": 86400,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "file_bytes": {
+          "format": "uint64",
+          "maximum": 4294967296,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "virtual_bytes": {
+          "format": "uint64",
+          "maximum": 68719476736,
+          "minimum": 67108864,
+          "type": "integer"
+        },
+        "wall_ms": {
+          "format": "uint64",
+          "maximum": 86400000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "virtual_bytes",
+        "cpu_seconds",
+        "file_bytes",
+        "wall_ms"
+      ],
+      "type": "object"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "generation": {
+      "format": "uint64",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "limits": {
+      "$ref": "#/$defs/AnalysisLimits"
+    },
+    "project_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "work_order": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "worker_observation": true
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "run_id",
+    "generation",
+    "request_sha256",
+    "work_order",
+    "worker_observation",
+    "limits"
+  ],
+  "title": "ExecutionRecord",
+  "type": "object"
+}

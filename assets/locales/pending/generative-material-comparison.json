@@ -1,0 +1,50 @@
+{
+  "ar": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "de": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "en": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "he": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "ja": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "ko": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "vi": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  },
+  "zh": {
+    "ui.gendesign.material_differ": "Research material values differ from the captured material card.",
+    "ui.gendesign.material_match": "Service reports matching material values; calibration remains unverified.",
+    "ui.gendesign.material_missing": "The captured study has no material card to compare.",
+    "ui.gendesign.material_unavailable": "Material comparison is unavailable or not reported."
+  }
+}

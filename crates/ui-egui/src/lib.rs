@@ -122,6 +122,8 @@ pub mod fonts;
 pub mod forms_prototype;
 pub use solidcraft_ui_kit::frame;
 pub mod frame_rate;
+pub mod generative_analysis;
+mod generative_study;
 pub mod gizmo;
 pub mod gpu;
 pub mod help;
@@ -5109,6 +5111,7 @@ impl SolveApp {
         if resume_ui::is_long_pause(self.now, frame_time) {
             resume_ui::after_long_pause(ctx);
         }
+        generative_study::tick(self, ctx);
         frame_watch::begin(self);
         refused_part::next_frame(self, ctx);
         gpu::tick_tessellation(self);
@@ -5205,6 +5208,7 @@ impl SolveApp {
         workshop::tick(self, ctx);
         if self.issue_report.draft.is_none() && self.file_picker.is_none() {
             // Files dropped on the theme Import tile are themes (#8226).
+            #[cfg(not(target_arch = "wasm32"))]
             prefs::take_theme_drops(self, ctx);
             // Files dropped on the agent chat attach to its next message instead.
             agent_chat::take_drops(self, ctx);

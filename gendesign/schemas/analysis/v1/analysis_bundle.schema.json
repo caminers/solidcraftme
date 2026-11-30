@@ -1,0 +1,320 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "BundleKind": {
+      "enum": [
+        "numerical_verification_bundle"
+      ],
+      "type": "string"
+    },
+    "LoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "fixed_dofs": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "force_n": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "region",
+        "force_n",
+        "fixed_dofs"
+      ],
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "material_fraction": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "material_fraction"
+      ],
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "face": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/RegionRole"
+        }
+      },
+      "required": [
+        "name",
+        "body",
+        "face",
+        "role"
+      ],
+      "type": "object"
+    },
+    "RegionRole": {
+      "enum": [
+        "preserve",
+        "load",
+        "support",
+        "obstacle"
+      ],
+      "type": "string"
+    },
+    "Revision": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_units": {
+          "type": "string"
+        },
+        "face_map": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "geometry_fingerprint": {
+          "type": "string"
+        },
+        "host_commit": {
+          "type": "string"
+        },
+        "revision_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "source_to_analysis_scale": {
+          "format": "double",
+          "type": "number"
+        },
+        "source_units": {
+          "type": "string"
+        },
+        "study": {
+          "$ref": "#/$defs/Study"
+        },
+        "surface": {
+          "$ref": "#/$defs/Artifact"
+        }
+      },
+      "required": [
+        "schema_version",
+        "revision_id",
+        "study",
+        "host_commit",
+        "source",
+        "surface",
+        "face_map",
+        "geometry_fingerprint",
+        "source_units",
+        "source_to_analysis_scale",
+        "analysis_units"
+      ],
+      "type": "object"
+    },
+    "Study": {
+      "additionalProperties": false,
+      "properties": {
+        "build_rotation": {
+          "description": "Build frame columns in the part frame; right-handed orthonormal rotation.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "load_cases": {
+          "items": {
+            "$ref": "#/$defs/LoadCase"
+          },
+          "type": "array"
+        },
+        "load_duration_s": {
+          "format": "double",
+          "type": "number"
+        },
+        "material_card": true,
+        "objective": {
+          "$ref": "#/$defs/Objective"
+        },
+        "process_profile": {
+          "description": "Namespaced, versioned printer/material/slicer data. Stage 1 claims no calibration."
+        },
+        "project_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/Region"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 1,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "service_temperature_k": {
+          "format": "double",
+          "type": "number"
+        },
+        "study_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "project_id",
+        "study_id",
+        "title",
+        "regions",
+        "load_cases",
+        "process_profile",
+        "objective",
+        "service_temperature_k",
+        "load_duration_s",
+        "build_rotation"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "blobs": {
+      "additionalProperties": {
+        "format": "uint64",
+        "maximum": 33554432,
+        "minimum": 1,
+        "type": "integer"
+      },
+      "description": "Complete, sorted, unique blob closure; digest to exact byte length.",
+      "maxProperties": 8192,
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[0-9a-f]{64}$"
+      },
+      "type": "object"
+    },
+    "history": {
+      "description": "All immutable records in order, ending in the exact completed head.",
+      "items": {
+        "$ref": "#/$defs/Artifact"
+      },
+      "maxItems": 512,
+      "minItems": 1,
+      "type": "array"
+    },
+    "kind": {
+      "$ref": "#/$defs/BundleKind"
+    },
+    "project_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "request": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "revision": {
+      "$ref": "#/$defs/Revision"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "project_id",
+    "run_id",
+    "request",
+    "revision",
+    "history",
+    "blobs"
+  ],
+  "title": "AnalysisBundle",
+  "type": "object"
+}

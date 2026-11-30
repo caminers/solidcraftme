@@ -1714,6 +1714,8 @@ impl Drop for DriverClient {
         solidcraft_3dx_client::stop();
     }
 }
+#[cfg(unix)]
+use solidcraft_gendesign_client as study_client;
 
 /// Ends the process with the CLI's status.
 ///
@@ -1740,6 +1742,7 @@ fn main() -> eframe::Result {
     // it has no window to lose and no design to restore.
     #[cfg(unix)]
     if solidcraft_cli::invoked_as_cli() {
+        study_client::install();
         cli_exit(solidcraft_cli::run());
     }
     // macOS: the helper that starts the app again after a crash; it never shows anything.
@@ -1753,6 +1756,8 @@ fn main() -> eframe::Result {
     watchdog::supervise();
     // A start after a crash: open what the crashed run had open.
     let restart = watchdog::claim().flatten();
+    #[cfg(unix)]
+    study_client::install();
     #[cfg(target_os = "macos")]
     objc2_foundation::NSProcessInfo::processInfo().setProcessName(objc2_foundation::ns_string!("SolidCraft"));
     mark("main");
@@ -2129,7 +2134,7 @@ fn main() -> eframe::Result {
     #[cfg(all(unix, not(target_os = "macos")))]
     let mut options = options;
     #[cfg(all(unix, not(target_os = "macos")))]
-    let x11 = {
+    let (x11, force_wayland) = {
         // SOLIDCRAFT_WAYLAND wins over Preferences › Graphics › Window system (#3083).
         let environment = solidcraft_engine::geom::env::var("WAYLAND");
         let preference = window_system_preference();
@@ -2141,12 +2146,31 @@ fn main() -> eframe::Result {
             std::env::var("XDG_CURRENT_DESKTOP").ok().as_deref(),
             wayland_override,
         );
-        // Without a Wayland socket winit opens on X11 anyway.
-        let _ = WINDOW_SYSTEM.set(if x11 || !wayland_display { "x11" } else { "wayland" });
-        x11
+        let force_wayland = startup::require_keyboard_libraries(
+            xkbcommon_dl::xkbcommon_option().is_some(),
+            xkbcommon_dl::x11::xkbcommon_x11_option().is_some(),
+            x11,
+            wayland_display || std::env::var_os("WAYLAND_SOCKET").is_some(),
+        )
+        .map_err(|error| eframe::Error::AppCreation(Box::new(std::io::Error::other(error))))?;
+        // Without a Wayland socket winit opens on X11 anyway. When X11's keyboard
+        // library is missing, force the valid Wayland route instead of falling back.
+        let _ = WINDOW_SYSTEM.set(if force_wayland {
+            "wayland"
+        } else if x11 || !wayland_display {
+            "x11"
+        } else {
+            "wayland"
+        });
+        (x11, force_wayland)
     };
     #[cfg(all(unix, not(target_os = "macos")))]
-    if x11 {
+    if force_wayland {
+        options.event_loop_builder = Some(Box::new(|b| {
+            use winit::platform::wayland::EventLoopBuilderExtWayland;
+            b.with_wayland();
+        }));
+    } else if x11 {
         options.event_loop_builder = Some(Box::new(|b| {
             use winit::platform::x11::EventLoopBuilderExtX11;
             b.with_x11();

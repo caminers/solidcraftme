@@ -1,0 +1,34 @@
+{
+  "ar": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "de": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "en": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "he": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "ja": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "ko": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "vi": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  },
+  "zh": {
+    "ui.gendesign.launcher_present": "Launcher path configured.",
+    "ui.gendesign.limit_observed_once": "Requested limits matched one process sample; ongoing and aggregate enforcement are not verified."
+  }
+}

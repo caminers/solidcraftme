@@ -1,0 +1,86 @@
+solid OA45P-12
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 53.431458 60.502525 0.000000
+      vertex 166.568542 159.497475 0.000000
+      vertex 60.502525 53.431458 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 53.431458 60.502525 4.200000
+      vertex 60.502525 53.431458 4.200000
+      vertex 166.568542 159.497475 4.200000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 166.568542 159.497475 0.000000
+      vertex 53.431458 60.502525 0.000000
+      vertex 159.497475 166.568542 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 166.568542 159.497475 4.200000
+      vertex 159.497475 166.568542 4.200000
+      vertex 53.431458 60.502525 4.200000
+    endloop
+  endfacet
+  facet normal 0.707107 -0.707107 0.000000
+    outer loop
+      vertex 60.502525 53.431458 0.000000
+      vertex 166.568542 159.497475 0.000000
+      vertex 166.568542 159.497475 4.200000
+    endloop
+  endfacet
+  facet normal 0.707107 -0.707107 0.000000
+    outer loop
+      vertex 60.502525 53.431458 0.000000
+      vertex 166.568542 159.497475 4.200000
+      vertex 60.502525 53.431458 4.200000
+    endloop
+  endfacet
+  facet normal 0.707107 0.707107 0.000000
+    outer loop
+      vertex 166.568542 159.497475 0.000000
+      vertex 159.497475 166.568542 0.000000
+      vertex 159.497475 166.568542 4.200000
+    endloop
+  endfacet
+  facet normal 0.707107 0.707107 0.000000
+    outer loop
+      vertex 166.568542 159.497475 0.000000
+      vertex 159.497475 166.568542 4.200000
+      vertex 166.568542 159.497475 4.200000
+    endloop
+  endfacet
+  facet normal -0.707107 0.707107 0.000000
+    outer loop
+      vertex 159.497475 166.568542 0.000000
+      vertex 53.431458 60.502525 0.000000
+      vertex 53.431458 60.502525 4.200000
+    endloop
+  endfacet
+  facet normal -0.707107 0.707107 0.000000
+    outer loop
+      vertex 159.497475 166.568542 0.000000
+      vertex 53.431458 60.502525 4.200000
+      vertex 159.497475 166.568542 4.200000
+    endloop
+  endfacet
+  facet normal -0.707107 -0.707107 0.000000
+    outer loop
+      vertex 53.431458 60.502525 0.000000
+      vertex 60.502525 53.431458 0.000000
+      vertex 60.502525 53.431458 4.200000
+    endloop
+  endfacet
+  facet normal -0.707107 -0.707107 0.000000
+    outer loop
+      vertex 53.431458 60.502525 0.000000
+      vertex 60.502525 53.431458 4.200000
+      vertex 53.431458 60.502525 4.200000
+    endloop
+  endfacet
+endsolid OA45P-12

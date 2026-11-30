@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/contracts", "crates/analysis", "crates/artifacts", "crates/service", "crates/topopt", "crates/meshops", "apps/gendesign-cli"]
+exclude = [".work"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+gendesign-contracts = { path = "crates/contracts" }
+gendesign-artifacts = { path = "crates/artifacts" }
+gendesign-service = { path = "crates/service" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+schemars = "1.2"
+sha2 = "0.10"
+uuid = { version = "1.28", features = ["v4", "js"] }
+rusqlite = { version = "0.40.2", default-features = false, features = ["bundled", "fallible_uint"] }
+tempfile = "3.27"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.dev]
+debug = 0
+
+[profile.test]
+debug = 0
+
+# The topology-optimization kernels are unusable without optimization; this
+# override affects only the new crates' dev/test builds.
+[profile.dev.package.gendesign-topopt]
+opt-level = 3
+
+[profile.dev.package.gendesign-meshops]
+opt-level = 3

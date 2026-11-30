@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "ClosedInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "format": "double",
+          "type": "number"
+        },
+        "min": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "load_duration_s": {
+      "$ref": "#/$defs/ClosedInterval"
+    },
+    "relative_humidity_fraction": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClosedInterval"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "strain_rate_per_s": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ClosedInterval"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "temperature_k": {
+      "$ref": "#/$defs/ClosedInterval"
+    }
+  },
+  "required": [
+    "schema_version",
+    "temperature_k",
+    "load_duration_s"
+  ],
+  "title": "DeclaredEnvelope",
+  "type": "object"
+}

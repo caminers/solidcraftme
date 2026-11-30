@@ -1,0 +1,50 @@
+{
+  "ar": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "de": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "en": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "he": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "ja": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "ko": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "vi": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  },
+  "zh": {
+    "ui.gendesign.cuboid_catalog_required": "Capture the current study and find its objects before creating a mesh.",
+    "ui.gendesign.cuboid_choose_object": "Select a captured object",
+    "ui.gendesign.cuboid_list_objects": "Find captured objects",
+    "ui.gendesign.cuboid_no_objects": "No exact object bindings were found in this capture."
+  }
+}

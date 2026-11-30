@@ -1,0 +1,86 @@
+solid OA45-13
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 65.428932 112.100000 0.000000
+      vertex 154.571068 112.100000 75.000000
+      vertex 79.571068 112.100000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 65.428932 107.900000 0.000000
+      vertex 79.571068 107.900000 0.000000
+      vertex 154.571068 107.900000 75.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 154.571068 112.100000 75.000000
+      vertex 65.428932 112.100000 0.000000
+      vertex 140.428932 112.100000 75.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 154.571068 107.900000 75.000000
+      vertex 140.428932 107.900000 75.000000
+      vertex 65.428932 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.707107 0.000000 -0.707107
+    outer loop
+      vertex 79.571068 112.100000 0.000000
+      vertex 154.571068 112.100000 75.000000
+      vertex 154.571068 107.900000 75.000000
+    endloop
+  endfacet
+  facet normal 0.707107 0.000000 -0.707107
+    outer loop
+      vertex 79.571068 112.100000 0.000000
+      vertex 154.571068 107.900000 75.000000
+      vertex 79.571068 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 154.571068 112.100000 75.000000
+      vertex 140.428932 112.100000 75.000000
+      vertex 140.428932 107.900000 75.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 154.571068 112.100000 75.000000
+      vertex 140.428932 107.900000 75.000000
+      vertex 154.571068 107.900000 75.000000
+    endloop
+  endfacet
+  facet normal -0.707107 0.000000 0.707107
+    outer loop
+      vertex 140.428932 112.100000 75.000000
+      vertex 65.428932 112.100000 0.000000
+      vertex 65.428932 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal -0.707107 0.000000 0.707107
+    outer loop
+      vertex 140.428932 112.100000 75.000000
+      vertex 65.428932 107.900000 0.000000
+      vertex 140.428932 107.900000 75.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 65.428932 112.100000 0.000000
+      vertex 79.571068 112.100000 0.000000
+      vertex 79.571068 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 65.428932 112.100000 0.000000
+      vertex 79.571068 107.900000 0.000000
+      vertex 65.428932 107.900000 0.000000
+    endloop
+  endfacet
+endsolid OA45-13

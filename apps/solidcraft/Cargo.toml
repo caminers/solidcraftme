@@ -38,6 +38,7 @@ neg_cmp_op_on_partial_ord = "allow"
 print_stderr = "deny"
 
 [dependencies]
+solidcraft-gendesign-client = { workspace = true }
 solidcraft-viewport-gpu = { workspace = true }
 # Our own window runner, when asked for (`own_runner`).
 solidcraft-window-gpu = { workspace = true }
@@ -145,6 +146,8 @@ solidcraft-cli = { path = "../solidcraft-cli" }
 signal-hook = { version = "0.4.5", default-features = false, features = ["iterator"] }
 
 [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+# Probe the existing MIT-licensed keyboard loader before winit uses its panic-on-missing handles.
+xkbcommon-dl = { version = "0.4.2", features = ["x11"] }
 winit = { version = "0.30", default-features = false, features = ["x11"] }
 # Bringing the window forward on X11 when a close asks about unsaved designs (src/come_forward.rs):
 # the window's id, and the window manager request winit doesn't send (MIT OR Apache-2.0; both

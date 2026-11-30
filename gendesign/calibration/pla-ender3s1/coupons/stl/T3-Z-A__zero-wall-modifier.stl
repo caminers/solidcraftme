@@ -1,0 +1,86 @@
+solid T3-Z-A_zero_wall_modifier
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 104.000000 113.100000 0.000000
+      vertex 116.000000 106.900000 0.000000
+      vertex 104.000000 106.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 104.000000 113.100000 101.000000
+      vertex 104.000000 106.900000 101.000000
+      vertex 116.000000 106.900000 101.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 116.000000 106.900000 0.000000
+      vertex 104.000000 113.100000 0.000000
+      vertex 116.000000 113.100000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 116.000000 106.900000 101.000000
+      vertex 116.000000 113.100000 101.000000
+      vertex 104.000000 113.100000 101.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 104.000000 106.900000 0.000000
+      vertex 116.000000 106.900000 0.000000
+      vertex 116.000000 106.900000 101.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 104.000000 106.900000 0.000000
+      vertex 116.000000 106.900000 101.000000
+      vertex 104.000000 106.900000 101.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 116.000000 106.900000 0.000000
+      vertex 116.000000 113.100000 0.000000
+      vertex 116.000000 113.100000 101.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 116.000000 106.900000 0.000000
+      vertex 116.000000 113.100000 101.000000
+      vertex 116.000000 106.900000 101.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 116.000000 113.100000 0.000000
+      vertex 104.000000 113.100000 0.000000
+      vertex 104.000000 113.100000 101.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 116.000000 113.100000 0.000000
+      vertex 104.000000 113.100000 101.000000
+      vertex 116.000000 113.100000 101.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 104.000000 113.100000 0.000000
+      vertex 104.000000 106.900000 0.000000
+      vertex 104.000000 106.900000 101.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 104.000000 113.100000 0.000000
+      vertex 104.000000 106.900000 101.000000
+      vertex 104.000000 113.100000 101.000000
+    endloop
+  endfacet
+endsolid T3-Z-A_zero_wall_modifier

@@ -216,8 +216,16 @@ pub fn run<'a>(mut options: RunOptions, create: impl FnOnce(Created) -> Box<dyn 
             None => run_without_window(ctx, immediate),
         }
     });
-    let mut runner =
-        Runner { shared, app: None, create: Some(Box::new(create)), waker, saved_at: Instant::now(), error: None, reset: DeviceReset::default() };
+    let mut runner = Runner {
+        shared,
+        app: None,
+        create: Some(Box::new(create)),
+        waker,
+        saved_at: Instant::now(),
+        error: None,
+        reset: DeviceReset::default(),
+        input: AppInput::default(),
+    };
     event_loop.run_app(&mut runner)?;
     match runner.error.take() {
         Some(error) => Err(error),
@@ -595,6 +603,35 @@ fn run_without_window(ctx: &egui::Context, immediate: ImmediateViewport<'_>) {
     drop(ctx.run_ui(raw, |ui| viewport_ui_cb(ui)));
 }
 
+/// Hook-generated input held across logic-only ticks until a painted UI pass consumes it.
+#[derive(Default)]
+struct AppInput {
+    pending: egui::RawInput,
+}
+
+impl AppInput {
+    fn prepare(&mut self, app: &mut dyn App, ctx: &egui::Context, next: egui::RawInput) -> egui::RawInput {
+        let mut input = std::mem::take(&mut self.pending);
+        input.append(next);
+        app.raw_input_hook(ctx, &mut input);
+        input
+    }
+
+    fn run_logic(&mut self, app: &mut dyn App, ctx: &egui::Context, frame: &Frame<'_>, next: egui::RawInput) -> egui::LogicOutput {
+        let input = self.prepare(app, ctx, next);
+        let output = ctx.run_logic(&input, |ctx| app.logic(ctx, frame));
+        // Logic does not consume UI events. Keep everything the hook produced, as eframe
+        // does, and prepend it to the next painted pass's window input.
+        self.pending = input;
+        if !self.pending.events.is_empty() {
+            // The last queued release may have emptied the app's synthetic queue, so its
+            // logic no longer asks for a repaint. This input still needs a UI pass.
+            ctx.request_repaint();
+        }
+        output
+    }
+}
+
 struct Runner<'a> {
     shared: Rc<RefCell<Shared>>,
     /// Made once the main window is up.
@@ -607,6 +644,7 @@ struct Runner<'a> {
     error: Option<RunError>,
     /// The app's requests for a new device ([`Created::reset`]).
     reset: DeviceReset,
+    input: AppInput,
 }
 
 impl Runner<'_> {
@@ -642,17 +680,16 @@ impl Runner<'_> {
         ctx.request_repaint();
     }
 
-    /// The app's logic alone, without painting: no input is taken, so the next pass still has it.
+    /// The app's logic alone, without painting: input from the hook waits for the next UI pass.
     fn run_logic(&mut self, event_loop: &ActiveEventLoop) {
         let Some(app) = self.app.as_mut() else { return };
-        let (ctx, render_state, mut raw) = {
+        let (ctx, render_state, raw) = {
             let shared = self.shared.borrow();
             let mut raw = egui::RawInput { viewport_id: ViewportId::ROOT, ..Default::default() };
             raw.viewports = shared.viewports.iter().map(|(id, v)| (*id, v.info.clone())).collect();
             (shared.ctx.clone(), shared.painter.render_state(), raw)
         };
-        app.raw_input_hook(&ctx, &mut raw);
-        let output = ctx.run_logic(&raw, |ctx| app.logic(ctx, &Frame { render_state: render_state.as_ref() }));
+        let output = self.input.run_logic(app.as_mut(), &ctx, &Frame { render_state: render_state.as_ref() }, raw);
         let mut shared = self.shared.borrow_mut();
         if let Some(viewport) = shared.viewports.get_mut(&ViewportId::ROOT)
             && let (Some(window), Some(state)) = (viewport.window.clone(), viewport.state.as_mut())
@@ -722,7 +759,7 @@ impl Runner<'_> {
         // No borrow is held here: immediate viewports shown by this pass take it.
         let root = ui_cb.is_none();
         if root {
-            app.raw_input_hook(&ctx, &mut input);
+            input = self.input.prepare(app.as_mut(), &ctx, input);
         }
         let close_requested = root && input.viewport().close_requested();
         let output = match &ui_cb {
@@ -965,6 +1002,89 @@ mod tests {
     use web_time::Instant;
 
     use super::{DueRepaint, due_repaint, paints_without_redraw_request, throttled_repaint_at};
+
+    /// Control requests can wake several logic-only ticks between two real UI passes.
+    /// Hook input (including the last release) must survive those ticks, in order and once.
+    #[test]
+    fn logic_only_ticks_keep_control_input_for_one_painted_click() {
+        struct ClickApp {
+            queued: std::collections::VecDeque<egui::Event>,
+            clicks: usize,
+            button: egui::Rect,
+        }
+        impl super::App for ClickApp {
+            fn raw_input_hook(&mut self, _: &egui::Context, raw: &mut egui::RawInput) {
+                if let Some(event) = self.queued.pop_front() {
+                    raw.events.push(event);
+                }
+            }
+            fn ui(&mut self, ui: &mut egui::Ui, _: &super::Frame<'_>) {
+                if ui.put(self.button, egui::Button::new("Keep")).clicked() {
+                    self.clicks += 1;
+                }
+            }
+        }
+        let ctx = egui::Context::default();
+        let frame = super::Frame { render_state: None };
+        let button = egui::Rect::from_min_size(egui::pos2(20.0, 20.0), egui::vec2(100.0, 30.0));
+        let at = button.center();
+        let input =
+            || egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(320.0, 240.0))), ..Default::default() };
+        let events = vec![
+            egui::Event::PointerMoved(at),
+            egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: true, modifiers: Default::default() },
+            egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: false, modifiers: Default::default() },
+        ];
+        let mut app = ClickApp { queued: Default::default(), clicks: 0, button };
+        // First show the real widget, as the control channel's handles discover it.
+        drop(ctx.run_ui(input(), |ui| super::App::ui(&mut app, ui, &frame)));
+        app.queued.extend(events.clone());
+        let mut pending = super::AppInput::default();
+        for _ in 0..6 {
+            drop(pending.run_logic(&mut app, &ctx, &frame, input()));
+            assert_eq!(app.clicks, 0, "logic-only ticks never activate widgets");
+        }
+        let painted = pending.prepare(&mut app, &ctx, input());
+        assert_eq!(painted.events, events, "read-only control wakes must not lose or reorder hook input");
+        assert!(ctx.has_requested_repaint(), "even the last release asks for the painted pass that consumes it");
+        drop(ctx.run_ui(painted, |ui| super::App::ui(&mut app, ui, &frame)));
+        assert_eq!(app.clicks, 1, "the queued press and release reach the real button");
+        let next = pending.prepare(&mut app, &ctx, input());
+        assert!(next.events.is_empty(), "the painted pass consumes the retained input once");
+        drop(ctx.run_ui(next, |ui| super::App::ui(&mut app, ui, &frame)));
+        assert_eq!(app.clicks, 1);
+    }
+
+    #[test]
+    fn pending_hook_input_precedes_new_window_input_without_replaying_it() {
+        struct HookApp;
+        impl super::App for HookApp {
+            fn raw_input_hook(&mut self, _: &egui::Context, raw: &mut egui::RawInput) {
+                raw.events.push(egui::Event::Text("hook".into()));
+            }
+            fn ui(&mut self, _: &mut egui::Ui, _: &super::Frame<'_>) {}
+        }
+        let mut pending = super::AppInput { pending: egui::RawInput { events: vec![egui::Event::Text("retained".into())], ..Default::default() } };
+        let next = egui::RawInput {
+            events: vec![egui::Event::Text("window".into()), egui::Event::ModifiersChanged(egui::Modifiers::ALT)],
+            focused: false,
+            time: Some(2.0),
+            ..Default::default()
+        };
+        let prepared = pending.prepare(&mut HookApp, &egui::Context::default(), next);
+        assert_eq!(
+            prepared.events,
+            vec![
+                egui::Event::Text("retained".into()),
+                egui::Event::Text("window".into()),
+                egui::Event::ModifiersChanged(egui::Modifiers::ALT),
+                egui::Event::Text("hook".into()),
+            ]
+        );
+        assert!(!prepared.focused, "the newest window state wins");
+        assert_eq!(prepared.time, Some(2.0));
+        assert!(pending.pending.events.is_empty(), "the next painted pass takes the retained input");
+    }
 
     #[test]
     fn a_repaint_asked_for_during_the_last_pass_still_paints() {

@@ -35,6 +35,7 @@ profile = ["solidcraft-engine/profile"]
 solidcore-profile = ["solidcraft-engine/solidcore-profile"]
 
 [dependencies]
+solidcraft-gendesign-client = { workspace = true }
 solidcraft-viewport-gpu = { workspace = true }
 solidcraft-viewport = { workspace = true }
 solidcore-record = { workspace = true }

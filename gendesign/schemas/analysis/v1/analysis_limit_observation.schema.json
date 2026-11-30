@@ -1,0 +1,61 @@
+{
+  "$defs": {
+    "LimitPair": {
+      "additionalProperties": false,
+      "properties": {
+        "hard": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "soft": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "soft",
+        "hard"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cpu_seconds": {
+      "$ref": "#/$defs/LimitPair"
+    },
+    "file_bytes": {
+      "$ref": "#/$defs/LimitPair"
+    },
+    "sampled_at_ms": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "status": {
+      "const": "requested_limits_observed_at_sample",
+      "type": "string"
+    },
+    "virtual_bytes": {
+      "$ref": "#/$defs/LimitPair"
+    }
+  },
+  "required": [
+    "status",
+    "sampled_at_ms",
+    "cpu_seconds",
+    "file_bytes",
+    "virtual_bytes"
+  ],
+  "title": "LimitObservation",
+  "type": "object"
+}

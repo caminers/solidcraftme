@@ -1,0 +1,28 @@
+[package]
+name = "gendesign-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lints]
+workspace = true
+[features]
+test-hooks = ["gendesign-artifacts/test-hooks"]
+exact-jacobian = ["gendesign-analysis/exact-jacobian", "gendesign-artifacts/exact-jacobian"]
+
+[[example]]
+name = "native_analysis_lifecycle"
+required-features = ["exact-jacobian"]
+
+[dependencies]
+gendesign-contracts.workspace = true
+gendesign-artifacts.workspace = true
+gendesign-analysis = { path = "../analysis" }
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+zip = { version = "9.0.4", default-features = false, features = ["deflate"] }
+quick-xml = "0.41"
+tempfile.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1.5", features = ["fs", "process"] }

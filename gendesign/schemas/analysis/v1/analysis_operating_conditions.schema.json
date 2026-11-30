@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "load_duration_s": {
+      "format": "double",
+      "minimum": 0,
+      "type": "number"
+    },
+    "relative_humidity_fraction": {
+      "format": "double",
+      "maximum": 1,
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "strain_rate_per_s": {
+      "format": "double",
+      "minimum": 0,
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "temperature_k": {
+      "exclusiveMinimum": 0,
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "temperature_k",
+    "load_duration_s",
+    "strain_rate_per_s",
+    "relative_humidity_fraction"
+  ],
+  "title": "OperatingConditions",
+  "type": "object"
+}

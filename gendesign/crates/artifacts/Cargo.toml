@@ -1,0 +1,18 @@
+[package]
+name = "gendesign-artifacts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lints]
+workspace = true
+[features]
+test-hooks = []
+exact-jacobian = ["gendesign-analysis/exact-jacobian"]
+[dependencies]
+gendesign-contracts.workspace = true
+gendesign-analysis = { path = "../analysis" }
+serde.workspace = true
+serde_json.workspace = true
+csv = "1.4.0"
+[dev-dependencies]
+tempfile.workspace = true

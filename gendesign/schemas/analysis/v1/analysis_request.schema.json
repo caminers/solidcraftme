@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "AnalysisCaseBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "load_case_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "support_case_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "load_case_name",
+        "support_case_name"
+      ],
+      "type": "object"
+    },
+    "AnalysisPurpose": {
+      "enum": [
+        "numerical_verification",
+        "engineering_prediction"
+      ],
+      "type": "string"
+    },
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "OperatingConditions": {
+      "additionalProperties": false,
+      "properties": {
+        "load_duration_s": {
+          "format": "double",
+          "minimum": 0,
+          "type": "number"
+        },
+        "relative_humidity_fraction": {
+          "format": "double",
+          "maximum": 1,
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "schema_version": {
+          "const": 1,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "strain_rate_per_s": {
+          "format": "double",
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature_k": {
+          "exclusiveMinimum": 0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "schema_version",
+        "temperature_k",
+        "load_duration_s",
+        "strain_rate_per_s",
+        "relative_humidity_fraction"
+      ],
+      "type": "object"
+    },
+    "Solver": {
+      "enum": [
+        "rust_hex8_v1"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "engineering_prediction"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "boundary_evidence": {
+            "type": "object"
+          },
+          "conditions": {
+            "properties": {
+              "relative_humidity_fraction": {
+                "type": "number"
+              },
+              "strain_rate_per_s": {
+                "type": "number"
+              }
+            }
+          },
+          "geometry_evidence": {
+            "type": "object"
+          },
+          "material_evidence": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "geometry_evidence",
+          "material_evidence",
+          "boundary_evidence"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "boundary_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/AnalysisCaseBinding"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "conditions": {
+      "$ref": "#/$defs/OperatingConditions"
+    },
+    "geometry_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "material_evidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "material_profile": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "material_to_part": {
+      "items": {
+        "items": {
+          "format": "double",
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "mesh_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "process_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/AnalysisPurpose"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "revision_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "revision_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "solver": {
+      "$ref": "#/$defs/Solver"
+    },
+    "study_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "project_id",
+    "study_id",
+    "revision_id",
+    "revision_sha256",
+    "process_sha256",
+    "solver",
+    "purpose",
+    "input",
+    "material_profile",
+    "mesh_sha256",
+    "material_to_part",
+    "cases",
+    "conditions"
+  ],
+  "title": "AnalysisRequest",
+  "type": "object"
+}

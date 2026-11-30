@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "LimitObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_seconds": {
+          "$ref": "#/$defs/LimitPair"
+        },
+        "file_bytes": {
+          "$ref": "#/$defs/LimitPair"
+        },
+        "sampled_at_ms": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "const": "requested_limits_observed_at_sample",
+          "type": "string"
+        },
+        "virtual_bytes": {
+          "$ref": "#/$defs/LimitPair"
+        }
+      },
+      "required": [
+        "status",
+        "sampled_at_ms",
+        "cpu_seconds",
+        "file_bytes",
+        "virtual_bytes"
+      ],
+      "type": "object"
+    },
+    "LimitPair": {
+      "additionalProperties": false,
+      "properties": {
+        "hard": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "soft": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "soft",
+        "hard"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "execution": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "exit_code": {
+      "const": 0,
+      "format": "int32",
+      "type": "integer"
+    },
+    "finished_at_ms": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "generation": {
+      "format": "uint64",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "observed_limits": {
+      "$ref": "#/$defs/LimitObservation"
+    },
+    "observed_worker_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "output": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "pid": {
+      "format": "uint32",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "started_at_ms": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "execution",
+    "output",
+    "pid",
+    "observed_worker_sha256",
+    "observed_limits",
+    "exit_code",
+    "started_at_ms",
+    "finished_at_ms"
+  ],
+  "title": "SupervisionReceipt",
+  "type": "object"
+}

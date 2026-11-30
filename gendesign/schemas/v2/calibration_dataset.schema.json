@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "CalibrationSpecimen": {
+      "additionalProperties": false,
+      "properties": {
+        "conditioning_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dimensions_m": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "displacement_uncertainty_m": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "force_uncertainty_n": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "instrument_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "known_issues": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mass_kg": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "measurement": {
+          "$ref": "#/$defs/Artifact",
+          "description": "Required immutable file identity; data stay in the artifact store."
+        },
+        "origin": {
+          "$ref": "#/$defs/MeasurementOrigin"
+        },
+        "original_sha256": {
+          "description": "Unknown when an independent hash of the original is unavailable.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "process_sha256": {
+          "description": "Digest of the exact frozen machine/filament/slicer/recipe record.",
+          "type": "string"
+        },
+        "relative_humidity_fraction": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "schema_version": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "source_license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "specimen_age_s": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "specimen_id": {
+          "type": "string"
+        },
+        "specimen_to_material": {
+          "description": "Column axes describe measured specimen orientation in the material frame.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "strain_rate_per_s": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "test_method": {
+          "type": "string"
+        },
+        "test_temperature_k": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "specimen_id",
+        "process_sha256",
+        "measurement",
+        "origin",
+        "source_title",
+        "test_method",
+        "known_issues"
+      ],
+      "type": "object"
+    },
+    "MeasurementOrigin": {
+      "enum": [
+        "original_instrument_file",
+        "converted_measurement_file"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Version 2 calibration dataset; runtime validation is required for limits, identity and evidence checks.",
+  "properties": {
+    "dataset_id": {
+      "type": "string"
+    },
+    "mapping_scheme": {
+      "description": "Optional explicit mapping format; absence preserves legacy records.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "process": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "schema_version": {
+      "const": 2,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "specimens": {
+      "items": {
+        "$ref": "#/$defs/CalibrationSpecimen"
+      },
+      "type": "array"
+    },
+    "supporting_documents": {
+      "description": "Optional intake mapping and unverified reference provenance. Runtime checks enforce unique roles and content identities.",
+      "items": {
+        "$ref": "#/$defs/Artifact",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "specimen_metadata_csv"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "then": {
+              "properties": {
+                "media_type": {
+                  "const": "text/csv"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "specimen_label_mapping"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "then": {
+              "properties": {
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "reference_provenance_json"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "then": {
+              "properties": {
+                "media_type": {
+                  "const": "application/json"
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "specimen_metadata_csv",
+              "specimen_label_mapping",
+              "reference_provenance_json"
+            ]
+          }
+        }
+      },
+      "maxItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "process",
+    "specimens"
+  ],
+  "title": "CalibrationDatasetV2",
+  "type": "object"
+}

@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "ConstantBasis": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "fits": {
+              "items": {
+                "$ref": "#/$defs/FitReference"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "measured",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "fits"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "inferred",
+              "type": "string"
+            },
+            "rationale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "rationale"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "unknown",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ConstantClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "$ref": "#/$defs/ConstantBasis"
+        },
+        "constant": {
+          "$ref": "#/$defs/ElasticConstant"
+        },
+        "value": {
+          "description": "Pa for E and G; dimensionless for Poisson ratios.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "constant",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "ElasticConstant": {
+      "enum": [
+        "e1",
+        "e2",
+        "e3",
+        "g12",
+        "g23",
+        "g31",
+        "nu12",
+        "nu23",
+        "nu31"
+      ],
+      "type": "string"
+    },
+    "FitReference": {
+      "additionalProperties": false,
+      "properties": {
+        "fit_sha256": {
+          "description": "Claimed fit artifact digest; verification requires the fit package itself.",
+          "type": "string"
+        },
+        "measurement_sha256": {
+          "type": "string"
+        },
+        "specimen_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "specimen_id",
+        "measurement_sha256",
+        "fit_sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "constants": {
+      "items": {
+        "$ref": "#/$defs/ConstantClaim"
+      },
+      "type": "array"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "dataset_sha256": {
+      "type": "string"
+    },
+    "process_sha256": {
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "dataset_sha256",
+    "process_sha256",
+    "constants"
+  ],
+  "title": "MaterialEvidenceDraft",
+  "type": "object"
+}

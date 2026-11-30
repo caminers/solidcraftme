@@ -1,0 +1,500 @@
+{
+  "acceptance_gates": {
+    "S1-01": "passed",
+    "S1-02": "passed",
+    "S1-03": "passed",
+    "S1-04": "passed",
+    "S1-05": "passed",
+    "S1-06": "passed",
+    "S1-07": "passed",
+    "S1-08": "passed",
+    "S1-09": "passed",
+    "S1-10": "passed",
+    "S1-11": "passed",
+    "S1-12": "passed"
+  },
+  "binaries_sha256": {
+    ".work/solidcraft/target/ci/examples/study_workflow": "f23d72dd6cdc8f7065be24aaa332e8802431ae076282608663ca9093070addbf",
+    ".work/solidcraft/target/ci/solidcraft": "636fcc2b456f3a887f6ffda4f23073198bb74bf8d2bef533d11294451900f858",
+    ".work/solidcraft/target/ci/solidcraft-cli": "a222fe7ea9c49b41aa085c4c77ab7bfbc8d844e5bc8e019b2ed5377c1a199dd0",
+    "target/debug/gendesign": "de7ebaec67608a13e2d5bbc9133fb0b0f0101c8270709d9287ff4dd9e43d491b"
+  },
+  "check_logs_sha256": {
+    "outputs/stage1-acceptance-checks/core-clippy.log": "63858472e95a429926bc4bd877ec7a6fa07f9884945a41b2c28670f8d32068ca",
+    "outputs/stage1-acceptance-checks/core-tests.log": "2757e02cf416d51e96a5893dc58e7e6c4a04e24af88baeff5d914309f8d80655",
+    "outputs/stage1-acceptance-checks/final-native-build.log": "ad12e45562e9c73e096665e7e7335251b09f7e67331839ac367d9f24d0607d76",
+    "outputs/stage1-acceptance-checks/guard-assets.log": "d820fc58a4ba34b8aac8e08ab0cab0a66f0bf813bd2c88d83be6d81ffbaf9f5c",
+    "outputs/stage1-acceptance-checks/guard-containers.log": "7ea3498c75138c3d3869bb37a028418cb390a131900c38e90c9c4f308325462c",
+    "outputs/stage1-acceptance-checks/guard-i18n.log": "5c4207e9f922a28f115b85dddaa9810124a390edc8bdcdd493fed2c2638566fd",
+    "outputs/stage1-acceptance-checks/guard-icons.log": "81653d4cdc696ab19fa736f3ede0f49f3bbadeb577528e5207d2d1f7dc478052",
+    "outputs/stage1-acceptance-checks/guard-layers.log": "1e56e5e017432db4597e06544221afbd391aae4fb85edb5bd9139c603439a9c4",
+    "outputs/stage1-acceptance-checks/guard-lists.log": "f643219b0d3c24d575119cae34d40ab84c0e399a915c6723beb847ff2a749f85",
+    "outputs/stage1-acceptance-checks/host-clippy.log": "57cef2b6a02b6f35d316f94d24245bbbaf129e8336c8fe3c990665fafa66d92f",
+    "outputs/stage1-acceptance-checks/host-icon-tests.log": "1bb55330ba4118e27d1e003f9561884873688235defbbdafdc941889a1746675",
+    "outputs/stage1-acceptance-checks/host-tests.log": "ad0d56ece318079e4320e27fcbc669e988d976bbd8096af72586b9ad23a6e971",
+    "outputs/stage1-acceptance-checks/wasm-check.log": "277b4260a8525496c439e70b73b617d75564f3cec4dbff62c1113d906fccb768"
+  },
+  "date": "2026-10-25",
+  "host_receipt": {
+    "archive_sha256": "1810c983fa9f48e3fefb1977c62e3d906f618c72d172d6367a8b0e05a7153b33",
+    "effective_files": {
+      "Cargo.lock": "191afdf824b46749bde21ffd4c35667aa33641578243aa5c1a2dafa9cff1eb8f",
+      "Cargo.toml": "189712c5437da2bb9892976b2acbe34114d618323742e3f6790d7852214c2ed2",
+      "apps/solidcraft-cli/Cargo.toml": "cbdd848f79fb3e8adcd476648de18377fbb2e5304a3a4c513fd4e9f96ee76333",
+      "apps/solidcraft-cli/src/main.rs": "e6f20862169489ba9a58bc9258745f15c96d957d9db5522dee8e8120a5a69734",
+      "apps/solidcraft/Cargo.toml": "89fdbdd0fc340c42d740df8e110b03a1bb744649996b330891a21017617de5b8",
+      "apps/solidcraft/src/main.rs": "3b00eb3eed9086677d5c836cef6c3706b96e7bc3635f7057f78959eb088dbe94",
+      "apps/study_client.rs": "1dec09e98f95a34a09d0d8a9ab5ea2b341c837fe8aa4816e5d615d418abe3817",
+      "assets/locales/pending/generative-study.json": "743c5da200c2e49dcb6efe1d19b05286c9fd74e60deaaa1ce4eaf7759f86c40f",
+      "attribution/pending/generative-study.md": "c64dcca60444e2b562cff7f6f1ff975f1d2a3c83e296a2a5b44acd11448dcb43",
+      "crates/doc/Cargo.toml": "f10738b04afef4d2ae11349563adf9285209a94780360fde36d0f3c296a8095e",
+      "crates/doc/src/document.rs": "b1176ca263d960b9c4e1c1f8d1f2c411495df3a09ff6b176900f2a546b51b3df",
+      "crates/doc/src/format/pending/generative-study.rs": "17e93e188c80f157d094f87bf7712ffdc138fe0be73c14fc147759528fa9a30c",
+      "crates/doc/src/generative_study.rs": "450712476b6334ff0c4597af853d185ed68980b759b89c711ecfc5d3cb890533",
+      "crates/doc/src/lib.rs": "f8b784cd34c745fe23459c89e541242d53f3074383ecbb77f10f83c36f12ea28",
+      "crates/engine/Cargo.toml": "78ebf96a689f0fd38775d529dcdbef24f6829d069de0872e1409ec532f898ece",
+      "crates/engine/examples/study_workflow.rs": "ce4e525ca18c836f9506fe4a7fd7d0e4dd38ac0a6ec6ebcf4b4151ea0769ac52",
+      "crates/engine/src/cmd/mod.rs": "9606032b8a9e101525672ababf2afe7c70bc5946273732e1a32000dbf339b8d5",
+      "crates/engine/src/cmd/study.rs": "c498108f297d7505ddba48a70aab9e3a9919c28680fc670119acddbe18a9cd2a",
+      "crates/engine/src/lib.rs": "3ed6c7652a272b2d452060da5a36d5fb503e2aae8a9730c3ba96a7635da1db13",
+      "crates/engine/src/study.rs": "7a3002c1ac88c9cd551903ed6a5a2ceb66b691ffda58c9d21c87a9550421a29a",
+      "crates/ui-egui/Cargo.toml": "822878ec2f216d515d54269b11720f8787922c23f25a0a58412bc0c5e3b434e3",
+      "crates/ui-egui/src/generative_study.rs": "d5ee03ceff9fc7a0bc0f2a64debb73c3e38970afd549aec530c8d346c0fe0c99",
+      "crates/ui-egui/src/lib.rs": "3f6b6912745bff705d8e9777ca0a3e0f8213251f6eacc01a7d94b57e889ce9b5"
+    },
+    "host_commit": "28689e784ea69dc137a3d750f07d24c28c826eb9",
+    "patch_sha256": "21a4b5e1f7f5aa2299c0940f397c2e0844206d38dc82cc34e8eb8fb768ba77d1"
+  },
+  "reports": {
+    "bootstrap": {
+      "host_commit": "28689e784ea69dc137a3d750f07d24c28c826eb9",
+      "passed": true,
+      "patch_sha256": "21a4b5e1f7f5aa2299c0940f397c2e0844206d38dc82cc34e8eb8fb768ba77d1",
+      "verified_files": 23
+    },
+    "desktop": {
+      "body_counts": {
+        "after": 2,
+        "before": 1
+      },
+      "candidate_id": "afb7ba19-709b-489d-adf7-73d0bb5e217a",
+      "checks": {
+        "closed_host_while_job_running": true,
+        "desktop_exact_historical_export": true,
+        "desktop_import_undo_redo": true,
+        "desktop_running_cancellation": true,
+        "existing_command_icons_in_both_themes": true,
+        "geometry_edit_marks_historical": true,
+        "real_desktop_source_capture": true,
+        "reopened_same_study_job_candidate": true,
+        "responsive_while_worker_running": true,
+        "service_survived_host_close": true
+      },
+      "desktop_cancel_ack_ms": 18.196992999946815,
+      "job_id": "de9ec927-66df-4297-8308-28b9c94c10b9",
+      "passed": true,
+      "revision_id": "fe7d225a-ee39-4c97-be25-e19300c14bd5",
+      "screenshots": [
+        "running.png",
+        "outcome.png",
+        "palette-dark.png",
+        "palette-light.png"
+      ],
+      "ui_latency_ms": {
+        "median": 24.86959550060419,
+        "p95": 33.31357480010411,
+        "samples": [
+          30.227961999116815,
+          22.79465799983882,
+          29.410615999950096,
+          36.24487900015083,
+          26.90541999982088,
+          22.94724999956088,
+          25.911157001246465,
+          30.915235000065877,
+          19.588002000091365,
+          14.92214999962016,
+          21.236337999653188,
+          23.828033999961917
+        ]
+      }
+    },
+    "host": {
+      "candidate": {
+        "attempt_generation": 1,
+        "build_rotation": [
+          [
+            1.0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "candidate_id": "2630a2ab-50f6-40ac-a866-e249c7bfcfb9",
+        "evidence": {
+          "calibration": "provisional",
+          "description": "Stage 1 mock: unchanged captured geometry; no generation or performance prediction",
+          "manufacturing": "not_run",
+          "numerical": "not_run",
+          "physical": "not_run"
+        },
+        "geometry": {
+          "bytes": 17703,
+          "digest": "2cfac363e7b7d50f6d5461b41ce01769df76dd5ac601bdada0be7d5618ecd1ff",
+          "media_type": "model/3mf",
+          "role": "print_mesh"
+        },
+        "job_id": "16e247bb-2125-4dfa-892b-51b88d4fbe30",
+        "profile_digest": "b8e6e9f0fed27938b26b42fb9662fb2692630a78a2909103d88cbced5bd652bd",
+        "revision_id": "fab98808-0df9-421f-95cb-7ad2bccad1dd",
+        "schema_version": 1
+      },
+      "historical_inputs": true,
+      "host_commit": "28689e784ea69dc137a3d750f07d24c28c826eb9",
+      "import_undo_redo": true,
+      "job": {
+        "deduplicated": false,
+        "job_id": "16e247bb-2125-4dfa-892b-51b88d4fbe30"
+      },
+      "reconnected_same_candidate": true,
+      "revision": {
+        "analysis_units": "m,kg,s,N,Pa,K; right-handed Z-up",
+        "face_map": {
+          "bytes": 1452,
+          "digest": "94cd8fd8e860f374881360d681a6d0e07faaa8c7feede1d587677c3e72265a71",
+          "media_type": "application/json",
+          "role": "region_map"
+        },
+        "geometry_fingerprint": "d4a9079372f3ab0c297f4cfe3cfeb4fcd00ec584c30555b55a36f2ef2f32f66e",
+        "host_commit": "28689e784ea69dc137a3d750f07d24c28c826eb9",
+        "revision_id": "fab98808-0df9-421f-95cb-7ad2bccad1dd",
+        "schema_version": 1,
+        "source": {
+          "bytes": 7017,
+          "digest": "50f7419a9a423580d9640001776be80ed0928a36f1a68dd72c266e57e846f252",
+          "media_type": "application/vnd.solidcraft+json",
+          "role": "source_cad"
+        },
+        "source_to_analysis_scale": 0.001,
+        "source_units": "millimeter",
+        "study": {
+          "build_rotation": [
+            [
+              1.0,
+              0,
+              0
+            ],
+            [
+              0,
+              1.0,
+              0
+            ],
+            [
+              0,
+              0,
+              1.0
+            ]
+          ],
+          "load_cases": [
+            {
+              "fixed_dofs": [
+                true,
+                true,
+                true
+              ],
+              "force_n": [
+                0,
+                0,
+                0
+              ],
+              "name": "mount",
+              "region": "support"
+            },
+            {
+              "fixed_dofs": [
+                false,
+                false,
+                false
+              ],
+              "force_n": [
+                0,
+                -10.0,
+                0
+              ],
+              "name": "service",
+              "region": "load"
+            }
+          ],
+          "load_duration_s": 1.0,
+          "material_card": null,
+          "objective": {
+            "kind": "minimum_compliance",
+            "material_fraction": 0.5
+          },
+          "process_profile": {
+            "material": {
+              "id": "synthetic-not-design-data"
+            },
+            "printer": {
+              "id": "reference-fixture"
+            },
+            "provisional": true,
+            "schema_version": 1,
+            "slicer": null
+          },
+          "project_id": "e2f8555b-a97d-422e-8445-ecfe9abda466",
+          "regions": [
+            {
+              "body": "Bracket",
+              "face": "F2:bottom",
+              "name": "support",
+              "role": "support"
+            },
+            {
+              "body": "Bracket",
+              "face": "F2:side:a",
+              "name": "load",
+              "role": "load"
+            }
+          ],
+          "schema_version": 1,
+          "service_temperature_k": 293.15,
+          "study_id": "23a8f1da-207f-4bc7-b24b-a21058ae3c2f",
+          "title": "Stage 1 bracket fixture"
+        },
+        "surface": {
+          "bytes": 17703,
+          "digest": "2cfac363e7b7d50f6d5461b41ce01769df76dd5ac601bdada0be7d5618ecd1ff",
+          "media_type": "model/3mf",
+          "role": "engineering_surface"
+        }
+      },
+      "saved_study_reopened": true,
+      "study": {
+        "build_rotation": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "load_cases": [
+          {
+            "fixed_dofs": [
+              true,
+              true,
+              true
+            ],
+            "force_n": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "name": "mount",
+            "region": "support"
+          },
+          {
+            "fixed_dofs": [
+              false,
+              false,
+              false
+            ],
+            "force_n": [
+              0.0,
+              -10.0,
+              0.0
+            ],
+            "name": "service",
+            "region": "load"
+          }
+        ],
+        "load_duration_s": 1.0,
+        "material_card": null,
+        "objective": {
+          "kind": "minimum_compliance",
+          "material_fraction": 0.5
+        },
+        "process_profile": {
+          "material": {
+            "id": "synthetic-not-design-data"
+          },
+          "printer": {
+            "id": "reference-fixture"
+          },
+          "provisional": true,
+          "schema_version": 1,
+          "slicer": null
+        },
+        "project_id": "e2f8555b-a97d-422e-8445-ecfe9abda466",
+        "regions": [
+          {
+            "body": "Bracket",
+            "face": "F2:bottom",
+            "name": "support",
+            "role": "support"
+          },
+          {
+            "body": "Bracket",
+            "face": "F2:side:a",
+            "name": "load",
+            "role": "load"
+          }
+        ],
+        "schema_version": 1,
+        "service_temperature_k": 293.15,
+        "study_id": "23a8f1da-207f-4bc7-b24b-a21058ae3c2f",
+        "title": "Stage 1 bracket fixture"
+      }
+    },
+    "publication_crash": {
+      "candidate_id": "eb383439-8ef0-411a-9355-185f0adb33ba",
+      "crash_rolled_back_candidate": true,
+      "passed": true,
+      "publication_boundary": "candidate_inserted_before_commit",
+      "recovered_state": "interrupted",
+      "retry_generation": 3,
+      "uncommitted_candidate_invisible": true
+    },
+    "service": {
+      "candidate": {
+        "attempt_generation": 3,
+        "build_rotation": [
+          [
+            1.0,
+            0,
+            0
+          ],
+          [
+            0,
+            1.0,
+            0
+          ],
+          [
+            0,
+            0,
+            1.0
+          ]
+        ],
+        "candidate_id": "f5013a0f-3796-4d36-943b-2685bbfdfaff",
+        "evidence": {
+          "calibration": "provisional",
+          "description": "Stage 1 mock: unchanged captured geometry; no generation or performance prediction",
+          "manufacturing": "not_run",
+          "numerical": "not_run",
+          "physical": "not_run"
+        },
+        "geometry": {
+          "bytes": 486,
+          "digest": "acd92dbb562df5a965555976f6ef53f31c239cf8918d3548f0be00a833c9eeb3",
+          "media_type": "model/3mf",
+          "role": "print_mesh"
+        },
+        "job_id": "d15fe065-3409-4ee4-b395-cc8e2c4170c1",
+        "profile_digest": "9c0cf6da855e00780d106431772a43e3a4ffa9cdfec03ea77b679666901e4287",
+        "revision_id": "92c52340-cbd7-433f-b4e0-f8c487026ebc",
+        "schema_version": 1
+      },
+      "capabilities": {
+        "backend": "stage1-mock-v1",
+        "durable_jobs": true,
+        "generation_available": false,
+        "max_artifact_bytes": 33554432,
+        "physics": [],
+        "protocol_version": 1,
+        "service_version": "0.1.0",
+        "sqlite_version": "3.53.2"
+      },
+      "checks": {
+        "abrupt_restart_retry_and_fencing": true,
+        "database_revision_immutability": true,
+        "exact_export_and_no_overwrite": true,
+        "exclusive_service_and_socket_permissions": true,
+        "export_corruption_detection": true,
+        "idempotent_submission": true,
+        "project_isolation": true,
+        "resumable_event_cursor": true,
+        "running_cancellation_no_publication": true,
+        "separate_worker_process": true
+      },
+      "passed": true,
+      "revision_id": "92c52340-cbd7-433f-b4e0-f8c487026ebc",
+      "status_latency_ms": [
+        1.3478589989972534
+      ],
+      "worker_pid": 1187085
+    }
+  },
+  "scope": "Stage 1 durable integration with mock worker",
+  "source_sha256": {
+    "Cargo.lock": "bb288013089fb8242e5d9c58351bc2f5706e91e2bb2d1edb1bfb0332234870ca",
+    "Cargo.toml": "89b74a357470b2e836c5b14fb3247ce154a677e9af17a0510e88aaddaa990239",
+    "apps/gendesign-cli/Cargo.toml": "d7e6f093b49eb96f0110fde77dadcc9c13c71012a928bdc32e107bb9369ab805",
+    "apps/gendesign-cli/src/main.rs": "b1e440dc93266940554a5c559bfe5d904952cc880cfae7d1ab04f0fdd9c40780",
+    "crates/artifacts/Cargo.toml": "fe0cf9b5b69c8bc38ae38f669d40a2a23f6d9394cfb9197b53cf3346c03ab437",
+    "crates/artifacts/src/lib.rs": "e5ff8f20fb57dab31dc68ced0903583f282f0949449620edcccd77a3ac109442",
+    "crates/contracts/Cargo.toml": "90c3b4a6d71e07678d4f1adbe24a3f2e92dabbd30760bebd0bcf41759e877a26",
+    "crates/contracts/src/lib.rs": "49da51d7e2133386d8c0e2907deea33960821278411e016cd65c10dfba975625",
+    "crates/service/Cargo.toml": "4ab5c8ff52f6fccd6fe53e1d37156a729aa45462fc22eebaed6cedffde3cd231",
+    "crates/service/src/capture_validation.rs": "2deea4a9f2a7d52dd06ae46a3d31049700b296132bc6baa6a94de94004c9d5f2",
+    "crates/service/src/lib.rs": "ed55eea006db2951f3ebdc99bc429f8a7bd685b20fb0a03ab2eb28329c643905",
+    "integrations/solidcraft/Cargo.lock": "191afdf824b46749bde21ffd4c35667aa33641578243aa5c1a2dafa9cff1eb8f",
+    "integrations/solidcraft/overlay/apps/study_client.rs": "1dec09e98f95a34a09d0d8a9ab5ea2b341c837fe8aa4816e5d615d418abe3817",
+    "integrations/solidcraft/overlay/assets/locales/pending/generative-study.json": "743c5da200c2e49dcb6efe1d19b05286c9fd74e60deaaa1ce4eaf7759f86c40f",
+    "integrations/solidcraft/overlay/attribution/pending/generative-study.md": "c64dcca60444e2b562cff7f6f1ff975f1d2a3c83e296a2a5b44acd11448dcb43",
+    "integrations/solidcraft/overlay/crates/doc/src/format/pending/generative-study.rs": "17e93e188c80f157d094f87bf7712ffdc138fe0be73c14fc147759528fa9a30c",
+    "integrations/solidcraft/overlay/crates/doc/src/generative_study.rs": "450712476b6334ff0c4597af853d185ed68980b759b89c711ecfc5d3cb890533",
+    "integrations/solidcraft/overlay/crates/engine/examples/study_workflow.rs": "ce4e525ca18c836f9506fe4a7fd7d0e4dd38ac0a6ec6ebcf4b4151ea0769ac52",
+    "integrations/solidcraft/overlay/crates/engine/src/cmd/study.rs": "c498108f297d7505ddba48a70aab9e3a9919c28680fc670119acddbe18a9cd2a",
+    "integrations/solidcraft/overlay/crates/engine/src/study.rs": "7a3002c1ac88c9cd551903ed6a5a2ceb66b691ffda58c9d21c87a9550421a29a",
+    "integrations/solidcraft/overlay/crates/ui-egui/src/generative_study.rs": "d5ee03ceff9fc7a0bc0f2a64debb73c3e38970afd549aec530c8d346c0fe0c99",
+    "integrations/solidcraft/receipt.json": "29c5385a15c5e5aab10d65122e7df512509ae733727b99284171cf39ce09617b",
+    "integrations/solidcraft/stage-1.patch": "21a4b5e1f7f5aa2299c0940f397c2e0844206d38dc82cc34e8eb8fb768ba77d1",
+    "schemas/v1/candidate.schema.json": "60dcc48d29ba7fdc294a4a38cc6360135213e414f47a59297ef0ffd70d68152a",
+    "schemas/v1/capture.schema.json": "9791c504ce02902e4c3b859efed24184fb4452b6f5b39b361767f0f9b7524b1c",
+    "schemas/v1/reply.schema.json": "d1e2ff43aa1994ab56d91fa9b18c295f2db7a25acfa91b54fff1348c1340478e",
+    "schemas/v1/request.schema.json": "2e8347c50ed039062f61ec4bde39b4eb7dc5c8b18945ae87ae110ea29ff48896",
+    "schemas/v1/revision.schema.json": "560b5fd2763e07fe50870836ab7be10d8a5c564c69650dcbfcfaa189c71fa623",
+    "schemas/v1/study.schema.json": "27cc655c00bc00f0ba8271f6e7191ceb72a8240613a08375c357bc03359315b5",
+    "scripts/generate-host-patch.py": "2a66b8fda56533448881c4bce5f1e1cf5ab5e79ac9a0955b15385561fbf119c9",
+    "scripts/install-host-overlay.py": "ada649a71d47734ffb793d7df010ff754d51488aa3a1060f3c0b619e343b576d",
+    "scripts/test-desktop.py": "edb05d2371296a4941bf3d5f14b3734e0597fdb43ab2e9657a023982cc881b13",
+    "scripts/test-host.py": "501e5747c594a4dbf675ad7880c4114d79a1dd4b379af47d011846f9f4571152",
+    "scripts/test-publication-crash.py": "8b8c2e5dba997ad031c300bf210875b0ba0dc28a3a4c9bafbe805485d45c8be9",
+    "scripts/test-service.py": "ffb360bfabf215cb28a00fccf0378c264594f4c0723d4b8b22505484d294a7cd"
+  },
+  "stage1_passed": true,
+  "verification": {
+    "formatters": "passed",
+    "full_upstream_ci": "not_run",
+    "host_layers_assets_lists_containers_icons": "passed",
+    "icon_python_tests": 17,
+    "icon_render_tests": 22,
+    "localization_check": "outstanding: 52 Japanese/Chinese entries and 14 English command labels",
+    "native_build": "passed",
+    "numerical_generation_slicing_physical": "not_run",
+    "runtime_platform": "Linux with Xvfb",
+    "targeted_engine_tests": 2,
+    "wasm_engine_ui_compile": "passed with 4 existing warnings",
+    "workspace_and_native_host_clippy": "passed",
+    "workspace_tests": 8
+  }
+}

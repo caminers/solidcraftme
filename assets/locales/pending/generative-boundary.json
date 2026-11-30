@@ -1,0 +1,82 @@
+{
+  "ar": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "de": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "en": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "he": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "ja": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "ko": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "vi": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  },
+  "zh": {
+    "ui.gendesign.boundary_details": "Face indices and captured identities are in the command response.",
+    "ui.gendesign.boundary_faces": "Mesh faces found",
+    "ui.gendesign.boundary_no_case": "No load or support case",
+    "ui.gendesign.boundary_path": "Absolute mesh JSON path",
+    "ui.gendesign.boundary_previous": "Showing the previous result while the new request runs.",
+    "ui.gendesign.boundary_run": "Find boundary faces",
+    "ui.gendesign.boundary_scope": "For a captured cuboid and matching rectilinear Hex8 mesh. This does not qualify or run analysis.",
+    "ui.gendesign.boundary_title": "Prepare research boundary"
+  }
+}

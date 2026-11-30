@@ -1,0 +1,19 @@
+[package]
+name = "solidcraft-gendesign-client"
+description = "Native generative-design service transport for SolidCraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+solidcraft-engine = { workspace = true }
+gendesign-contracts = { workspace = true }
+gendesign-artifacts = { workspace = true }
+
+[dev-dependencies]
+gendesign-service = { path = "../../gendesign/crates/service", features = ["exact-jacobian"] }
+solidcraft-io = { workspace = true }

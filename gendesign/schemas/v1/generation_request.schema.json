@@ -1,0 +1,337 @@
+{
+  "$defs": {
+    "BodyRole": {
+      "enum": [
+        "design_space",
+        "preserve",
+        "obstacle"
+      ],
+      "type": "string"
+    },
+    "BodySource": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An object of the revision's captured surface 3MF (the `object_id` of\nthe body's face-map bindings).",
+          "properties": {
+            "captured": {
+              "additionalProperties": false,
+              "properties": {
+                "object_id": {
+                  "format": "uint64",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "object_id"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "captured"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An axis-aligned box in the part frame, mm.",
+          "properties": {
+            "box": {
+              "additionalProperties": false,
+              "properties": {
+                "max": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "min": {
+                  "items": {
+                    "format": "double",
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "min",
+                "max"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "box"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "GenerationBody": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/BodyRole"
+        },
+        "source": {
+          "$ref": "#/$defs/BodySource"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "source"
+      ],
+      "type": "object"
+    },
+    "GenerationLoad": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "force_n": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "moment_nm": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "GenerationLoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "loads": {
+          "items": {
+            "$ref": "#/$defs/GenerationLoad"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "supports": {
+          "items": {
+            "$ref": "#/$defs/GenerationSupport"
+          },
+          "type": "array"
+        },
+        "weight": {
+          "default": 1.0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "loads",
+        "supports"
+      ],
+      "type": "object"
+    },
+    "GenerationMaterial": {
+      "additionalProperties": false,
+      "description": "Exactly one of `preset` or `datasheet`, plus an optional safety factor.",
+      "properties": {
+        "datasheet": true,
+        "preset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "safety_factor": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "GenerationOrientation": {
+      "additionalProperties": false,
+      "properties": {
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rotate_z_deg": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "up": {
+          "description": "Part axis along printer +Z: \"+X\", \"-X\", \"+Y\", \"-Y\", \"+Z\" or \"-Z\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "up"
+      ],
+      "type": "object"
+    },
+    "GenerationSupport": {
+      "additionalProperties": false,
+      "properties": {
+        "dofs": {
+          "description": "Subset of \"xyz\" in the part frame.",
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "region",
+        "dofs"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "auto_strengthen": {
+      "description": "Re-run at a higher volume fraction when the part is below target.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "bodies": {
+      "description": "Design space, preserved and obstacle bodies, in spec order per role.",
+      "items": {
+        "$ref": "#/$defs/GenerationBody"
+      },
+      "type": "array"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interfaces": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "load_cases": {
+      "description": "Grouped load cases: each case has its own loads and supports.",
+      "items": {
+        "$ref": "#/$defs/GenerationLoadCase"
+      },
+      "type": "array"
+    },
+    "material": {
+      "$ref": "#/$defs/GenerationMaterial"
+    },
+    "min_feature_mm": {
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Part name (STL header, report).",
+      "type": "string"
+    },
+    "orientation": {
+      "$ref": "#/$defs/GenerationOrientation"
+    },
+    "regions": {
+      "additionalProperties": true,
+      "description": "Named geometric selectors (`plane`, `cylinder` or box form), exactly as\nin the spec's `regions`.",
+      "type": "object"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "settings": {
+      "additionalProperties": true,
+      "description": "Other spec keys, passed through unchanged (for example `optimizer`,\n`filter_radius_mm`, `support_variants`, `smooth_passes`).",
+      "type": "object"
+    },
+    "target_sf": {
+      "description": "Target safety factor; default the material's (4 for `pla-nominal-v1`).",
+      "format": "double",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "volume_fraction": {
+      "format": "double",
+      "type": "number"
+    },
+    "voxel_mm": {
+      "format": "double",
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "name",
+    "bodies",
+    "regions",
+    "load_cases",
+    "orientation",
+    "material",
+    "voxel_mm",
+    "volume_fraction"
+  ],
+  "title": "GenerationRequest",
+  "type": "object"
+}

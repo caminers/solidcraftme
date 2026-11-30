@@ -4,8 +4,15 @@ use egui::{ColorImage, TextureId, pos2, vec2};
 use super::Harness;
 use std::collections::HashMap;
 
+#[allow(dead_code)]
 pub fn paint(h: &mut Harness, textures: &mut HashMap<TextureId, ColorImage>, events: Vec<egui::Event>) -> egui::FullOutput {
     paint_at(h, textures, events, vec2(1100.0, 1500.0))
+}
+
+/// A taller viewport for the generative study panel's long field lists.
+#[allow(dead_code)]
+pub fn paint_tall(h: &mut Harness, textures: &mut HashMap<TextureId, ColorImage>, events: Vec<egui::Event>) -> egui::FullOutput {
+    paint_at(h, textures, events, vec2(1100.0, 2400.0))
 }
 
 pub fn paint_at(h: &mut Harness, textures: &mut HashMap<TextureId, ColorImage>, events: Vec<egui::Event>, size: egui::Vec2) -> egui::FullOutput {
@@ -45,6 +52,12 @@ pub fn collect_textures(textures: &mut HashMap<TextureId, ColorImage>, out: &mut
         }
     }
     out.textures_delta.clear();
+}
+
+/// Rasterises a [`paint_tall`] frame; the viewport size now comes from the context.
+#[allow(dead_code)]
+pub fn raster_tall(h: &mut Harness, textures: &HashMap<TextureId, ColorImage>, out: egui::FullOutput) -> image::RgbaImage {
+    raster(h, textures, out)
 }
 
 pub fn raster(h: &mut Harness, textures: &HashMap<TextureId, ColorImage>, out: egui::FullOutput) -> image::RgbaImage {

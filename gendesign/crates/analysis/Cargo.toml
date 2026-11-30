@@ -1,0 +1,56 @@
+[package]
+name = "gendesign-analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+exact-jacobian = ["dep:num-bigint"]
+
+[dependencies]
+gendesign-contracts.workspace = true
+num-bigint = { version = "0.4.8", optional = true }
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+sha2.workspace = true
+zip = { version = "9.0.4", default-features = false, features = ["deflate"] }
+quick-xml = "0.41"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1.1.5", features = ["process", "fs"] }
+
+[[example]]
+name = "exact_jacobian_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "surface_pair_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "exact_cell_injectivity_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "median_hex_mesh"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "boundary_patch_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "global_median_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "native_prism_probe"
+required-features = ["exact-jacobian"]
+
+[[example]]
+name = "prepare_native_analysis"
+required-features = ["exact-jacobian"]

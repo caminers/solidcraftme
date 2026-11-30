@@ -1,0 +1,9 @@
+/target/
+/.work/
+/outputs/
+__pycache__/
+/.pytest_cache/
+
+# External research inputs and the optional local adapter mirror.
+/data/
+/integrations/solidcraft/overlay/

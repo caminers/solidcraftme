@@ -3769,6 +3769,96 @@ mod tests {
         }
     }
 
+    #[test]
+    fn selected_numerical_run_round_trips_and_rejects_unknown_or_invalid_identity() {
+        let mut doc = Document::new("saved numerical run");
+        let selection = gendesign_contracts::analysis_selection::AnalysisSelection {
+            schema_version: 1,
+            project_id: gendesign_contracts::id(),
+            study_id: gendesign_contracts::id(),
+            run_id: gendesign_contracts::id(),
+            request_sha256: "a".repeat(64),
+        };
+        assert!(read(&doc.to_json()).unwrap().gendesign_analysis.is_none());
+        doc.gendesign_analysis = Some(selection.clone());
+        assert_eq!(read(&doc.to_json()).unwrap().gendesign_analysis, Some(selection));
+        for (field, value) in [
+            ("schema_version", serde_json::json!(2)),
+            ("run_id", serde_json::json!("bad")),
+            ("request_sha256", serde_json::json!("../path")),
+            ("unexpected", serde_json::json!(true)),
+        ] {
+            let mut raw: serde_json::Value = serde_json::from_str(&doc.to_json()).unwrap();
+            raw["gendesign_analysis"][field] = value;
+            assert!(read(&raw.to_string()).is_err());
+        }
+    }
+
+    #[test]
+    fn generative_study_engineering_values_round_trip_without_relaxing_geometry_bounds() {
+        let mut doc = Document::new("study numbers");
+        let study = serde_json::json!({
+            "schema_version":1,"project_id":"00000000-0000-4000-8000-000000000001",
+            "study_id":"00000000-0000-4000-8000-000000000002","title":"study",
+            "regions":[],"load_cases":[],"process_profile":{"schema_version":1},
+            "material_card":{"young_modulus_pa":2e9},
+            "objective":{"kind":"minimum_compliance","material_fraction":0.5},
+            "service_temperature_k":293.15,"load_duration_s":2e9,
+            "build_rotation":[[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]]
+        });
+        doc.gendesign_study = Some(serde_json::from_value(study).unwrap());
+        let reopened = read(&doc.to_json()).unwrap();
+        assert_eq!(reopened.gendesign_study, doc.gendesign_study);
+        // Retained captures were written as /51. Newer files now take the upstream
+        // salvage path: neither upgrade path may discard our typed study or run identity.
+        doc.gendesign_analysis = Some(gendesign_contracts::analysis_selection::AnalysisSelection {
+            schema_version: 1,
+            project_id: gendesign_contracts::id(),
+            study_id: gendesign_contracts::id(),
+            run_id: gendesign_contracts::id(),
+            request_sha256: "b".repeat(64),
+        });
+        // Earlier installed integrations wrote /51, /58 and /75; preserve their
+        // study and selected run through upgrade and the future-format salvage path.
+        for version in [51, 58, 75, FORMAT + 1] {
+            let mut raw: Value = serde_json::from_str(&doc.to_json()).unwrap();
+            raw["format"] = serde_json::json!(format_string(version));
+            if version > FORMAT {
+                raw["future_study_setting"] = serde_json::json!({"keep": true});
+            }
+            let reopened = read(&raw.to_string()).unwrap();
+            assert_eq!(reopened.gendesign_study, doc.gendesign_study);
+            assert_eq!(reopened.gendesign_analysis, doc.gendesign_analysis);
+            let saved: Value = serde_json::from_str(&reopened.to_json()).unwrap();
+            let again = read(&saved.to_string()).unwrap();
+            assert_eq!(again.gendesign_study, doc.gendesign_study);
+            assert_eq!(again.gendesign_analysis, doc.gendesign_analysis);
+            if version > FORMAT {
+                assert_eq!(saved["future_study_setting"], raw["future_study_setting"]);
+                assert_eq!(saved["format"], raw["format"]);
+            }
+        }
+        let nested = serde_json::json!({"gendesign_study":{"engineering":[{"young_modulus_pa":2e9}]}});
+        assert!(stream::validate_raw_streaming(&nested.to_string()).is_ok());
+        let spoof = serde_json::json!({"other":{"gendesign_study":{"young_modulus_pa":2e9}}});
+        assert!(stream::validate_raw_streaming(&spoof.to_string()).is_err());
+        let mut too_deep = serde_json::json!(1);
+        for _ in 0..65 {
+            too_deep = serde_json::json!([too_deep]);
+        }
+        assert!(stream::validate_raw_streaming(&serde_json::json!({"gendesign_study":too_deep}).to_string()).is_err());
+        assert!(stream::validate_raw_streaming(r#"{"gendesign_study":{"engineering":1e400}}"#).is_err());
+        assert!(check_typed_numbers(&doc).is_ok());
+        for nonfinite in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let mut invalid = doc.clone();
+            invalid.gendesign_study.as_mut().unwrap().load_duration_s = nonfinite;
+            assert!(check_typed_numbers(&invalid).is_err());
+        }
+        let mut invalid = doc.clone();
+        invalid.gendesign_study.as_mut().unwrap().process_profile = too_deep;
+        assert!(check_typed_numbers(&invalid).is_err());
+    }
+
     /// An integer-valued coordinate is range-checked like a float one, while ids and counters
     /// may still be large integers (solidcraft#5021).
     #[test]

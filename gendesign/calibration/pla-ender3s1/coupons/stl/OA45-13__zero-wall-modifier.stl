@@ -1,0 +1,86 @@
+solid OA45-13_zero_wall_modifier
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 64.428900 113.100000 0.000000
+      vertex 155.571100 106.900000 0.000000
+      vertex 64.428900 106.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 64.428900 113.100000 76.000000
+      vertex 64.428900 106.900000 76.000000
+      vertex 155.571100 106.900000 76.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 155.571100 106.900000 0.000000
+      vertex 64.428900 113.100000 0.000000
+      vertex 155.571100 113.100000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 155.571100 106.900000 76.000000
+      vertex 155.571100 113.100000 76.000000
+      vertex 64.428900 113.100000 76.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 64.428900 106.900000 0.000000
+      vertex 155.571100 106.900000 0.000000
+      vertex 155.571100 106.900000 76.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 64.428900 106.900000 0.000000
+      vertex 155.571100 106.900000 76.000000
+      vertex 64.428900 106.900000 76.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 155.571100 106.900000 0.000000
+      vertex 155.571100 113.100000 0.000000
+      vertex 155.571100 113.100000 76.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 155.571100 106.900000 0.000000
+      vertex 155.571100 113.100000 76.000000
+      vertex 155.571100 106.900000 76.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 155.571100 113.100000 0.000000
+      vertex 64.428900 113.100000 0.000000
+      vertex 64.428900 113.100000 76.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 155.571100 113.100000 0.000000
+      vertex 64.428900 113.100000 76.000000
+      vertex 155.571100 113.100000 76.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 64.428900 113.100000 0.000000
+      vertex 64.428900 106.900000 0.000000
+      vertex 64.428900 106.900000 76.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 64.428900 113.100000 0.000000
+      vertex 64.428900 106.900000 76.000000
+      vertex 64.428900 113.100000 76.000000
+    endloop
+  endfacet
+endsolid OA45-13_zero_wall_modifier

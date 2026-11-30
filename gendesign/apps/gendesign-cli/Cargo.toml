@@ -1,0 +1,20 @@
+[package]
+name = "gendesign-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[lints]
+workspace = true
+[[bin]]
+name = "gendesign"
+path = "src/main.rs"
+[features]
+exact-jacobian = ["gendesign-analysis/exact-jacobian", "gendesign-service/exact-jacobian", "gendesign-artifacts/exact-jacobian"]
+
+[dependencies]
+gendesign-analysis = { path = "../../crates/analysis" }
+gendesign-contracts.workspace = true
+gendesign-service.workspace = true
+gendesign-artifacts.workspace = true
+gendesign-topopt = { path = "../../crates/topopt" }
+serde_json.workspace = true

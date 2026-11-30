@@ -1,0 +1,18 @@
+[package]
+name = "gendesign-meshops"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+# MPL-2.0, unmodified, called only from src/boolean.rs through its public API
+# (docs/decisions/stage-3-mvp-dependencies.md). Default features off.
+boolmesh = { version = "=0.2.2", default-features = false }
+zip = { version = "9.0.4", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+gendesign-analysis = { path = "../analysis" }

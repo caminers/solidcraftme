@@ -576,6 +576,16 @@ pub struct EdgeInfo {
     pub length: f64,
 }
 
+/// Native oriented line edge for non-admitting source-geometry diagnostics.
+#[derive(Clone, Debug, Serialize)]
+pub struct ResearchLineEdge {
+    pub start: Vec3,
+    pub end: Vec3,
+    /// Two points defining the native untrimmed line; not assumed to equal vertices.
+    pub line_start: Vec3,
+    pub line_end: Vec3,
+}
+
 /// A B-rep face.
 #[derive(Clone, Debug, Serialize)]
 pub struct FaceInfo {
@@ -1311,6 +1321,55 @@ impl Body {
             | FaceSource::ShellPlanar { plane, .. } => Some(*plane),
             FaceSource::Imported { .. } => self.planar_face(index),
         }
+    }
+
+    /// Native face wires, only when every edge is a line. This exposes topology
+    /// for a research diagnostic; it neither validates the wire nor admits analysis.
+    /// Loops run as the face faces (reversed for a face its shell uses backwards), and each
+    /// edge's line points run in the loop's direction.
+    pub fn research_face_line_loops(&self, index: usize) -> Option<Vec<Vec<ResearchLineEdge>>> {
+        if self.is_mesh() || index >= 50_000 {
+            return None;
+        }
+        let face = self.record.faces.get(index)?;
+        if face.loops.len() > 128 {
+            return None;
+        }
+        let forward_face = self.face_forward(index);
+        let mut loops = Vec::new();
+        let mut total = 0usize;
+        for l in &face.loops {
+            let Loop::Edges { edges: uses } = l else {
+                return None;
+            };
+            let mut edges = Vec::new();
+            for oriented in uses {
+                total = total.saturating_add(1);
+                if total > 4096 {
+                    return None;
+                }
+                let edge = self.record.edges.get(oriented.edge as usize)?;
+                let Curve::Line { start: line_a, end: line_b } = edge.curve else {
+                    return None;
+                };
+                let vertex = |i: u32| self.record.vertices.get(i as usize).map(|v| v3(v.point));
+                let (mut start, mut end) = (vertex(edge.vertices[0])?, vertex(edge.vertices[1])?);
+                let (mut line_start, mut line_end) = (v3(line_a), v3(line_b));
+                if oriented.forward != forward_face {
+                    std::mem::swap(&mut start, &mut end);
+                    std::mem::swap(&mut line_start, &mut line_end);
+                }
+                if !start.is_finite() || !end.is_finite() || !line_start.is_finite() || !line_end.is_finite() {
+                    return None;
+                }
+                edges.push(ResearchLineEdge { start, end, line_start, line_end });
+            }
+            if !forward_face {
+                edges.reverse();
+            }
+            loops.push(edges);
+        }
+        Some(loops)
     }
 
     /// Exact current planar surface for an explicitly fixed snapshot, without source lineage: the
@@ -3505,4 +3564,35 @@ fn ops_failure(what: &str, e: solidcore_ops::Error) -> KernelError {
 /// solidcore-ops' closest points, field for field.
 fn members_closest(c: solidcore_ops::measure::MembersClosest) -> solidcraft_kernel_api::MembersClosest {
     solidcraft_kernel_api::MembersClosest { distance: c.distance, from: c.from, to: c.to }
+}
+
+#[cfg(test)]
+mod research_line_loop_tests {
+    use super::*;
+    #[test]
+    fn line_loops_reject_curves_and_preserve_box_topology() {
+        let b = crate::box_solid(Vec3::ZERO, Vec3::new(10.0, 20.0, 30.0)).expect("box");
+        assert_eq!(b.face_count(), 6);
+        for i in 0..b.face_count() {
+            let loops = b.research_face_line_loops(i).expect("native line loops");
+            assert_eq!(loops.len(), 1);
+            assert_eq!(loops[0].len(), 4);
+            for j in 0..4 {
+                assert!(loops[0][j].end.dist(loops[0][(j + 1) % 4].start) < 1e-9);
+                let e = &loops[0][j];
+                assert!((e.line_end - e.line_start).dot(e.end - e.start) > 0.0, "line runs against its loop");
+            }
+            // The outer loop runs counter-clockwise about the face's outward normal.
+            let plane = b.planar_face(i).expect("planar box face");
+            let normal = plane.x.cross(plane.y);
+            let o = loops[0][0].start;
+            let area: Vec3 = (1..3).map(|j| (loops[0][j].start - o).cross(loops[0][j].end - o)).fold(Vec3::ZERO, |a, c| a + c);
+            assert!(area.dot(normal) > 0.0, "face {i} loop runs clockwise");
+            let centre = Vec3::new(5.0, 10.0, 15.0);
+            assert!((o - centre).dot(normal) > 0.0, "face {i} normal points inward");
+        }
+        assert!(b.research_face_line_loops(6).is_none());
+        let cylinder = crate::cylinder(Vec3::ZERO, Vec3::Z, 3.0, 5.0).expect("cylinder");
+        assert!((0..cylinder.face_count()).any(|i| cylinder.research_face_line_loops(i).is_none()));
+    }
 }

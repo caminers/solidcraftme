@@ -1,0 +1,86 @@
+solid VAL-BEAM_zero_wall_modifier
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 39.000000 121.000000 0.000000
+      vertex 181.000000 99.000000 0.000000
+      vertex 39.000000 99.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 39.000000 121.000000 13.600000
+      vertex 39.000000 99.000000 13.600000
+      vertex 181.000000 99.000000 13.600000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 181.000000 99.000000 0.000000
+      vertex 39.000000 121.000000 0.000000
+      vertex 181.000000 121.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 181.000000 99.000000 13.600000
+      vertex 181.000000 121.000000 13.600000
+      vertex 39.000000 121.000000 13.600000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 39.000000 99.000000 0.000000
+      vertex 181.000000 99.000000 0.000000
+      vertex 181.000000 99.000000 13.600000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 39.000000 99.000000 0.000000
+      vertex 181.000000 99.000000 13.600000
+      vertex 39.000000 99.000000 13.600000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 181.000000 99.000000 0.000000
+      vertex 181.000000 121.000000 0.000000
+      vertex 181.000000 121.000000 13.600000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 181.000000 99.000000 0.000000
+      vertex 181.000000 121.000000 13.600000
+      vertex 181.000000 99.000000 13.600000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 181.000000 121.000000 0.000000
+      vertex 39.000000 121.000000 0.000000
+      vertex 39.000000 121.000000 13.600000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 181.000000 121.000000 0.000000
+      vertex 39.000000 121.000000 13.600000
+      vertex 181.000000 121.000000 13.600000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 39.000000 121.000000 0.000000
+      vertex 39.000000 99.000000 0.000000
+      vertex 39.000000 99.000000 13.600000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 39.000000 121.000000 0.000000
+      vertex 39.000000 99.000000 13.600000
+      vertex 39.000000 121.000000 13.600000
+    endloop
+  endfacet
+endsolid VAL-BEAM_zero_wall_modifier

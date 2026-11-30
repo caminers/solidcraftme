@@ -9,6 +9,7 @@
 
 pub mod agent_setup;
 pub mod agent_tools;
+pub mod analysis_study;
 pub mod batch_params;
 pub mod batch_preflight;
 pub mod browser_find;
@@ -62,6 +63,7 @@ pub mod slicers;
 pub mod snap;
 pub mod status_details;
 pub mod status_items;
+pub mod study;
 pub mod thumbnail;
 pub mod timing;
 pub mod title_block_text;
@@ -922,6 +924,7 @@ type MadeBodies = std::collections::HashMap<u64, (std::sync::Weak<ModelState>, V
 pub struct Session {
     /// Active Forms draft. Idle sessions and their UI snapshots only reserve a pointer.
     pub forms_prototype: Option<Box<forms_prototype::Form>>,
+    pub study: study::Runtime,
     pub doc: Arc<Document>,
     pub model: Model,
     pub undo: Vec<Snapshot>,
@@ -1749,6 +1752,7 @@ impl Session {
             visibility,
             camera: None,
             render_viewport: None,
+            study: study::Runtime::new(),
             render_jobs: Default::default(),
             dimension_values: Default::default(),
             drawing_scenes: Default::default(),
@@ -3639,6 +3643,7 @@ impl Session {
         }
         // The command, the evaluation it causes and the refresh after it: one profiler span.
         let _span = solidcraft_profile::span("command", spec.id);
+        let study_host = self.study.host.clone();
         let host_viewport = self.render_viewport.clone();
         let model_focus = self.model_focus;
         let host_jobs = self.render_jobs.host.clone();
@@ -3810,6 +3815,9 @@ impl Session {
         };
         // New/open/recover can replace the Session. Device ownership belongs to the host,
         // so its capability metadata survives those document lifecycle commands.
+        if self.study.host.is_none() {
+            self.study.host = study_host;
+        }
         self.render_viewport = host_viewport;
         // Which workspace undoes what is the host's too, whichever design is open.
         self.model_focus = model_focus;
@@ -4372,6 +4380,7 @@ impl Session {
             visibility: self.visibility.clone(),
             camera: self.camera,
             render_viewport: self.render_viewport.clone(),
+            study: self.study.scratch(),
             render_jobs: self.render_jobs.scratch(),
             // The open drawing's lines are the sheet page's: a copy for an export takes them
             // (`scratch_as_shown`), the many others never read them.
@@ -5489,6 +5498,8 @@ fn same_but_features(a: &Document, b: &Document) -> bool {
     let Document {
         load_warnings: _,
         newer_file: _,
+        gendesign_analysis,
+        gendesign_study,
         render,
         format,
         format_pending,
@@ -5539,6 +5550,8 @@ fn same_but_features(a: &Document, b: &Document) -> bool {
     } = a;
     *plugin_data == b.plugin_data
         && *linked_bodies_left_out == b.linked_bodies_left_out
+        && *gendesign_analysis == b.gendesign_analysis
+        && *gendesign_study == b.gendesign_study
         && *render == b.render
         && *format == b.format
         && *format_pending == b.format_pending

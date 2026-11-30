@@ -1,0 +1,210 @@
+{
+  "gendesign_study": {
+    "schema_version": 1,
+    "project_id": "02b43f6a-dbc1-4d56-8f64-d75ea967946e",
+    "study_id": "4d1be251-85c9-4513-9f17-ddb446e75036",
+    "title": "triangle geometry investigation",
+    "regions": [
+      {
+        "name": "support",
+        "body": "Specimen",
+        "face": "F2:start",
+        "role": "support"
+      },
+      {
+        "name": "load",
+        "body": "Specimen",
+        "face": "F2:top",
+        "role": "load"
+      }
+    ],
+    "load_cases": [
+      {
+        "name": "support",
+        "region": "support",
+        "force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed_dofs": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "load",
+        "region": "load",
+        "force_n": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "fixed_dofs": [
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "process_profile": {
+      "provisional": true,
+      "schema_version": 1
+    },
+    "material_card": {
+      "designation": "synthetic unit fixture",
+      "family": "other",
+      "properties": [
+        {
+          "data": {
+            "kind": "elasticity",
+            "model": {
+              "poisson_ratio": 0.25,
+              "symmetry": "isotropic",
+              "young_modulus_pa": 2000000000.0
+            }
+          },
+          "source_id": "fixture"
+        }
+      ],
+      "schema_version": 1,
+      "sources": [
+        {
+          "id": "fixture"
+        }
+      ]
+    },
+    "objective": {
+      "kind": "minimum_compliance",
+      "material_fraction": 0.5
+    },
+    "service_temperature_k": 293.15,
+    "load_duration_s": 1.0,
+    "build_rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "format": "solidcraft/42",
+  "format_pending": [
+    "generative-analysis-selection",
+    "generative-study",
+    "linked-body-properties"
+  ],
+  "name": "triangle prism",
+  "units": "mm",
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "Profile",
+      "suppressed": false,
+      "type": "sketch",
+      "plane": {
+        "type": "origin",
+        "name": "XY"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "v0",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "v1",
+            "pos": [
+              40.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "v2",
+            "pos": [
+              10.0,
+              25.0
+            ],
+            "fixed": true
+          }
+        ],
+        "curves": [
+          {
+            "id": "a",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false
+          },
+          {
+            "id": "b",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false
+          },
+          {
+            "id": "c",
+            "type": "line",
+            "a": 3,
+            "b": 1,
+            "construction": false
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "k": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Extrude1",
+      "suppressed": false,
+      "body_names": [
+        "Specimen"
+      ],
+      "param_names": [
+        "d1"
+      ],
+      "type": "extrude",
+      "sketch": 1,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "30 mm",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    }
+  ],
+  "next_id": 3,
+  "next_component_color_index": 0
+}

@@ -1200,7 +1200,8 @@ pub(crate) fn check_numbers_str(s: &str, noun: &'static str, depth: usize) -> Re
 
 /// Zero-allocation `serde::Serializer` checking that every serialized float in a typed `Document`
 /// (outside top-level `metadata` and `user_materials[*].physical_card`) is finite and within
-/// `±MAX_REAL`, and that nesting stays within depth 64.
+/// `±MAX_REAL`, and that nesting stays within depth 64. The root generative study
+/// carries SI engineering values, so it checks finiteness and depth without the CAD range bound.
 pub(crate) fn check_typed_design_numbers(doc: &crate::Document) -> Result<()> {
     doc.serialize(NumberCheckSerializer { depth: 0, mode: CheckMode::Root }).map_err(|e| e.0)
 }
@@ -1227,6 +1228,7 @@ enum CheckMode {
     Root,
     UserMaterials,
     UserMaterial,
+    Study,
     Skip,
     Normal,
 }
@@ -1247,7 +1249,7 @@ impl NumberCheckSerializer {
 
     fn check_float(self, v: f64) -> std::result::Result<(), CheckError> {
         self.check_depth()?;
-        if self.mode != CheckMode::Skip && !(v.is_finite() && v.abs() <= MAX_REAL) {
+        if self.mode != CheckMode::Skip && (!v.is_finite() || (self.mode != CheckMode::Study && v.abs() > MAX_REAL)) {
             return Err(CheckError(DocError::Invalid(format!("damaged design: the number {v} is out of range"))));
         }
         Ok(())
@@ -1278,6 +1280,8 @@ impl SerializeSeq for SeqCheck {
                 return Err(CheckError(DocError::Invalid("document exceeds 1000 user materials".into())));
             }
             CheckMode::UserMaterial
+        } else if self.mode == CheckMode::Study {
+            CheckMode::Study
         } else {
             CheckMode::Normal
         };
@@ -1334,6 +1338,7 @@ enum MapKeyTag {
     Metadata,
     UserMaterials,
     PhysicalCard,
+    Study,
 }
 
 struct MapKeyProbe;
@@ -1354,6 +1359,7 @@ impl Serializer for MapKeyProbe {
             "metadata" => MapKeyTag::Metadata,
             "user_materials" => MapKeyTag::UserMaterials,
             "physical_card" => MapKeyTag::PhysicalCard,
+            "gendesign_study" => MapKeyTag::Study,
             _ => MapKeyTag::Normal,
         })
     }
@@ -1469,6 +1475,8 @@ impl MapCheck {
     fn child_mode(&self, tag: MapKeyTag) -> CheckMode {
         match (self.mode, tag) {
             (CheckMode::Skip, _) => CheckMode::Skip,
+            (CheckMode::Study, _) => CheckMode::Study,
+            (CheckMode::Root, MapKeyTag::Study) => CheckMode::Study,
             (CheckMode::Root, MapKeyTag::Metadata) => CheckMode::Skip,
             (CheckMode::Root, MapKeyTag::UserMaterials) => CheckMode::UserMaterials,
             (CheckMode::UserMaterial, MapKeyTag::PhysicalCard) => CheckMode::Skip,
@@ -1511,6 +1519,7 @@ impl SerializeStruct for MapCheck {
             "metadata" => MapKeyTag::Metadata,
             "user_materials" => MapKeyTag::UserMaterials,
             "physical_card" => MapKeyTag::PhysicalCard,
+            "gendesign_study" => MapKeyTag::Study,
             _ => MapKeyTag::Normal,
         };
         let mode = self.child_mode(tag);
@@ -1626,7 +1635,7 @@ impl Serializer for NumberCheckSerializer {
             return Ok(());
         }
         self.check_depth()?;
-        value.serialize(self.child(CheckMode::Normal))
+        value.serialize(self.child(if self.mode == CheckMode::Study { CheckMode::Study } else { CheckMode::Normal }))
     }
     fn serialize_seq(self, _: Option<usize>) -> std::result::Result<SeqCheck, CheckError> {
         self.check_depth()?;
@@ -1645,9 +1654,9 @@ impl Serializer for NumberCheckSerializer {
             return Ok(SeqCheck { depth: self.depth, mode: CheckMode::Skip, count: 0 });
         }
         self.check_depth()?;
-        let next = self.child(CheckMode::Normal);
+        let next = self.child(if self.mode == CheckMode::Study { CheckMode::Study } else { CheckMode::Normal });
         next.check_depth()?;
-        Ok(SeqCheck { depth: next.depth, mode: CheckMode::Normal, count: 0 })
+        Ok(SeqCheck { depth: next.depth, mode: next.mode, count: 0 })
     }
     fn serialize_map(self, _: Option<usize>) -> std::result::Result<MapCheck, CheckError> {
         self.check_depth()?;
@@ -1662,9 +1671,9 @@ impl Serializer for NumberCheckSerializer {
             return Ok(MapCheck { depth: self.depth, mode: CheckMode::Skip, pending_key: MapKeyTag::Normal });
         }
         self.check_depth()?;
-        let next = self.child(CheckMode::Normal);
+        let next = self.child(if self.mode == CheckMode::Study { CheckMode::Study } else { CheckMode::Normal });
         next.check_depth()?;
-        Ok(MapCheck { depth: next.depth, mode: CheckMode::Normal, pending_key: MapKeyTag::Normal })
+        Ok(MapCheck { depth: next.depth, mode: next.mode, pending_key: MapKeyTag::Normal })
     }
 }
 

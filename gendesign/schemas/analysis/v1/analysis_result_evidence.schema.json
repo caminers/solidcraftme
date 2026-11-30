@@ -1,0 +1,108 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "CaseEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "case_name": {
+          "type": "string"
+        },
+        "displacement": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "mesh_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "numerical_receipt": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "strain": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "stress": {
+          "$ref": "#/$defs/Artifact"
+        }
+      },
+      "required": [
+        "case_name",
+        "mesh_sha256",
+        "displacement",
+        "strain",
+        "stress",
+        "numerical_receipt"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/CaseEvidence"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "execution": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "generation": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "request": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "generation",
+    "request",
+    "execution",
+    "cases"
+  ],
+  "title": "AnalysisEvidence",
+  "type": "object"
+}

@@ -1,0 +1,82 @@
+{
+  "ar": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "de": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "en": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "he": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "ja": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "ko": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "vi": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  },
+  "zh": {
+    "ui.gendesign.make.solver": "Compute with",
+    "ui.gendesign.make.solver_auto": "CPU (automatic)",
+    "ui.gendesign.make.solver_jacobi": "CPU (Jacobi)",
+    "ui.gendesign.make.solver_gmg": "CPU (multigrid)",
+    "ui.gendesign.make.solver_cuda": "NVIDIA GPU (CUDA)",
+    "ui.gendesign.make.solver_custom": "From specification",
+    "ui.gendesign.make.solver_help": "CUDA uses the NVIDIA GPU for linear solves. If it cannot finish a solve, generation continues on the CPU.",
+    "ui.gendesign.make.warn_cuda_fallback": "The GPU solver stopped; generation used the CPU."
+  }
+}

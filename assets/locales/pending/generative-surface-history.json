@@ -1,0 +1,58 @@
+{
+  "ar": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "de": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "en": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "he": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "ja": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "ko": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "vi": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  },
+  "zh": {
+    "ui.gendesign.surface_pairs_history": "Load saved surface checks",
+    "ui.gendesign.surface_pairs_history_count": "Saved checks",
+    "ui.gendesign.surface_pairs_object": "Object",
+    "ui.gendesign.surface_pairs_record": "Saved record",
+    "ui.gendesign.surface_pairs_unretained": "This service did not report a saved record."
+  }
+}

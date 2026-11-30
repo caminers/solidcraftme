@@ -1,0 +1,511 @@
+{
+  "$defs": {
+    "BodyRole": {
+      "enum": [
+        "design_space",
+        "preserve",
+        "obstacle"
+      ],
+      "type": "string"
+    },
+    "GenerationLoad": {
+      "additionalProperties": false,
+      "properties": {
+        "at_mm": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "force_n": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "moment_nm": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "region"
+      ],
+      "type": "object"
+    },
+    "GenerationMaterial": {
+      "additionalProperties": false,
+      "description": "Exactly one of `preset` or `datasheet`, plus an optional safety factor.",
+      "properties": {
+        "datasheet": true,
+        "preset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "safety_factor": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "GenerationOrientation": {
+      "additionalProperties": false,
+      "properties": {
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rotate_z_deg": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "up": {
+          "description": "Part axis along printer +Z: \"+X\", \"-X\", \"+Y\", \"-Y\", \"+Z\" or \"-Z\".",
+          "type": "string"
+        }
+      },
+      "required": [
+        "up"
+      ],
+      "type": "object"
+    },
+    "GenerationSetup": {
+      "additionalProperties": false,
+      "description": "The generation setup a host study keeps (M4 panel), by host body and face\nnames. The host turns it into a [`GenerationRequest`] against the capture\nit submits with: bodies become captured objects, faces become selectors.",
+      "properties": {
+        "auto_strengthen": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "bodies": {
+          "default": [],
+          "description": "Host bodies with a role; bodies not listed are left out of the run.",
+          "items": {
+            "$ref": "#/$defs/SetupBody"
+          },
+          "type": "array"
+        },
+        "capture_chord_mm": {
+          "description": "Capture tessellation chord, mm, for exact bodies (and the spec's\n`chord_mm`); mesh bodies are captured as they are.",
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "faces": {
+          "default": [],
+          "description": "Named faces used as supports, loads or exact interfaces.",
+          "items": {
+            "$ref": "#/$defs/SetupFace"
+          },
+          "type": "array"
+        },
+        "interfaces": {
+          "default": [],
+          "description": "Face names that must stay exact and exposed (hole walls, mating faces).\nLoad and support faces are interfaces anyway.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "load_cases": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SetupLoadCase"
+          },
+          "type": "array"
+        },
+        "material": {
+          "$ref": "#/$defs/GenerationMaterial"
+        },
+        "min_feature_mm": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Part name (file names, report); default the study title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "orientation": {
+          "$ref": "#/$defs/GenerationOrientation"
+        },
+        "schema_version": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Other spec keys, passed through to the request unchanged.",
+          "type": "object"
+        },
+        "supports": {
+          "default": [],
+          "description": "Supports, shared by every load case (the generator needs one support\nset; other sets go in `settings.support_variants`).",
+          "items": {
+            "$ref": "#/$defs/GenerationSupport"
+          },
+          "type": "array"
+        },
+        "target_sf": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "volume_fraction": {
+          "format": "double",
+          "type": "number"
+        },
+        "voxel_mm": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "schema_version",
+        "orientation",
+        "material",
+        "voxel_mm",
+        "volume_fraction"
+      ],
+      "type": "object"
+    },
+    "GenerationSupport": {
+      "additionalProperties": false,
+      "properties": {
+        "dofs": {
+          "description": "Subset of \"xyz\" in the part frame.",
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "region",
+        "dofs"
+      ],
+      "type": "object"
+    },
+    "LoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "fixed_dofs": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "force_n": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "region",
+        "force_n",
+        "fixed_dofs"
+      ],
+      "type": "object"
+    },
+    "Objective": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "material_fraction": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "material_fraction"
+      ],
+      "type": "object"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "face": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/RegionRole"
+        }
+      },
+      "required": [
+        "name",
+        "body",
+        "face",
+        "role"
+      ],
+      "type": "object"
+    },
+    "RegionRole": {
+      "enum": [
+        "preserve",
+        "load",
+        "support",
+        "obstacle"
+      ],
+      "type": "string"
+    },
+    "SetupBody": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "box_mm": {
+          "description": "A box instead of a host body (part frame, mm), for example a design\nenvelope taken from a spec.",
+          "items": {
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/BodyRole"
+        }
+      },
+      "required": [
+        "body",
+        "role"
+      ],
+      "type": "object"
+    },
+    "SetupFace": {
+      "additionalProperties": false,
+      "description": "A named face. Picked faces keep their host reference (`face` name, and the\npicked `point` on a mesh body, whose facets are grouped from it) and the\nselector derived from it; a face taken from a spec has a selector only.",
+      "properties": {
+        "body": {
+          "description": "The kept body the face lies on; none matches every kept body.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "face": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "point_mm": {
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "selector": {
+          "description": "The spec selector (`plane` or `cylinder`, with `within`), without `body`."
+        }
+      },
+      "required": [
+        "name",
+        "selector"
+      ],
+      "type": "object"
+    },
+    "SetupLoadCase": {
+      "additionalProperties": false,
+      "properties": {
+        "loads": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GenerationLoad"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "build_rotation": {
+      "description": "Build frame columns in the part frame; right-handed orthonormal rotation.",
+      "items": {
+        "items": {
+          "format": "double",
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "generation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationSetup"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stage 3 generation setup (M4 panel); absent on earlier studies."
+    },
+    "load_cases": {
+      "items": {
+        "$ref": "#/$defs/LoadCase"
+      },
+      "type": "array"
+    },
+    "load_duration_s": {
+      "format": "double",
+      "type": "number"
+    },
+    "material_card": true,
+    "objective": {
+      "$ref": "#/$defs/Objective"
+    },
+    "process_profile": {
+      "description": "Namespaced, versioned printer/material/slicer data. Stage 1 claims no calibration."
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/Region"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "service_temperature_k": {
+      "format": "double",
+      "type": "number"
+    },
+    "study_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_id",
+    "study_id",
+    "title",
+    "regions",
+    "load_cases",
+    "process_profile",
+    "objective",
+    "service_temperature_k",
+    "load_duration_s",
+    "build_rotation"
+  ],
+  "title": "Study",
+  "type": "object"
+}

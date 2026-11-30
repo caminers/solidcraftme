@@ -5,6 +5,7 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 #![forbid(unsafe_code)]
 
+pub mod analysis_selection;
 pub mod appearance;
 pub mod appearance_pack;
 mod assembly;
@@ -13,6 +14,7 @@ mod body_transfer;
 mod body_transfer_sheet;
 pub mod bom;
 mod browser_tree;
+pub mod generative_study;
 pub mod newer_file;
 pub mod pbr_appearance;
 pub use body_transfer::valid_transfer_matrix;

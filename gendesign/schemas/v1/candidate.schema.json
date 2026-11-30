@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "digest",
+        "role",
+        "media_type",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "manufacturing": {
+          "type": "string"
+        },
+        "numerical": {
+          "type": "string"
+        },
+        "physical": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "numerical",
+        "manufacturing",
+        "calibration",
+        "physical",
+        "description"
+      ],
+      "type": "object"
+    },
+    "GenerationGoverning": {
+      "additionalProperties": false,
+      "description": "Where the strength check found the lowest safety factor.",
+      "properties": {
+        "case": {
+          "type": "string"
+        },
+        "mode": {
+          "description": "Stress measure that governs (for example `in_plane_principal`).",
+          "type": "string"
+        },
+        "part_mm": {
+          "description": "Part frame, mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sf": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "supports": {
+          "description": "Support set (\"primary\" or a support variant name).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "case",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "GenerationOutcome": {
+      "additionalProperties": false,
+      "description": "What a generation candidate records besides its 3MF geometry.",
+      "properties": {
+        "backend": {
+          "type": "string"
+        },
+        "case_names": {
+          "description": "Load case names, in the order of `max_displacement_mm`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "governing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GenerationGoverning"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the lowest safety factor was found (strength check), when it ran."
+        },
+        "iterations": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mass_g": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_displacement_mm": {
+          "description": "Per load case, optimizer's final design, mm.",
+          "items": {
+            "format": "double",
+            "type": "number"
+          },
+          "type": "array"
+        },
+        "print_time_h": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "qualification": {
+          "description": "\"F0/F1-nominal\": a rough screen on nominal material data.",
+          "type": "string"
+        },
+        "report": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "request_sha256": {
+          "description": "SHA-256 of the canonical request the run used.",
+          "type": "string"
+        },
+        "sf_achieved": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "stl": {
+          "$ref": "#/$defs/Artifact"
+        },
+        "strength_message": {
+          "description": "The strength check's one-line message.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strength_verdict": {
+          "description": "\"pass\", \"fail\", \"report_only\" or \"not_run\".",
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "target_sf": {
+          "format": "double",
+          "type": "number"
+        },
+        "volume_fraction": {
+          "format": "double",
+          "type": "number"
+        },
+        "warnings": {
+          "description": "Report warnings (printability, strength, optimizer), as written.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "backend",
+        "request_sha256",
+        "stl",
+        "report",
+        "strength_verdict",
+        "target_sf",
+        "max_displacement_mm",
+        "volume_fraction",
+        "iterations",
+        "qualification",
+        "summary"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt_generation": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "build_rotation": {
+      "items": {
+        "items": {
+          "format": "double",
+          "type": "number"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "type": "array"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "evidence": {
+      "$ref": "#/$defs/Evidence"
+    },
+    "generation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationOutcome"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Present on Stage 3 generation candidates (M4); absent on Stage 1 mocks."
+    },
+    "geometry": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "profile_digest": {
+      "type": "string"
+    },
+    "revision_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "job_id",
+    "revision_id",
+    "attempt_generation",
+    "geometry",
+    "profile_digest",
+    "build_rotation",
+    "evidence"
+  ],
+  "title": "Candidate",
+  "type": "object"
+}

@@ -1789,11 +1789,14 @@ impl crate::SolveApp {
     /// The caller keeps the app bar, ribbon, existing
     /// viewport/navigation and late feature/system overlays in their normal flow.
     pub(crate) fn universal_workspace_ui(&mut self, ui: &mut egui::Ui) {
+        self.viewport.host_confirm = None;
+        crate::ui_kit::Container::begin_host_windows(ui.ctx());
+        // Reserve the study inspector before the universal workspace lays out its
+        // panels and viewport, so their input and drawing share the remaining room.
+        crate::generative_study::panel(self, ui);
         // Capture before either ribbon or bottom chrome consumes root layout.
         // Rendering and picking always share this full domain below the app bar.
         let render_domain = ui.available_rect_before_wrap();
-        self.viewport.host_confirm = None;
-        crate::ui_kit::Container::begin_host_windows(ui.ctx());
         // Navigation runs before the editors repaint. Keep their last measured bounds
         // until this frame has replacements so orbit and fitting use the same room.
         self.viewport.host_windows.get_or_insert_with(Vec::new);

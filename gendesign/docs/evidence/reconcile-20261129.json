@@ -1,0 +1,88 @@
+{
+  "cuda_service_checks": {
+    "cancelled_with_checkpoint": true,
+    "candidate_uses_design_frame_3mf": true,
+    "cuda_used_without_fallback": true,
+    "history_continuous": true,
+    "identity_mismatch_refused": true,
+    "print_3mf_identical": true,
+    "resume_completed_with_candidate": true,
+    "resume_marked_in_report": true,
+    "stl_identical": true,
+    "worker_spec_equals_fixture_spec": true
+  },
+  "current_host_native_codec_qualified": false,
+  "desktop_fallback_cpu_rhs_solved": 41,
+  "desktop_gpu_cpu_rhs_solved": 0,
+  "desktop_gpu_rhs_solved": 41,
+  "fixture": {
+    "host_commit": "6e3ea97fc74c3caf3219e1b2b412b94b98b40363",
+    "scope": "synthetic fixture recaptured by current host; not native-codec qualification",
+    "source_format": "solidcraft/77",
+    "source_sha256": "5d412cb2bd904f8e8062943ea43826452971c65ac9369c27e61339e91c617334",
+    "study_preserved": true
+  },
+  "full_upstream_ci": "failed at the two pre-existing integration capture-geometry sites; later stages are not implied green",
+  "host_commit": "6e3ea97fc74c3caf3219e1b2b412b94b98b40363",
+  "host_version": "0.53.0",
+  "known_geometry_sites": [
+    "crates/io/src/gendesign_capture.rs:tagged_surface",
+    "crates/io/src/gendesign_capture.rs:face_selector"
+  ],
+  "limitations": [
+    "current native geometry codec not re-qualified",
+    "synthetic numerical checks; no new material, strength or physical print qualification",
+    "outputs, build caches, runtime state and downloaded measurements excluded from source publication",
+    "wasm retains upstream warnings and partial locale catalogs remain incomplete"
+  ],
+  "native_codec_commit": "506f79c0922c1c25d0b3159f2b42485a1f2bccdb",
+  "native_codec_format": "solidcraft/42",
+  "passed_checks": [
+    "native desktop/CLI/workflow builds",
+    "headless capture, export and reconnect",
+    "selected host all-target Clippy -D warnings",
+    "project all-target Clippy -D warnings",
+    "project and host formatting",
+    "wasm engine/UI compile",
+    "locale and command labels",
+    "all 22 shared crates build and test independently",
+    "package includes and dependency layers",
+    "fresh archive install and no-clobber/tamper/symlink controls",
+    "both workspaces resolve offline within checkout",
+    "CUDA service generation/cancel/backend-identity/resume",
+    "desktop GPU generation and CPU fallback with outcome import"
+  ],
+  "pre_publish_upstream_check": {
+    "checked_at_utc": "2026-11-30T05:58:25.357799+00:00",
+    "comparisons": {
+      "fork_to_upstream": {
+        "ahead_by": 12058,
+        "behind_by": 0,
+        "html_url": "https://github.com/tangency-labs/solidcraft/compare/f35909ecbffee698f6bcdd697cbf756ced701854...a6c5fdd259c099f1fc5dc471fbbfe1d8e34119c8",
+        "status": "ahead"
+      },
+      "pinned_to_upstream": {
+        "ahead_by": 32,
+        "behind_by": 0,
+        "html_url": "https://github.com/tangency-labs/solidcraft/compare/6e3ea97fc74c3caf3219e1b2b412b94b98b40363...a6c5fdd259c099f1fc5dc471fbbfe1d8e34119c8",
+        "status": "ahead"
+      }
+    },
+    "fork_main": "f35909ecbffee698f6bcdd697cbf756ced701854",
+    "fork_only_commits": 0,
+    "fork_sync_needed": true,
+    "pinned_host": "6e3ea97fc74c3caf3219e1b2b412b94b98b40363",
+    "pinned_host_update_needed": true,
+    "policy": "Inspect drift daily; reconcile and validate integration before changing pins. No automatic merges.",
+    "upstream_main": "a6c5fdd259c099f1fc5dc471fbbfe1d8e34119c8"
+  },
+  "project_source_path": "gendesign/",
+  "standalone_rust_tests": {
+    "deferred_fixture_tests_passed": 24,
+    "fixture_run_including_three_related_repeats": 27,
+    "ignored": 5,
+    "partition_a_passed": 379,
+    "passed_unique": 403
+  },
+  "status": "reconciled_with_known_ci_failure"
+}

@@ -1,0 +1,86 @@
+solid VN-G23_zero_wall_modifier
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 106.900000 149.000000 0.000000
+      vertex 113.100000 71.000000 0.000000
+      vertex 106.900000 71.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 106.900000 149.000000 21.000000
+      vertex 106.900000 71.000000 21.000000
+      vertex 113.100000 71.000000 21.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 113.100000 71.000000 0.000000
+      vertex 106.900000 149.000000 0.000000
+      vertex 113.100000 149.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 113.100000 71.000000 21.000000
+      vertex 113.100000 149.000000 21.000000
+      vertex 106.900000 149.000000 21.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 106.900000 71.000000 0.000000
+      vertex 113.100000 71.000000 0.000000
+      vertex 113.100000 71.000000 21.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 106.900000 71.000000 0.000000
+      vertex 113.100000 71.000000 21.000000
+      vertex 106.900000 71.000000 21.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 113.100000 71.000000 0.000000
+      vertex 113.100000 149.000000 0.000000
+      vertex 113.100000 149.000000 21.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 113.100000 71.000000 0.000000
+      vertex 113.100000 149.000000 21.000000
+      vertex 113.100000 71.000000 21.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 113.100000 149.000000 0.000000
+      vertex 106.900000 149.000000 0.000000
+      vertex 106.900000 149.000000 21.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 113.100000 149.000000 0.000000
+      vertex 106.900000 149.000000 21.000000
+      vertex 113.100000 149.000000 21.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 106.900000 149.000000 0.000000
+      vertex 106.900000 71.000000 0.000000
+      vertex 106.900000 71.000000 21.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 106.900000 149.000000 0.000000
+      vertex 106.900000 71.000000 21.000000
+      vertex 106.900000 149.000000 21.000000
+    endloop
+  endfacet
+endsolid VN-G23_zero_wall_modifier

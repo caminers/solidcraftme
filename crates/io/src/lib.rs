@@ -23,6 +23,7 @@ mod dxf_out;
 mod e57;
 mod excellon;
 pub mod formats;
+pub mod gendesign_capture;
 mod gerber;
 mod gerber_area;
 mod gerber_set;

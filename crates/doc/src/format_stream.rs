@@ -47,6 +47,9 @@ pub(crate) fn validate_raw_streaming(s: &str) -> Result<()> {
                     "metadata" | "drawings" => {
                         map.next_value::<IgnoredAny>()?;
                     }
+                    "gendesign_study" => {
+                        map.next_value_seed(StudyNumberSeed { depth: 1 })?;
+                    }
                     "user_materials" => {
                         map.next_value_seed(UserMaterialsSeed { error: self.error, anchor_visited: &mut anchor_visited })?;
                     }
@@ -86,6 +89,60 @@ pub(crate) fn validate_raw_streaming(s: &str) -> Result<()> {
         return Err(err);
     }
     res.map_err(|e| DocError::Invalid(format!("not a SolidCraft design: {e}")))
+}
+
+/// Study engineering quantities use SI units, with finite values and the same depth ceiling.
+/// Only the root study enters this visitor; ordinary CAD coordinates keep their range checks.
+struct StudyNumberSeed {
+    depth: usize,
+}
+
+impl<'de> DeserializeSeed<'de> for StudyNumberSeed {
+    type Value = ();
+    fn deserialize<D: Deserializer<'de>>(self, d: D) -> std::result::Result<(), D::Error> {
+        if self.depth > 64 {
+            return Err(de::Error::custom("study nested too deeply"));
+        }
+        d.deserialize_any(self)
+    }
+}
+
+impl<'de> Visitor<'de> for StudyNumberSeed {
+    type Value = ();
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("finite study values within depth 64")
+    }
+    fn visit_bool<E: de::Error>(self, _: bool) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_i64<E: de::Error>(self, _: i64) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_u64<E: de::Error>(self, _: u64) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_f64<E: de::Error>(self, v: f64) -> std::result::Result<(), E> {
+        if v.is_finite() { Ok(()) } else { Err(E::custom("nonfinite study value")) }
+    }
+    fn visit_str<E: de::Error>(self, _: &str) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_unit<E: de::Error>(self) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_none<E: de::Error>(self) -> std::result::Result<(), E> {
+        Ok(())
+    }
+    fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> std::result::Result<(), A::Error> {
+        while seq.next_element_seed(StudyNumberSeed { depth: self.depth + 1 })?.is_some() {}
+        Ok(())
+    }
+    fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> std::result::Result<(), A::Error> {
+        while map.next_key::<IgnoredAny>()?.is_some() {
+            map.next_value_seed(StudyNumberSeed { depth: self.depth + 1 })?;
+        }
+        Ok(())
+    }
 }
 
 fn fail<E: de::Error>(slot: &mut Option<DocError>, err: DocError) -> E {

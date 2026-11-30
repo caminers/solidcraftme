@@ -749,6 +749,8 @@ fn same_geometry_inputs(a: &Document, b: &Document) -> bool {
         load_warnings: _,
         newer_file: _,
         render,
+        gendesign_analysis: _,
+        gendesign_study,
         format,
         format_pending,
         name,
@@ -805,6 +807,7 @@ fn same_geometry_inputs(a: &Document, b: &Document) -> bool {
         welds: _,
     } = a;
     (Arc::ptr_eq(render, &b.render) || *render == b.render)
+        && *gendesign_study == b.gendesign_study
         && *format == b.format
         && *format_pending == b.format_pending
         && *name == b.name

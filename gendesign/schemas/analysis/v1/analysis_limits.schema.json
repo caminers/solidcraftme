@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cpu_seconds": {
+      "format": "uint64",
+      "maximum": 86400,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "file_bytes": {
+      "format": "uint64",
+      "maximum": 4294967296,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "virtual_bytes": {
+      "format": "uint64",
+      "maximum": 68719476736,
+      "minimum": 67108864,
+      "type": "integer"
+    },
+    "wall_ms": {
+      "format": "uint64",
+      "maximum": 86400000,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "virtual_bytes",
+    "cpu_seconds",
+    "file_bytes",
+    "wall_ms"
+  ],
+  "title": "AnalysisLimits",
+  "type": "object"
+}

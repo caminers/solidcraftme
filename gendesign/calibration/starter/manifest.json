@@ -1,0 +1,27 @@
+{
+  "created_by": "gendesign calibration package generator",
+  "files_sha256": {
+    "LAB-HANDOFF.md": "55519d20313ec39b6bd7fff8142e8a2a5ae87ba7cf6c2813cad1b6d4c51771a4",
+    "README.md": "92a36945567eabf57b5d7b48479730b93552a6cc7ecdf06320fbd46dba8055f3",
+    "generic-tensile-coupon-mm.stl": "258fead26010c772537494831e8850ffcb867138bcba03fe0ac1be99eacfd081",
+    "raw-series-template.csv": "7f8cce5c1a0b1102f4f8d5322e82d47369370a063d56ec8865b109cef07fc6f5",
+    "recipe-template.json": "3fff836ab653cbd34433e43a4611f96a5d9165d349467545e6c3f2c0a86d67ae",
+    "specimen-metadata-template.csv": "0bef6ed8113c8fc5f9c325eadb66f7635071ef1f787cc8b0a4f950b707f91537",
+    "specimen-plan.csv": "8f1ffba2095afd54608654df9fd6d1befe03aa49041a2f05745b01ff1e65e156"
+  },
+  "geometry_is_standard_certified": false,
+  "replicates_per_mode": 5,
+  "schema_version": 1,
+  "status": "unmeasured_template",
+  "tensile_geometry": {
+    "gauge_length_mm": 40,
+    "gauge_width_mm": 10,
+    "grip_length_each_mm": 20,
+    "grip_width_mm": 20,
+    "length_mm": 120.0,
+    "thickness_mm": 4,
+    "transition_length_mm": 20,
+    "transition_segments": 12
+  },
+  "units": "STL coordinates mm; metadata and raw-series templates SI"
+}

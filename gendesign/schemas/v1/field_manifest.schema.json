@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "FieldChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "record_count": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "start_record": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_record",
+        "record_count",
+        "sha256",
+        "bytes"
+      ],
+      "type": "object"
+    },
+    "Location": {
+      "enum": [
+        "node",
+        "integration_point"
+      ],
+      "type": "string"
+    },
+    "Quantity": {
+      "oneOf": [
+        {
+          "const": "displacement",
+          "description": "Part-frame x, y, z in metres.",
+          "type": "string"
+        },
+        {
+          "const": "reaction",
+          "description": "Part-frame x, y, z in newtons; nonzero values are support reactions.",
+          "type": "string"
+        },
+        {
+          "const": "stress",
+          "description": "Part-frame xx, yy, zz, xy, yz, zx in pascals, tensor shear.",
+          "type": "string"
+        },
+        {
+          "const": "strain",
+          "description": "Part-frame xx, yy, zz, xy, yz, zx, dimensionless engineering shear.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Values are little-endian IEEE 754 binary64, record-major, without headers or padding.\nThe mesh and ordering artifacts define the exact entity and integration-point order.",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/FieldChunk"
+      },
+      "type": "array"
+    },
+    "location": {
+      "$ref": "#/$defs/Location"
+    },
+    "mesh_sha256": {
+      "type": "string"
+    },
+    "ordering_sha256": {
+      "type": "string"
+    },
+    "quantity": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "record_count": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema_version": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "mesh_sha256",
+    "ordering_sha256",
+    "case_id",
+    "quantity",
+    "location",
+    "record_count",
+    "chunks"
+  ],
+  "title": "FieldManifest",
+  "type": "object"
+}

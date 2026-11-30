@@ -259,6 +259,7 @@ pub use body::PlanStats;
 pub use body::PointClass;
 pub use body::RayPick;
 pub use body::Refusal;
+pub use body::ResearchLineEdge;
 pub use body::SeamExtreme;
 pub use body::SeamExtremes;
 pub use body::ShapeLimit;

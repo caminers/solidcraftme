@@ -1,0 +1,86 @@
+solid T3-Z-B
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 112.100000 115.000000 0.000000
+      vertex 112.100000 105.000000 100.000000
+      vertex 112.100000 105.000000 0.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 107.900000 115.000000 0.000000
+      vertex 107.900000 105.000000 0.000000
+      vertex 107.900000 105.000000 100.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 112.100000 105.000000 100.000000
+      vertex 112.100000 115.000000 0.000000
+      vertex 112.100000 115.000000 100.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 107.900000 105.000000 100.000000
+      vertex 107.900000 115.000000 100.000000
+      vertex 107.900000 115.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 112.100000 105.000000 0.000000
+      vertex 112.100000 105.000000 100.000000
+      vertex 107.900000 105.000000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 112.100000 105.000000 0.000000
+      vertex 107.900000 105.000000 100.000000
+      vertex 107.900000 105.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 112.100000 105.000000 100.000000
+      vertex 112.100000 115.000000 100.000000
+      vertex 107.900000 115.000000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 112.100000 105.000000 100.000000
+      vertex 107.900000 115.000000 100.000000
+      vertex 107.900000 105.000000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 112.100000 115.000000 100.000000
+      vertex 112.100000 115.000000 0.000000
+      vertex 107.900000 115.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 112.100000 115.000000 100.000000
+      vertex 107.900000 115.000000 0.000000
+      vertex 107.900000 115.000000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 112.100000 115.000000 0.000000
+      vertex 112.100000 105.000000 0.000000
+      vertex 107.900000 105.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 112.100000 115.000000 0.000000
+      vertex 107.900000 105.000000 0.000000
+      vertex 107.900000 115.000000 0.000000
+    endloop
+  endfacet
+endsolid T3-Z-B

@@ -1,0 +1,6 @@
+# Blank context lines are part of the unified-diff format.
+*.patch -whitespace
+# Markdown uses two trailing spaces for a hard line break.
+*.md whitespace=-blank-at-eol
+# Keep the starter CSV templates byte-for-byte, including their CRLF endings.
+calibration/starter/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

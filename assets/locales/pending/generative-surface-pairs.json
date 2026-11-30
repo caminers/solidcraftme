@@ -1,0 +1,74 @@
+{
+  "ar": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "de": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "en": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "he": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "ja": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "ko": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "vi": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  },
+  "zh": {
+    "ui.gendesign.surface_pairs_budget": "Maximum box checks",
+    "ui.gendesign.surface_pairs_catalog_required": "Capture the current study and find its objects before running this check.",
+    "ui.gendesign.surface_pairs_count": "Intersecting pairs",
+    "ui.gendesign.surface_pairs_run": "Run surface pair check",
+    "ui.gendesign.surface_pairs_scope": "Research check of the captured tessellation. The service must enable exact diagnostics.",
+    "ui.gendesign.surface_pairs_title": "Check captured surface pairs",
+    "ui.gendesign.surface_pairs_unqualified": "A zero count does not qualify CAD fidelity, clearance, or analysis readiness."
+  }
+}

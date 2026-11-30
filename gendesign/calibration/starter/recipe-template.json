@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "status": "unmeasured_template",
+  "printer": {
+    "manufacturer": null,
+    "model": null,
+    "firmware": null,
+    "machine_calibration": null
+  },
+  "filament": {
+    "manufacturer": null,
+    "material": null,
+    "grade": null,
+    "batch": null,
+    "diameter_mm": null,
+    "drying_and_storage": null
+  },
+  "slicer": {
+    "name": null,
+    "version": null,
+    "effective_profile_sha256": null
+  },
+  "process": {
+    "nozzle_diameter_mm": null,
+    "layer_height_mm": null,
+    "extrusion_width_mm": null,
+    "wall_count": null,
+    "top_bottom_layers": null,
+    "infill_pattern": null,
+    "infill_fraction": null,
+    "raster_sequence": null,
+    "nozzle_temperature_c": null,
+    "bed_temperature_c": null,
+    "enclosure_temperature_c": null,
+    "print_speed_mm_s": null,
+    "cooling": null,
+    "other_settings": null
+  },
+  "test_conditions": {
+    "temperature_k": null,
+    "relative_humidity_fraction": null,
+    "specimen_age_s": null,
+    "strain_rate_per_s": null,
+    "fixture_and_instrument": null,
+    "uncertainty_method": null
+  },
+  "notes": "Null means not supplied. Complete and freeze the exact recipe; this is not a calibrated profile."
+}

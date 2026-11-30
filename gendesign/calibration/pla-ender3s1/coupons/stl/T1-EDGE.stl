@@ -1,0 +1,86 @@
+solid T1-EDGE
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 60.000000 112.100000 10.000000
+      vertex 160.000000 112.100000 0.000000
+      vertex 60.000000 112.100000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 60.000000 107.900000 10.000000
+      vertex 60.000000 107.900000 0.000000
+      vertex 160.000000 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 160.000000 112.100000 0.000000
+      vertex 60.000000 112.100000 10.000000
+      vertex 160.000000 112.100000 10.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 160.000000 107.900000 0.000000
+      vertex 160.000000 107.900000 10.000000
+      vertex 60.000000 107.900000 10.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 60.000000 112.100000 0.000000
+      vertex 160.000000 112.100000 0.000000
+      vertex 160.000000 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 60.000000 112.100000 0.000000
+      vertex 160.000000 107.900000 0.000000
+      vertex 60.000000 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 160.000000 112.100000 0.000000
+      vertex 160.000000 112.100000 10.000000
+      vertex 160.000000 107.900000 10.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 160.000000 112.100000 0.000000
+      vertex 160.000000 107.900000 10.000000
+      vertex 160.000000 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 160.000000 112.100000 10.000000
+      vertex 60.000000 112.100000 10.000000
+      vertex 60.000000 107.900000 10.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 160.000000 112.100000 10.000000
+      vertex 60.000000 107.900000 10.000000
+      vertex 160.000000 107.900000 10.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 60.000000 112.100000 10.000000
+      vertex 60.000000 112.100000 0.000000
+      vertex 60.000000 107.900000 0.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 60.000000 112.100000 10.000000
+      vertex 60.000000 107.900000 0.000000
+      vertex 60.000000 107.900000 10.000000
+    endloop
+  endfacet
+endsolid T1-EDGE

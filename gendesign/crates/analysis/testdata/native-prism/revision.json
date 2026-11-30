@@ -1,0 +1,127 @@
+{
+  "analysis_units": "m,kg,s,N,Pa,K; right-handed Z-up",
+  "face_map": {
+    "bytes": 685,
+    "digest": "f7b928740af93d4bcdebe476f6343c03605e960a65af4d70a93b0e2f6851a662",
+    "media_type": "application/json",
+    "role": "region_map"
+  },
+  "geometry_fingerprint": "8232c34f14bb3bfb8cf2944dc412510b1d6c2fe696719c7b71c5996fdcf4e251",
+  "host_commit": "506f79c0922c1c25d0b3159f2b42485a1f2bccdb",
+  "revision_id": "1e952cc9-f185-4825-a6b7-a063a6d77aa5",
+  "schema_version": 1,
+  "source": {
+    "bytes": 4014,
+    "digest": "931a65180c762cd92fe349a111fc78b82c8835ab57a3ed0be8c7579d6999d9ae",
+    "media_type": "application/vnd.solidcraft+json",
+    "role": "source_cad"
+  },
+  "source_to_analysis_scale": 0.001,
+  "source_units": "millimeter",
+  "study": {
+    "build_rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "load_cases": [
+      {
+        "fixed_dofs": [
+          true,
+          true,
+          true
+        ],
+        "force_n": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "support",
+        "region": "support"
+      },
+      {
+        "fixed_dofs": [
+          false,
+          false,
+          false
+        ],
+        "force_n": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "name": "load",
+        "region": "load"
+      }
+    ],
+    "load_duration_s": 1.0,
+    "material_card": {
+      "designation": "synthetic unit fixture",
+      "family": "other",
+      "properties": [
+        {
+          "data": {
+            "kind": "elasticity",
+            "model": {
+              "poisson_ratio": 0.25,
+              "symmetry": "isotropic",
+              "young_modulus_pa": 2000000000.0
+            }
+          },
+          "source_id": "fixture"
+        }
+      ],
+      "schema_version": 1,
+      "sources": [
+        {
+          "id": "fixture"
+        }
+      ]
+    },
+    "objective": {
+      "kind": "minimum_compliance",
+      "material_fraction": 0.5
+    },
+    "process_profile": {
+      "provisional": true,
+      "schema_version": 1
+    },
+    "project_id": "02b43f6a-dbc1-4d56-8f64-d75ea967946e",
+    "regions": [
+      {
+        "body": "Specimen",
+        "face": "F2:start",
+        "name": "support",
+        "role": "support"
+      },
+      {
+        "body": "Specimen",
+        "face": "F2:top",
+        "name": "load",
+        "role": "load"
+      }
+    ],
+    "schema_version": 1,
+    "service_temperature_k": 293.15,
+    "study_id": "4d1be251-85c9-4513-9f17-ddb446e75036",
+    "title": "triangle geometry investigation"
+  },
+  "surface": {
+    "bytes": 1161,
+    "digest": "8be3322e94cfdb1f1c3222089e76ef1e09411f970a756e41da5567029cdb67a2",
+    "media_type": "model/3mf",
+    "role": "engineering_surface"
+  }
+}

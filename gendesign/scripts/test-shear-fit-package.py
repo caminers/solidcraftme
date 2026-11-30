@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Exercise pilot shear evidence packaging using synthetic measurements."""
+import hashlib,json,subprocess,tempfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];SCRIPT=ROOT/'scripts/shear-fit-package.py';CLI=Path('/tmp/gendesign-stage2-fresh-20261026/debug/gendesign');sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory(prefix='gendesign-shear-package-test-') as d:
+ p=Path(d);source=p/'input.csv';source.write_text('strain,stress\n0,0\n.001,1500000\n.002,3000000\n.003,4500000\n');mapping=p/'mapping.json';mapping.write_text(json.dumps({'specimen_id':'synthetic','mode':'g12','delimiter':',','shear_strain_column':'strain','shear_strain_to_fraction':1,'shear_stress_column':'stress','shear_stress_to_pa':1,'sample_start':0,'sample_end':4,'normalization_notes':'synthetic test'}));bundle=p/'bundle'
+ prepare=['python3',str(SCRIPT),'prepare','--csv',str(source),'--mapping',str(mapping),'--cli',str(CLI),'--output',str(bundle)];verify=['python3',str(SCRIPT),'verify','--package',str(bundle),'--cli',str(CLI)]
+ subprocess.run(prepare,check=True,capture_output=True);subprocess.run(verify,check=True,capture_output=True);assert subprocess.run(prepare,capture_output=True).returncode!=0
+ manifest=json.loads((bundle/'manifest.json').read_text());raw=(bundle/'mapping.json').read_bytes();modified=json.loads(raw);modified['mode']='g23';data=json.dumps(modified).encode();(bundle/'mapping.json').write_bytes(data);manifest['files_sha256']['mapping.json']=hashlib.sha256(data).hexdigest();(bundle/'manifest.json').write_text(json.dumps(manifest));result=subprocess.run(verify,capture_output=True,text=True);assert result.returncode!=0 and 'replay mismatch' in result.stderr
+ (bundle/'mapping.json').write_bytes(raw);manifest['files_sha256']['mapping.json']=hashlib.sha256(raw).hexdigest();(bundle/'manifest.json').write_text(json.dumps(manifest));subprocess.run(verify,check=True,capture_output=True)
+ (bundle/'source.csv').write_bytes(b'corrupt');assert subprocess.run(verify,capture_output=True).returncode!=0
+ report={'synthetic_only':True,'package_created_and_replayed':True,'existing_output_refused':True,'rehashed_mapping_change_refused':True,'corrupted_source_refused':True,'package_script_sha256':sha(SCRIPT),'test_script_sha256':sha(Path(__file__)),'cli_sha256':sha(CLI),'qualification':'unverified_pilot_fit','limitations':['same implementation and tool identities, not independent numerical verification','synthetic data only; no authenticated source or material applicability']};(ROOT/'outputs/stage2-benchmarks/synthetic-shear-fit-package.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))

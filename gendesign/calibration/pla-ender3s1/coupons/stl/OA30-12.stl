@@ -1,0 +1,86 @@
+solid OA30-12
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 29.557714 69.330127 0.000000
+      vertex 190.442286 150.669873 0.000000
+      vertex 34.557714 60.669873 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 29.557714 69.330127 4.200000
+      vertex 34.557714 60.669873 4.200000
+      vertex 190.442286 150.669873 4.200000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 190.442286 150.669873 0.000000
+      vertex 29.557714 69.330127 0.000000
+      vertex 185.442286 159.330127 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 190.442286 150.669873 4.200000
+      vertex 185.442286 159.330127 4.200000
+      vertex 29.557714 69.330127 4.200000
+    endloop
+  endfacet
+  facet normal 0.500000 -0.866025 0.000000
+    outer loop
+      vertex 34.557714 60.669873 0.000000
+      vertex 190.442286 150.669873 0.000000
+      vertex 190.442286 150.669873 4.200000
+    endloop
+  endfacet
+  facet normal 0.500000 -0.866025 0.000000
+    outer loop
+      vertex 34.557714 60.669873 0.000000
+      vertex 190.442286 150.669873 4.200000
+      vertex 34.557714 60.669873 4.200000
+    endloop
+  endfacet
+  facet normal 0.866025 0.500000 0.000000
+    outer loop
+      vertex 190.442286 150.669873 0.000000
+      vertex 185.442286 159.330127 0.000000
+      vertex 185.442286 159.330127 4.200000
+    endloop
+  endfacet
+  facet normal 0.866025 0.500000 0.000000
+    outer loop
+      vertex 190.442286 150.669873 0.000000
+      vertex 185.442286 159.330127 4.200000
+      vertex 190.442286 150.669873 4.200000
+    endloop
+  endfacet
+  facet normal -0.500000 0.866025 0.000000
+    outer loop
+      vertex 185.442286 159.330127 0.000000
+      vertex 29.557714 69.330127 0.000000
+      vertex 29.557714 69.330127 4.200000
+    endloop
+  endfacet
+  facet normal -0.500000 0.866025 0.000000
+    outer loop
+      vertex 185.442286 159.330127 0.000000
+      vertex 29.557714 69.330127 4.200000
+      vertex 185.442286 159.330127 4.200000
+    endloop
+  endfacet
+  facet normal -0.866025 -0.500000 0.000000
+    outer loop
+      vertex 29.557714 69.330127 0.000000
+      vertex 34.557714 60.669873 0.000000
+      vertex 34.557714 60.669873 4.200000
+    endloop
+  endfacet
+  facet normal -0.866025 -0.500000 0.000000
+    outer loop
+      vertex 29.557714 69.330127 0.000000
+      vertex 34.557714 60.669873 4.200000
+      vertex 29.557714 69.330127 4.200000
+    endloop
+  endfacet
+endsolid OA30-12

@@ -1,0 +1,86 @@
+solid PACER-100
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 102.500000 117.500000 0.000000
+      vertex 117.500000 102.500000 0.000000
+      vertex 102.500000 102.500000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 102.500000 117.500000 100.000000
+      vertex 102.500000 102.500000 100.000000
+      vertex 117.500000 102.500000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 117.500000 102.500000 0.000000
+      vertex 102.500000 117.500000 0.000000
+      vertex 117.500000 117.500000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 117.500000 102.500000 100.000000
+      vertex 117.500000 117.500000 100.000000
+      vertex 102.500000 117.500000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 102.500000 102.500000 0.000000
+      vertex 117.500000 102.500000 0.000000
+      vertex 117.500000 102.500000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 102.500000 102.500000 0.000000
+      vertex 117.500000 102.500000 100.000000
+      vertex 102.500000 102.500000 100.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 117.500000 102.500000 0.000000
+      vertex 117.500000 117.500000 0.000000
+      vertex 117.500000 117.500000 100.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 117.500000 102.500000 0.000000
+      vertex 117.500000 117.500000 100.000000
+      vertex 117.500000 102.500000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 117.500000 117.500000 0.000000
+      vertex 102.500000 117.500000 0.000000
+      vertex 102.500000 117.500000 100.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 117.500000 117.500000 0.000000
+      vertex 102.500000 117.500000 100.000000
+      vertex 117.500000 117.500000 100.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 102.500000 117.500000 0.000000
+      vertex 102.500000 102.500000 0.000000
+      vertex 102.500000 102.500000 100.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 102.500000 117.500000 0.000000
+      vertex 102.500000 102.500000 100.000000
+      vertex 102.500000 117.500000 100.000000
+    endloop
+  endfacet
+endsolid PACER-100

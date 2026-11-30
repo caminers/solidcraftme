@@ -1,0 +1,58 @@
+{
+  "ar": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "de": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "en": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "he": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "ja": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "ko": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "vi": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  },
+  "zh": {
+    "ui.gendesign.auto_prep_mesh": "Absolute cuboid mesh JSON path",
+    "ui.gendesign.auto_prep_run": "Prepare cuboid input",
+    "ui.gendesign.auto_prep_scope": "Prepare a cuboid research input from named study boundaries.",
+    "ui.gendesign.auto_prep_source": "Absolute cuboid settings JSON path",
+    "ui.gendesign.auto_prep_use_mesh": "Use generated cuboid mesh"
+  }
+}
