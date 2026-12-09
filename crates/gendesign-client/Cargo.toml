@@ -17,3 +17,5 @@ gendesign-artifacts = { workspace = true }
 [dev-dependencies]
 gendesign-service = { path = "../../gendesign/crates/service", features = ["exact-jacobian"] }
 solidcraft-io = { workspace = true }
+# The examples drive engine commands, so each installs every command family first.
+solidcraft-engine-app = { workspace = true }

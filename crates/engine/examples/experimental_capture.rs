@@ -123,6 +123,7 @@ fn recapture_fixture(input: &str, output: &str) -> Result<(), String> {
     Ok(())
 }
 fn main() -> Result<(), String> {
+    solidcraft_engine_app::install();
     let args: Vec<_> = env::args().skip(1).collect();
     if let [flag, input, output] = args.as_slice()
         && flag == "--recapture-fixture"

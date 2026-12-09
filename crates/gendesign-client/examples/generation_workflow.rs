@@ -64,6 +64,7 @@ fn follow(s: &mut Session, job: &str, cancel_at: Option<u64>, log: &mut Vec<Valu
 }
 
 fn main() -> Result<(), String> {
+    solidcraft_engine_app::install();
     study_client::install();
     let args: Vec<String> = std::env::args().collect();
     let out = PathBuf::from(args.get(1).ok_or("Usage: generation_workflow OUTPUT_DIR SPEC_JSON [--cancel-at N] [--threads N]")?);

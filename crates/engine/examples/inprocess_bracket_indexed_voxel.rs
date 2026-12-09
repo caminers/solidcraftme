@@ -131,5 +131,6 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 fn main() -> Result<(), String> {
+    solidcraft_engine_app::install();
     run()
 }

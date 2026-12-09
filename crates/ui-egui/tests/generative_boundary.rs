@@ -1,6 +1,5 @@
 //! Render the captured-study boundary control with a simulated result.
-#[path = "support/raster.rs"]
-mod raster;
+use crate::raster;
 use egui::{ColorImage, TextureId};
 use serde_json::{Value, json};
 use solidcraft_engine::study::{Host, Task};

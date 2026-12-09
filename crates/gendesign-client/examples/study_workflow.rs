@@ -29,6 +29,7 @@ fn require(condition: bool, message: &str) -> Result<(), String> {
     if condition { Ok(()) } else { Err(message.into()) }
 }
 fn main() -> Result<(), String> {
+    solidcraft_engine_app::install();
     study_client::install();
     let folder = std::env::args().nth(1).ok_or("Usage: study_workflow OUTPUT_DIR")?;
     let out = Path::new(&folder);
