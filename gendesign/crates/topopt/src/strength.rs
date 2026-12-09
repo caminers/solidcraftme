@@ -57,10 +57,10 @@ pub const RESIDUAL_BLOCK: f64 = 1e-6;
 
 /// What the screen does not model (always reported).
 pub const NOT_MODELLED: &[&str] = &[
-    "SERVICE_TEMPERATURE: PLA softens well below its Tg of about 55-60 C; the numbers assume \
-     room temperature and do not hold above about 40 C",
-    "CREEP: long-term or permanent loads make PLA creep; the check is for short-term loads",
-    "BOLT_PRELOAD: bolt preload can crush PLA under the head; use washers and do not overtighten",
+    "SERVICE_TEMPERATURE: temperature dependence and thermal softening are not modelled; \
+     the numbers assume room temperature",
+    "CREEP: long-term or permanent loads make printed polymers creep; the check is for short-term loads",
+    "BOLT_PRELOAD: bolt preload can crush printed material under the head; use washers and do not overtighten",
     "BUCKLING: slender members in compression can buckle below the stress limit; not checked",
     "LAYER_ADHESION: interlayer strength varies a lot with print temperature, cooling and moisture",
 ];

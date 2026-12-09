@@ -6429,6 +6429,7 @@ dependencies = [
  "craft-plugin-wasm",
  "crc32fast",
  "flate2",
+ "gendesign-analysis",
  "gendesign-artifacts",
  "gendesign-contracts",
  "gendesign-service",

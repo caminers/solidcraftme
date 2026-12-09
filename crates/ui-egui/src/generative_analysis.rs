@@ -57,20 +57,20 @@ fn quantity_label(kind: &str) -> String {
     .into()
 }
 pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
-    crate::ui_kit::section(ui, "numerical_verification", tr("ui.gendesign.numerical.title"), false, |ui| {
-        ui.label(tr("ui.gendesign.numerical.scope"));
+    crate::ui_kit::section(ui, "numerical_verification", tr!("ui.gendesign.numerical.title"), false, |ui| {
+        ui.label(tr!("ui.gendesign.numerical.scope"));
         let waiting = !app.session.study.analysis.pending.is_empty();
-        let request = text(ui, study, "request", tr("ui.gendesign.numerical.request"));
-        let input = text(ui, study, "input", tr("ui.gendesign.numerical.input"));
-        let profile = text(ui, study, "profile", tr("ui.gendesign.numerical.profile"));
+        let request = text(ui, study, "request", tr!("ui.gendesign.numerical.request"));
+        let input = text(ui, study, "input", tr!("ui.gendesign.numerical.input"));
+        let profile = text(ui, study, "profile", tr!("ui.gendesign.numerical.profile"));
         let ready = !waiting && app.session.study.revision.is_some() && [&request, &input, &profile].iter().all(|v| !v.is_empty());
-        if crate::ui_kit::button(ui, tr("cmd.study.analysis_register"), crate::ui_kit::Button::Enabled(ready)).clicked() {
+        if crate::ui_kit::button(ui, tr!("cmd.study.analysis_register"), crate::ui_kit::Button::Enabled(ready)).clicked() {
             run(app, "study.analysis_register", json!({"request_path":request,"input_path":input,"profile_path":profile}));
         }
-        let reconnect = text(ui, study, "run", tr("ui.gendesign.numerical.run"));
+        let reconnect = text(ui, study, "run", tr!("ui.gendesign.numerical.run"));
         if crate::ui_kit::button(
             ui,
-            tr("ui.gendesign.reconnect"),
+            tr!("ui.gendesign.reconnect"),
             crate::ui_kit::Button::Enabled(!waiting && gendesign_contracts::valid_id(&reconnect)),
         )
         .clicked()
@@ -85,15 +85,15 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
             let generation = status.as_ref().and_then(|v| v["run"]["generation"].as_u64());
             ui.label(state_label(state));
             if let Some(generation) = generation {
-                ui.label(format!("{}: {generation}", tr("ui.gendesign.numerical.generation")));
-                if crate::ui_kit::button(ui, tr("cmd.study.analysis_cancel"), crate::ui_kit::Button::Enabled(matches!(state, "queued" | "running")))
+                ui.label(format!("{}: {generation}", tr!("ui.gendesign.numerical.generation")));
+                if crate::ui_kit::button(ui, tr!("cmd.study.analysis_cancel"), crate::ui_kit::Button::Enabled(matches!(state, "queued" | "running")))
                     .clicked()
                 {
                     run(app, "study.analysis_cancel", json!({"expected_generation":generation}));
                 }
                 if crate::ui_kit::button(
                     ui,
-                    tr("cmd.study.analysis_retry"),
+                    tr!("cmd.study.analysis_retry"),
                     crate::ui_kit::Button::Enabled(!waiting && matches!(state, "failed" | "cancelled")),
                 )
                 .clicked()
@@ -101,7 +101,7 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
                     run(app, "study.analysis_retry", json!({"expected_generation":generation}));
                 }
             }
-            if crate::ui_kit::button(ui, tr("cmd.study.analysis_status"), crate::ui_kit::Button::Enabled(!waiting)).clicked() {
+            if crate::ui_kit::button(ui, tr!("cmd.study.analysis_status"), crate::ui_kit::Button::Enabled(!waiting)).clicked() {
                 run(app, "study.analysis_status", json!({}));
             }
             if let Some(status) = &status
@@ -110,11 +110,11 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
                 ui.colored_label(solidcraft_theme::Tokens::get().warning, detail);
             }
         }
-        let bundle = text(ui, study, "bundle", tr("ui.gendesign.numerical.bundle"));
+        let bundle = text(ui, study, "bundle", tr!("ui.gendesign.numerical.bundle"));
         let complete = app.session.study.analysis.status.as_ref().is_some_and(|v| v["run"]["state"]["kind"] == "completed");
         if crate::ui_kit::button(
             ui,
-            tr("cmd.study.analysis_export"),
+            tr!("cmd.study.analysis_export"),
             crate::ui_kit::Button::Enabled(!waiting && chosen.is_some() && complete && !bundle.is_empty()),
         )
         .clicked()
@@ -123,14 +123,14 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
         }
         if crate::ui_kit::button(
             ui,
-            tr("cmd.study.inspect_analysis_bundle"),
+            tr!("cmd.study.inspect_analysis_bundle"),
             crate::ui_kit::Button::Enabled(!waiting && chosen.is_some() && !bundle.is_empty()),
         )
         .clicked()
         {
             run(app, "study.inspect_analysis_bundle", json!({"path":bundle}));
         }
-        let case = text(ui, study, "case", tr("ui.gendesign.numerical.case"));
+        let case = text(ui, study, "case", tr!("ui.gendesign.numerical.case"));
         let key = egui::Id::unique(("numerical_quantity", study));
         let mut quantity = ui.ctx().data_mut(|d| d.get_temp::<String>(key)).unwrap_or_else(|| "displacement".into());
         crate::ui_kit::dropdown_menu(ui, "numerical_quantity_menu", &quantity_label(&quantity), |ui| {
@@ -141,10 +141,10 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
             }
         });
         ui.ctx().data_mut(|d| d.insert_temp(key, quantity.clone()));
-        let record = text(ui, study, "record", tr("ui.gendesign.research_record"));
+        let record = text(ui, study, "record", tr!("ui.gendesign.research_record"));
         if crate::ui_kit::button(
             ui,
-            tr("cmd.study.inspect_analysis_field"),
+            tr!("cmd.study.inspect_analysis_field"),
             crate::ui_kit::Button::Enabled(!waiting && chosen.is_some() && !bundle.is_empty() && !case.is_empty() && record.parse::<u64>().is_ok()),
         )
         .clicked()
@@ -154,12 +154,12 @@ pub fn panel(app: &mut SolveApp, ui: &mut egui::Ui, study: &str) {
         }
         if waiting {
             ui.spinner();
-            ui.label(tr("ui.gendesign.working"));
+            ui.label(tr!("ui.gendesign.working"));
         }
         if let Some(result) = &app.session.study.analysis.inspection {
-            ui.label(tr("ui.gendesign.numerical.verified"));
+            ui.label(tr!("ui.gendesign.numerical.verified"));
             if app.session.study.revision.as_ref().is_some_and(|r| result["revision_id"] != r.revision_id) {
-                ui.colored_label(solidcraft_theme::Tokens::get().warning, tr("ui.gendesign.historical"));
+                ui.colored_label(solidcraft_theme::Tokens::get().warning, tr!("ui.gendesign.historical"));
             }
             if let Some(values) = result["field"]["values"].as_array() {
                 let values = values.iter().filter_map(|v| v.as_f64()).map(|v| format!("{v:.6e}")).collect::<Vec<_>>().join(", ");

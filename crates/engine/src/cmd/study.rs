@@ -155,7 +155,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     CommandSpec::new("study.generation_options", "Generation Options", generation_setup::options)
         .icon("params")
         .doc_only()
-        .params("up?, rotate_z_deg?, material_preset?, safety_factor?, auto_strengthen?, voxel_mm?, volume_fraction?, min_feature_mm?, capture_chord_mm?, name?, settings?"),
+        .params("up?, rotate_z_deg?, material?: {preset?|datasheet?, safety_factor?} | material_preset?, safety_factor?, auto_strengthen?, voxel_mm?, volume_fraction?, min_feature_mm?, capture_chord_mm?, name?, settings?"),
     CommandSpec::new("study.generation_from_spec", "Load Generation Setup from Spec", generation_setup::from_spec)
         .icon("import")
         .doc_only()

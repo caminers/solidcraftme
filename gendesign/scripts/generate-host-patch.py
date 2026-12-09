@@ -9,18 +9,18 @@ SHA='071dddd5f91184cc21bf1b2f4f84f9e6a12592e31774a3ad806ae1e8006c7011'
 def main():
     p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--host',type=Path,default=ROOT/'.work/solidcraft');a=p.parse_args();assert hashlib.sha256(a.archive.read_bytes()).hexdigest()==SHA
     host=a.host.resolve();overlay=ROOT/'integrations/solidcraft/overlay';patch=[];hashes={}
+    names=set(json.loads((ROOT/'integrations/solidcraft/receipt.json').read_text()).get('effective_files',{}))
     with tarfile.open(a.archive) as archive:
         originals={m.name.split('/',1)[1]:m for m in archive if m.isfile() and '/' in m.name}
         for name,member in originals.items():
             current=host/name
-            if current.is_file() and (current.suffix in ('.rs','.toml') or name in ('Cargo.lock','README.md','vendor/README.md','assets/icons/ui/design/requested_icons.txt','crates/look/icons/design/requested_icons.txt')):
+            if current.is_file() and (name in names or current.suffix in ('.rs','.toml') or name in ('Cargo.lock','README.md','vendor/README.md','assets/icons/ui/design/requested_icons.txt','crates/look/icons/design/requested_icons.txt','xtask/app-geometry.txt')):
                 before=archive.extractfile(member).read();after=current.read_bytes()
                 if before!=after:
                     patch.extend(difflib.unified_diff(before.decode().splitlines(True),after.decode().splitlines(True),fromfile='a/'+name,tofile='b/'+name))
                     hashes[name]=hashlib.sha256(after).hexdigest()
         # Added host files are recorded by the receipt. A local overlay may seed
         # new entries, but published checkouts keep one authoritative host tree.
-        names=set(json.loads((ROOT/'integrations/solidcraft/receipt.json').read_text()).get('effective_files',{}))
         names.update(str(p.relative_to(overlay)) for p in overlay.rglob('*') if p.is_file())
         for name in sorted(names-set(originals)):
             if not (host/name).is_file():

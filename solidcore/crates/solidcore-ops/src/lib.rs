@@ -108,6 +108,8 @@ pub mod line_split;
 pub mod measure;
 pub mod mesh;
 pub mod mesh_edit;
+pub mod mesh_region;
+pub mod mesh_weld;
 pub mod mid_joint;
 pub mod mid_sheet;
 pub mod morph;

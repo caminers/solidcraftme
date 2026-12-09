@@ -163,11 +163,11 @@ pub struct StrengthBlock {
 /// `NOT_MODELLED` for a part with exact interfaces.
 pub const NOT_MODELLED_EXACT: &[&str] = &[
     "strength check (M3); no safety factor has been verified for this part",
-    "service temperature above 40 C (PLA Tg about 55-60 C), creep, bolt preload crushing, buckling",
+    "service temperature and thermal softening, creep, bolt preload crushing, buckling",
 ];
 
 pub const NOT_MODELLED: &[&str] = &[
     "strength check (M3); no safety factor has been verified for this part",
     "exact interfaces: holes and faces are voxel-accurate only (M2 restores CAD geometry by boolean)",
-    "service temperature above 40 C (PLA Tg about 55-60 C), creep, bolt preload crushing, buckling",
+    "service temperature and thermal softening, creep, bolt preload crushing, buckling",
 ];

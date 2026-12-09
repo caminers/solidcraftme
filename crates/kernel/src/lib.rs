@@ -108,6 +108,7 @@ mod measure;
 mod memory;
 mod mesh_cache;
 mod meshbody;
+pub use solidcore_ops::mesh_weld;
 #[cfg(test)]
 mod modify_history_tests;
 mod native;
@@ -172,6 +173,7 @@ mod step;
 mod step_in;
 mod step_out;
 mod stitch_split;
+pub mod study_capture;
 mod surface_extend;
 mod surface_kind;
 mod surface_offset;

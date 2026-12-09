@@ -937,6 +937,7 @@ fn run_in_pool(
             printer: &spec.printer,
             usable_extent_mm: setup.usable_extent_mm,
             density_kg_m3: setup.material.density_kg_m3,
+            material_label: &setup.material.label,
             boundary: &problem.boundary,
             solid: analysis
                 .as_ref()
@@ -1518,7 +1519,7 @@ fn summary_text(r: &Report) -> String {
         );
     }
     s += &format!(
-        "Part: {}, {:.1} cm3 ({:.1} g PLA), extent {:.1} x {:.1} x {:.1} mm, watertight {}, fits {}. {}.",
+        "Part: {}, {:.1} cm3 ({:.1} g), extent {:.1} x {:.1} x {:.1} mm, watertight {}, fits {}. {}.",
         written_label,
         r.part.volume_cm3,
         r.part.mass_g,

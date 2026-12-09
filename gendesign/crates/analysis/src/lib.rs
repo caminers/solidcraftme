@@ -342,3 +342,6 @@ mod tests {
         assert!(m.part_stiffness().is_err());
     }
 }
+
+/// Printed-material inputs and the generation solver's resolved material model.
+pub mod generation_material;

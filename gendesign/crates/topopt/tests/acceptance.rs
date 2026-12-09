@@ -614,3 +614,37 @@ fn box_path_at_mm_and_variants() {
             .is_some()
     );
 }
+
+/// Entered material properties must survive solving, mass calculation and the print recipe.
+#[test]
+fn custom_material_is_used_and_named_in_generation_outputs() {
+    let dir =
+        std::env::temp_dir().join(format!("gendesign-custom-material-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut input = cantilever(8, 4, 4, 0.65, 4);
+    input["material"] = json!({"datasheet": {
+        "label":"PETG test batch", "e_xy_pa":1.8e9,"e_z_pa":1.2e9,
+        "tensile_xy_pa":48e6,"tensile_z_pa":18e6,"nu":0.32,"density_kg_m3":1270.0
+    }});
+    let path = dir.join("spec.json");
+    std::fs::write(&path, input.to_string()).unwrap();
+    let report = gendesign_topopt::run::generate(&path, &dir.join("out"), 2, false).unwrap();
+    assert_eq!(report.material.e_xy_pa, 1.8e9);
+    assert_eq!(report.material.e_z_pa, 1.2e9);
+    assert_eq!(report.material.s_z_pa, 18e6);
+    assert_eq!(report.material.density_kg_m3, 1270.0);
+    assert!((report.part.mass_g - report.part.volume_cm3 * 1.27).abs() < 1e-12);
+    assert!(!report.summary.contains("g PLA"));
+    let recipe = &report.printability.as_ref().unwrap().recipe;
+    assert_eq!(
+        recipe.material,
+        "PETG test batch (datasheet, not calibrated)"
+    );
+    assert!(report.part.written && report.part.mesh.watertight);
+    let stored: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("out/report.json")).unwrap()).unwrap();
+    assert_eq!(
+        stored["printability"]["recipe"]["material"],
+        recipe.material
+    );
+}

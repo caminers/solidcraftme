@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "status": "local_build_validated",
+  "work_date": "2026-11-30",
+  "upstream_host_commit": "7591b9ff4822093d2040529072602266506ccfd0",
+  "fork_main_at_start": "3d706bceb21ca1e69fa986cd04e00b883e908bf4",
+  "local_branch": "gendesign-capture-kernel-20261130",
+  "changes": {
+    "capture_geometry": "Welding and face-region recognition moved behind core/ops/kernel interfaces; IO encodes artifacts and descriptions.",
+    "shared_material_model": "gendesign-analysis::generation_material; topopt retains compatibility reexports.",
+    "custom_inputs": {
+      "label": "text",
+      "e_xy": "MPa",
+      "e_z": "MPa",
+      "tensile_xy": "MPa",
+      "tensile_z": "MPa",
+      "poisson_ratio": "dimensionless",
+      "density": "kg/m3"
+    },
+    "material_rules": [
+      "Existing transverse printed-material model, no calibration claim.",
+      "Shear moduli derived from E and Poisson ratio.",
+      "Z tensile and shear strength capped at half XY tensile strength.",
+      "Positive finite properties and positive-definite stiffness required before mutating a study."
+    ],
+    "reporting": "Print recipe names the selected material; summary and model limitations no longer hard-code PLA.",
+    "upstream_ui_checks": "Compile-checked message IDs, required translations, and viewport data types through the public kernel interface."
+  },
+  "native_codec": {
+    "supported_host_commit": "506f79c0922c1c25d0b3159f2b42485a1f2bccdb",
+    "qualified_format": "solidcraft/42",
+    "installed_format": "solidcraft/77",
+    "new_host_preparation_qualified": false,
+    "retained_captures_retagged": false
+  },
+  "checks": {
+    "project_suite": {
+      "status": "passed",
+      "passed": 403,
+      "ignored": 5,
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-project-tests.log",
+      "scope": "Shared material extraction; report-label follow-up covered separately below."
+    },
+    "custom_material_generation_regression": {
+      "status": "passed",
+      "passed": 1,
+      "log": "outputs/upstream-sync/reconcile-20261130/custom-material-generation-test.log"
+    },
+    "geometry_unit_tests": {
+      "status": "passed",
+      "passed": 11,
+      "logs": [
+        "outputs/upstream-sync/reconcile-20261130/capture-core-tests.log",
+        "outputs/upstream-sync/reconcile-20261130/capture-core-weld-tests.log"
+      ]
+    },
+    "core_ops_clippy": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-core-clippy.log"
+    },
+    "project_clippy": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-project-clippy.log"
+    },
+    "retained_fixture_parity": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-geometry-parity.json"
+    },
+    "capture_refusal_guards": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-geometry-guards.log"
+    },
+    "cpu_custom_generation": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/custom-material-generation/verification.json"
+    },
+    "cuda_custom_generation": {
+      "status": "passed",
+      "gpu_rhs_solved": 41,
+      "cpu_rhs_solved": 0,
+      "evidence": "outputs/upstream-sync/reconcile-20261130/custom-material-generation/cuda-verification.json"
+    },
+    "desktop_material_edit_reopen_initial": {
+      "status": "passed",
+      "checks": 4,
+      "evidence": "outputs/upstream-sync/reconcile-20261130/custom-material-desktop/result.json"
+    },
+    "native_build_initial": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-native-build.log"
+    },
+    "host_regressions": {
+      "status": "passed",
+      "passed": 38,
+      "logs": [
+        "outputs/upstream-sync/reconcile-20261130/capture-io-selector-tests.log",
+        "outputs/upstream-sync/reconcile-20261130/capture-io-threemf-tests.log",
+        "outputs/upstream-sync/reconcile-20261130/custom-material-command-tests.log",
+        "outputs/upstream-sync/reconcile-20261130/custom-material-ui-tests.log"
+      ]
+    },
+    "host_clippy": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-host-clippy.log",
+      "scope": "IO, kernel, engine, UI and client; all targets; warnings denied."
+    },
+    "wasm": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-wasm.log",
+      "existing_ui_warning_count": 26
+    },
+    "final_desktop_material_edit_reopen": {
+      "status": "passed",
+      "checks": {
+        "invalid_edit_preserves_study": true,
+        "custom_values_reach_study_in_si_units": true,
+        "pla_preset_restored": true,
+        "custom_material_survives_reopen": true
+      },
+      "evidence": "outputs/upstream-sync/reconcile-20261130/custom-material-desktop-final/result.json"
+    },
+    "fresh_install": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-canonical-integrity.json"
+    },
+    "fresh_installed_layers": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-installed-layers.log"
+    },
+    "source_comparison": {
+      "status": "passed",
+      "compared_entries": 20557,
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-final-source-comparison.json"
+    },
+    "full_host_ci": {
+      "status": "not_rerun",
+      "note": "Focused guard/build/regression checks do not constitute the full upstream CI suite."
+    },
+    "headless_lifecycle": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-headless/headless-evidence.json"
+    },
+    "runtime_activation": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-runtime-activation.json"
+    },
+    "installed_source": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-installed-source.json",
+      "compared_entries": 20557
+    },
+    "native_build_final": {
+      "status": "passed",
+      "log": "outputs/upstream-sync/reconcile-20261130/capture-material-native-final.log"
+    },
+    "bundled_translations": {
+      "status": "passed",
+      "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-bundled-locales.json",
+      "locales": [
+        "ar",
+        "de",
+        "en",
+        "he",
+        "ja",
+        "ko",
+        "vi",
+        "zh"
+      ],
+      "messages_per_locale": 16
+    }
+  },
+  "publication": {
+    "committed": false,
+    "pushed": false,
+    "note": "Local build continuation after the earlier upstream reconciliation was published."
+  },
+  "completed_at_utc": "2026-11-30T23:06:31.365344+00:00",
+  "upstream_at_final_check": {
+    "commit": "65234679510808016cf6caf62474b50ecd1e0657",
+    "checked_at_utc": "2026-11-30T23:03:54.327743+00:00",
+    "commits_missing_from_fork_and_pin": 113,
+    "fork_only_commits": 2,
+    "sync_needed": true,
+    "evidence": "outputs/upstream-sync/reconcile-20261130/capture-material-final-upstream.json"
+  },
+  "remaining_work": [
+    "Reconcile 113 newer upstream commits from 65234679510808016cf6caf62474b50ecd1e0657 in isolation, retaining capture and material work.",
+    "Update host/archive pins, overlay/receipt and host/service together in that reconciliation; qualify native codec separately before moving its pin.",
+    "Run the full upstream CI gate before publishing a new commit."
+  ],
+  "binaries": {
+    "desktop": {
+      "path": ".work/solidcraft/target/ci/solidcraft",
+      "sha256": "149eafac832aa48971d615386ba7463a35e3c9577e6d838c5d22b0615025d916"
+    },
+    "cli": {
+      "path": ".work/solidcraft/target/ci/solidcraft-cli",
+      "sha256": "0cdf123621d9fc947d80668c45ccc5623ca7d1bc7cf423e5375ddae6d00e64d1"
+    },
+    "service": {
+      "path": ".work/capture-material-20261130/runtime/bin/gendesign",
+      "sha256": "086053a87a9056f1226268503f3e4f3e793cdaa3dc607eb45b8113b1104dca6d"
+    },
+    "cuda_worker": {
+      "path": ".work/capture-material-20261130/runtime/bin/gendesign-cuda-worker",
+      "sha256": "d7735f72aad12ad425d0f0c6ec223c03e317be6ee5742b922b4e51552b0061b7"
+    }
+  }
+}

@@ -43,4 +43,4 @@ In another terminal in the same workspace, launch the installed extension:
 GENDESIGN_SOCKET="$PWD/.work/runtime/service.sock" .work/solidcraft/target/ci/solidcraft --sample
 ```
 
-The right-hand **Generative Study** panel appears when the service client is configured. Click **Create study** to open **Make a part**. The clean upstream executable does not include this extension. See [build and usage](docs/stage-1-usage.md) for installation and service details.
+The right-hand **Generative Study** panel appears when the service client is configured. Click **Create study** to open **Make a part**. In **Make a part → Print and strength**, choose **Material → Custom** to enter a label, XY/Z Young’s modulus and tensile strength in MPa, Poisson ratio, and density in kg/m³, then click **Apply material**. These values are saved with the study. The current printed-material model derives shear stiffness and caps Z strength at half XY strength. The clean upstream executable does not include this extension. See [build and usage](docs/stage-1-usage.md) for installation and service details.

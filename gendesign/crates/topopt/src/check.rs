@@ -435,6 +435,7 @@ fn check_in_pool(
         printer: &spec.printer,
         usable_extent_mm: setup.usable_extent_mm,
         density_kg_m3: setup.material.density_kg_m3,
+        material_label: &setup.material.label,
         boundary: &problem.boundary,
         solid: analysis
             .as_ref()

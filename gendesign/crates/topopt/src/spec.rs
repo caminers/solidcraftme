@@ -294,33 +294,8 @@ fn xyz() -> String {
     "xyz".into()
 }
 
-/// `material`: exactly one of `preset` (a built-in id), `datasheet` (values
-/// from a filament datasheet, see [`crate::material::from_datasheet`]) or
-/// `file` (a preset JSON such as `material-tune-beam` writes, relative to the
-/// spec), plus an optional safety factor.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct MaterialSpec {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub preset: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub datasheet: Option<crate::material::Datasheet>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub file: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub safety_factor: Option<f64>,
-}
-
-impl Default for MaterialSpec {
-    fn default() -> Self {
-        Self {
-            preset: Some(crate::material::PLA_NOMINAL_V1.into()),
-            datasheet: None,
-            file: None,
-            safety_factor: None,
-        }
-    }
-}
+/// Generation material source, shared with the host study editor.
+pub use gendesign_analysis::generation_material::MaterialSpec;
 
 /// `up` names the part axis that points along printer +Z ("+X", "-X", "+Y",
 /// "-Y", "+Z", "-Z"); the part is then turned `rotate_z_deg` (0, 90, 180, 270)

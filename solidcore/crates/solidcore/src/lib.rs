@@ -64,6 +64,8 @@ pub mod intersect;
 pub mod line_split;
 pub mod mass;
 pub mod mesh_reduce;
+pub mod mesh_region;
+pub mod mesh_weld;
 pub mod nurbs;
 pub mod offset;
 pub mod plate_contact;

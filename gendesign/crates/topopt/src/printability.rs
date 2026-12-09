@@ -40,6 +40,8 @@ pub struct PrintabilityInput<'a> {
     pub printer: &'a Printer,
     pub usable_extent_mm: [f64; 3],
     pub density_kg_m3: f64,
+    /// The resolved study material used for mass and strength.
+    pub material_label: &'a str,
     /// Selectors, for the hole check (printer frame before the z shift).
     pub boundary: &'a BoundaryModel,
     /// Re-voxelized part (the strength analysis grid and its solid mask,
@@ -118,7 +120,7 @@ pub struct ThinWalls {
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Recipe {
-    pub material: &'static str,
+    pub material: String,
     pub nozzle_mm: f64,
     pub layer_mm: f64,
     pub walls: usize,
@@ -711,7 +713,7 @@ pub fn report(input: &PrintabilityInput<'_>) -> PrintabilityReport {
             volume_mm3 / PRINT_RATE_MM3_S[0] / 3600.0,
         ],
         recipe: Recipe {
-            material: "PLA",
+            material: input.material_label.to_owned(),
             nozzle_mm: p.nozzle_mm,
             layer_mm: 0.2,
             walls: 4,

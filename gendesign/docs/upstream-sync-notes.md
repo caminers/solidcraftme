@@ -1037,3 +1037,69 @@ CI stages are not implied by this run. Selected native Clippy and wasm checks
 were completed separately as recorded above. Both workspaces resolve offline;
 all 72 local host packages and seven project packages stay inside the fresh
 checkout. Fresh-install tamper, symlink and no-clobber checks pass.
+
+
+## 2026-11-30 — capture geometry boundary and custom material editor
+
+Continued from fork main `3d706bceb21ca1e69fa986cd04e00b883e908bf4` on the
+isolated `gendesign-capture-kernel-20261130` branch. A successful live check at
+22:04 UTC still found upstream and the installed base at `7591b9ff4822093d2040529072602266506ccfd0`,
+with no missing upstream commits. Neither host pin moved. The separately qualified
+native codec remains at `506f79c0922c1c25d0b3159f2b42485a1f2bccdb` and `/42`;
+current `/77` native preparation is not qualified.
+
+The capture's tagged-surface weld and face-region recognition now run in
+`solidcore` through thin ops and host-kernel adapters. IO retains encoding,
+artifact limits, selector JSON and descriptions. Welding keeps first-match vertex
+choice, fold cancellation, T-junction splits and source tags. Region recognition
+uses the existing matrix solvers with uniform conditioning, rather than keeping
+another eigensolver and elimination routine. Closed-form cases cover planes,
+cylinders, holes and tilted cylinders at different scales. A genuine recapture of
+the synthetic retained fixture preserves source, surface, face map and geometry
+fingerprint exactly; retained evidence was not rewritten. The obsolete weld
+ledger entry is removed. The app-geometry check passes without new exemptions.
+
+**Make a part → Print and strength → Material → Custom** accepts a label,
+XY/Z Young's modulus and tensile strength in MPa, Poisson ratio, and density in
+kg/m³. Apply validates the same material model used by generation before mutating
+the study. Pending edits block Generate. The solver's existing shear derivation
+and half-XY cap on Z strengths remain visible in the editor. The shared model now
+lives in `gendesign-analysis::generation_material`, with the existing topopt API
+reexported; the host does not need the optimizer or mesh boolean implementation
+just to validate an entered material. Recipes and summary text name the selected
+material rather than labelling every result PLA.
+
+Current upstream UI checks also require compile-checked message IDs. The older
+integration's literal reads are migrated, and the new material labels carry all
+required translations. The fresh, history-free installer exposed one existing UI
+reference above its coupling baseline: Move preview now gets its vector data type
+through the public kernel interface. The coupling allowance was not raised.
+The patch generator retains receipt-listed changes to existing non-Rust files,
+including the shrinking geometry ledger.
+
+Validation and remaining checks are recorded in
+[capture/material evidence](evidence/capture-material-20261130.json). This is local
+build work; it has not been committed or pushed. Focused checks are reported
+separately from the full upstream CI gate.
+
+
+The final live check at 23:03 UTC found that upstream had advanced to
+`65234679510808016cf6caf62474b50ecd1e0657`: 113 commits beyond both the validated
+`7591b9ff` pin and fork main, with two fork-only commits. This local increment
+keeps its tested base. Reconcile that new drift in isolation before the next
+publication, carrying these capture/material changes and the paired host/archive
+pins, patch, receipt, host and service together. The native codec pin remains a
+separate qualification decision.
+
+Completed checks: 403 project tests (5 existing ignores), the new custom-material
+generation regression, 11 Core geometry tests, 32 IO capture/3MF tests, five study
+setup tests and the UI unit-conversion test. Strict project and selected host
+all-target Clippy, formatting, app-geometry, layering, message-ID and translation
+checks pass. The browser build passes with the existing 26 UI warnings. The actual
+desktop edit/refusal/save/reopen checks pass on the final executable, and the
+custom CUDA exercise records 41 GPU solves with no CPU fallback. The headless
+capture/export/save/reconnect lifecycle passes. A fresh pinned install and source
+comparison cover 20,557 entries. The local daemon was updated after checking its
+idle catalog and backing up the database; state counts remain unchanged. The full
+upstream CI suite was not rerun, and these changes have not been committed or
+pushed.

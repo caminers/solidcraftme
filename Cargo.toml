@@ -16,6 +16,7 @@ repository = "https://github.com/bherbruck/solidcraft"
 [workspace.dependencies]
 solidcraft-gendesign-client = { path = "crates/gendesign-client" }
 gendesign-contracts = { path = "gendesign/crates/contracts" }
+gendesign-analysis = { path = "gendesign/crates/analysis" }
 gendesign-artifacts = { path = "gendesign/crates/artifacts", features = ["exact-jacobian"] }
 robust = "1.2"
 # internal

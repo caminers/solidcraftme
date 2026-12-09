@@ -19,8 +19,18 @@ fn setup_of(study: &Study) -> GenerationSetup {
     study.generation.clone().unwrap_or_else(|| GenerationSetup::new(None))
 }
 
+/// Resolve with the generator's shared material model, including its positive-definite
+/// stiffness check. GenerationMaterial deliberately excludes file-based material loading.
+fn validate_material(material: &GenerationMaterial) -> Result<()> {
+    let spec = serde_json::from_value::<gendesign_analysis::generation_material::MaterialSpec>(serde_json::to_value(material).map_err(error)?)
+        .map_err(error)?;
+    gendesign_analysis::generation_material::resolve(&spec, std::path::Path::new("."), &mut Vec::new()).map_err(error)?;
+    Ok(())
+}
+
 fn save(s: &mut Session, study: Study, setup: GenerationSetup) -> Result<Value> {
     setup.validate().map_err(error)?;
+    validate_material(&setup.material)?;
     let study = Study { generation: Some(setup), ..study };
     // Stored in canonical form (a zero is the integer 0 in its JSON values), as the service
     // keeps it, so a captured revision's study equals the design's.
@@ -306,7 +316,7 @@ pub fn remove(s: &mut Session, p: &Value) -> Result<Value> {
     save(s, study, setup)
 }
 
-/// `study.generation_options`: up, rotate_z_deg, material_preset, safety_factor (target SF),
+/// `study.generation_options`: up, rotate_z_deg, material or material_preset, safety_factor (target SF),
 /// auto_strengthen, voxel_mm, volume_fraction, min_feature_mm, capture_chord_mm, name,
 /// settings (spec keys passed through; null removes one).
 pub fn options(s: &mut Session, p: &Value) -> Result<Value> {
@@ -328,7 +338,13 @@ pub fn options(s: &mut Session, p: &Value) -> Result<Value> {
         }
         g.orientation.rotate_z_deg = r as i32;
     }
-    if let Some(m) = p.get("material_preset").and_then(Value::as_str) {
+    if p.get("material").is_some() && p.get("material_preset").is_some() {
+        return Err(error("SPEC_MATERIAL_INVALID: give material or material_preset, not both"));
+    }
+    if let Some(m) = p.get("material") {
+        g.material = serde_json::from_value::<GenerationMaterial>(m.clone()).map_err(error)?;
+    } else if let Some(m) = p.get("material_preset") {
+        let m = m.as_str().ok_or_else(|| error("SPEC_MATERIAL_INVALID: material_preset must be text"))?;
         g.material = GenerationMaterial { preset: Some(m.into()), datasheet: None, safety_factor: g.material.safety_factor };
     }
     if let Some(v) = num("safety_factor") {
@@ -481,6 +497,7 @@ pub fn request(s: &mut Session) -> Result<GenerationRequest> {
     let study = definition(s)?;
     let setup = study.generation.clone().ok_or_else(|| error("GENERATION_SETUP_MISSING: give the bodies roles first"))?;
     setup.validate().map_err(error)?;
+    validate_material(&setup.material)?;
     if !setup.bodies.iter().any(|b| b.role == BodyRole::DesignSpace) {
         return Err(error("NO_DESIGN_SPACE: mark at least one body as Design space (the room the part may fill)"));
     }
@@ -589,6 +606,102 @@ mod tests {
             generation: None,
         };
         s.execute("study.create", &json!({"study": study})).unwrap();
+    }
+
+    fn custom_material() -> Value {
+        json!({"datasheet": {
+            "label": "Measured PETG", "e_xy_pa": 1800000000.0, "e_z_pa": 1200000000.0,
+            "tensile_xy_pa": 48000000.0, "tensile_z_pa": 18000000.0,
+            "nu": 0.32, "density_kg_m3": 1270.0
+        }})
+    }
+
+    #[test]
+    fn custom_material_survives_save_reopen_and_generation_request() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("material-spec.json");
+        let material = custom_material();
+        let spec = json!({
+            "name": "custom bracket",
+            "design_space": [{"name":"Room", "min":[0,0,0], "max":[20,20,20]}],
+            "preserve": [{"name":"Mount", "min":[0,0,0], "max":[2,20,20]}],
+            "regions": {"mount": {"plane":{"point":[0,0,0],"normal":[-1,0,0]}}},
+            "load_cases": [{"name":"push", "loads":[{"region":"mount","force_n":[10,0,0]}],
+                "supports":[{"region":"mount","dofs":"xyz"}]}],
+            "material": material, "voxel_mm":1.0, "volume_fraction":0.3
+        });
+        std::fs::write(&path, serde_json::to_vec(&spec).unwrap()).unwrap();
+        let mut s = Session::default();
+        session_with_study(&mut s);
+        s.execute("study.generation_from_spec", &json!({"path":path})).unwrap();
+        // Exercise the same options command as the editor, preserving the inline datasheet.
+        s.execute("study.generation_options", &json!({"material":material,"safety_factor":3.5})).unwrap();
+        let saved = dir.path().join("custom.solidcraft");
+        s.execute("file.save_as", &json!({"path":saved})).unwrap();
+        let mut reopened = Session::new(solidcraft_io::read_design(&std::fs::read(saved).unwrap()).unwrap());
+        let request = reopened.execute("study.generation_request", &json!({})).unwrap();
+        assert_eq!(gendesign_contracts::canonical(&request["material"]).unwrap(), gendesign_contracts::canonical(&material).unwrap());
+        assert_eq!(request["target_sf"], 3.5);
+        let spec: gendesign_analysis::generation_material::MaterialSpec = serde_json::from_value(request["material"].clone()).unwrap();
+        let m = gendesign_analysis::generation_material::resolve(&spec, dir.path(), &mut Vec::new()).unwrap();
+        assert_eq!(m.e_xy_pa, 1.8e9);
+        assert_eq!(m.e_z_pa, 1.2e9);
+        assert_eq!(m.s_z_pa, 18e6);
+        assert_eq!(m.density_kg_m3, 1270.0);
+        assert_eq!(m.label, "Measured PETG (datasheet, not calibrated)");
+    }
+
+    #[test]
+    fn invalid_material_options_leave_the_whole_study_unchanged() {
+        let mut s = Session::default();
+        session_with_study(&mut s);
+        s.execute("study.generation_options", &json!({"material":custom_material()})).unwrap();
+        let before = s.doc.gendesign_study.clone();
+        let mut invalid = Vec::new();
+        for (field, value) in [
+            ("e_xy_pa", json!(0)),
+            ("e_z_pa", json!(-1)),
+            ("tensile_xy_pa", json!(0)),
+            ("tensile_z_pa", json!(-1)),
+            ("nu", json!(0.5)),
+            ("density_kg_m3", json!(0)),
+            ("e_z_pa", json!(1e12)),
+            ("e_xy_pa", json!("NaN")),
+            ("unsupported", json!(1)),
+        ] {
+            let mut m = custom_material();
+            m["datasheet"][field] = value;
+            invalid.push(json!({"material":m,"up":"+X","safety_factor":6}));
+        }
+        invalid.extend([
+            json!({"material":{"preset":"unknown"}}),
+            json!({"material":{"preset":"pla-nominal-v1","datasheet":custom_material()["datasheet"]}}),
+            json!({"material":{}}),
+            json!({"material":{"file":"untrusted.json"}}),
+            json!({"material_preset":42}),
+            json!({"material":custom_material(),"material_preset":"pla-nominal-v1"}),
+        ]);
+        for params in invalid {
+            assert!(s.execute("study.generation_options", &params).is_err(), "accepted {params}");
+            assert_eq!(s.doc.gendesign_study, before, "mutated study on {params}");
+        }
+    }
+
+    #[test]
+    fn pla_preset_can_be_restored_without_changing_nominal_properties() {
+        let mut s = Session::default();
+        session_with_study(&mut s);
+        s.execute("study.generation_options", &json!({"material":custom_material()})).unwrap();
+        s.execute("study.generation_options", &json!({"material_preset":"pla-nominal-v1"})).unwrap();
+        let material = s.doc.gendesign_study.as_ref().unwrap().generation.as_ref().unwrap().material.clone();
+        assert_eq!(material, GenerationSetup::new(None).material);
+        let spec = serde_json::from_value(serde_json::to_value(material).unwrap()).unwrap();
+        let m = gendesign_analysis::generation_material::resolve(&spec, std::path::Path::new("."), &mut Vec::new()).unwrap();
+        assert_eq!(m.e_xy_pa, 2.3e9);
+        assert_eq!(m.e_z_pa, 0.85 * 2.3e9);
+        assert_eq!(m.s_xy_pa, 40e6);
+        assert_eq!(m.s_z_pa, 20e6);
+        assert_eq!(m.safety_factor, 4.0);
     }
 
     /// A 40 x 30 x 10 mm plate with a 10 mm hole: its bottom face is a flat selector facing

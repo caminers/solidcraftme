@@ -15,7 +15,6 @@
 //! `Metadata/model_settings.config`), and those names are used. Packages are untrusted: sizes,
 //! entry counts, model parts, mesh sizes and component nesting are capped.
 
-use solidcraft_geom::prelude::*;
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
 use std::io::{Cursor, Read, Write};
@@ -132,23 +131,17 @@ fn indexed(m: &MeshObject) -> (Vec<[f64; 3]>, Vec<Tri>) {
     (verts, tris)
 }
 
-/// Make a tessellation watertight: merge vertices closer than `eps` and split triangles at
-/// vertices lying on their open sides (T-junctions between separately meshed faces).
+/// Make a tessellation watertight through the kernel's source-mesh welding operation.
 pub fn weld(positions: &[Vec3], triangles: &[[u32; 3]], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>) {
-    let (v, t, _) = weld_tagged(positions, triangles, &[], eps);
-    (v, t)
+    solidcraft_kernel::mesh_weld::weld(positions, triangles, eps)
 }
 
-/// [`weld`] keeping a tag per triangle (pieces of a split triangle keep its tag; missing tags
-/// are 0).
+/// [`weld`] keeping a tag per triangle (pieces of a split triangle keep its tag; missing tags are 0).
 pub fn weld_tagged(positions: &[Vec3], triangles: &[[u32; 3]], tags: &[u32], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>) {
-    let (verts, tris, tags, _) = weld_tagged_lines(positions, triangles, tags, eps, &[]);
-    (verts, tris, tags)
+    solidcraft_kernel::mesh_weld::weld_tagged(positions, triangles, tags, eps)
 }
 
-/// [`weld_tagged`], and each of `lines` (polylines on the mesh, such as its B-rep edges) as the
-/// welded vertices along it, in order, the vertices T-junction splits put on its sides included.
-/// A line with a point no vertex is welded to is empty.
+/// [`weld_tagged`], carrying polylines through the same vertex welding and T-junction splits.
 pub fn weld_tagged_lines(
     positions: &[Vec3],
     triangles: &[[u32; 3]],
@@ -156,305 +149,7 @@ pub fn weld_tagged_lines(
     eps: f64,
     lines: &[Vec<Vec3>],
 ) -> (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, Vec<Vec<u32>>) {
-    // Merge on a grid of cell `eps` (a vertex joins one already in its own or a neighbour cell).
-    let cell = |p: Vec3| [(p.x / eps).round() as i64, (p.y / eps).round() as i64, (p.z / eps).round() as i64];
-    let mut grid: HashMap<[i64; 3], Vec<u32>> = HashMap::new();
-    let mut verts: Vec<Vec3> = Vec::new();
-    let mut remap = Vec::with_capacity(positions.len());
-    for p in positions {
-        let c = cell(*p);
-        let mut found = None;
-        'search: for dx in -1..=1 {
-            for dy in -1..=1 {
-                for dz in -1..=1 {
-                    for &i in grid.get(&[c[0].saturating_add(dx), c[1].saturating_add(dy), c[2].saturating_add(dz)]).into_iter().flatten() {
-                        if verts.get(i as usize).is_some_and(|q| q.dist(*p) <= eps) {
-                            found = Some(i);
-                            break 'search;
-                        }
-                    }
-                }
-            }
-        }
-        let i = match found {
-            Some(i) => i,
-            None => {
-                let i = u32::try_from(verts.len()).unwrap_or(u32::MAX);
-                verts.push(*p);
-                grid.entry(c).or_default().push(i);
-                i
-            }
-        };
-        remap.push(i);
-    }
-    // The lines' points: the vertex each was welded to.
-    let find = |p: &Vec3| -> Option<u32> {
-        let c = cell(*p);
-        for dx in -1..=1 {
-            for dy in -1..=1 {
-                for dz in -1..=1 {
-                    for &i in grid.get(&[c[0].saturating_add(dx), c[1].saturating_add(dy), c[2].saturating_add(dz)]).into_iter().flatten() {
-                        if verts.get(i as usize).is_some_and(|q| q.dist(*p) <= eps) {
-                            return Some(i);
-                        }
-                    }
-                }
-            }
-        }
-        None
-    };
-    let mut paths: Vec<Vec<u32>> = lines.iter().map(|l| l.iter().map(find).collect::<Option<Vec<u32>>>().unwrap_or_default()).collect();
-    for path in &mut paths {
-        path.dedup();
-    }
-    // Every split side, with the vertices put on it (from its start).
-    let mut split_sides: HashMap<(u32, u32), Vec<u32>> = HashMap::new();
-    let (tris, tags): (Vec<[u32; 3]>, Vec<u32>) = triangles
-        .iter()
-        .enumerate()
-        .filter_map(|(k, t)| {
-            let (a, b, c) = (*remap.get(t[0] as usize)?, *remap.get(t[1] as usize)?, *remap.get(t[2] as usize)?);
-            (a != b && b != c && c != a).then_some(([a, b, c], tags.get(k).copied().unwrap_or(0)))
-        })
-        .unzip();
-    // Folds first: while one is there its sides look matched, so a surface side running along
-    // it would not be split at the vertices on it and would stay open once the fold goes.
-    let (mut tris, mut tags) = cancel_folds(tris, tags);
-    // T-junctions: split open sides at open-side vertices lying on them.
-    for pass in 0..8 {
-        // A split can make a fold too (a piece of a split triangle on the same vertices as another,
-        // the other way round): drop it before the next search, for the same reason as above.
-        if pass > 0 {
-            (tris, tags) = cancel_folds(tris, tags);
-        }
-        let mut half: HashMap<(u32, u32), usize> = HashMap::new();
-        for t in &tris {
-            for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
-                *half.entry((a, b)).or_default() += 1;
-            }
-        }
-        let open: Vec<(u32, u32)> = half.keys().filter(|(a, b)| !half.contains_key(&(*b, *a))).copied().collect();
-        if open.is_empty() || open.len() > 200_000 {
-            break;
-        }
-        let mut cand: Vec<u32> = open.iter().flat_map(|(a, b)| [*a, *b]).collect();
-        cand.sort_unstable();
-        cand.dedup();
-        let near = SideGrid::new(&cand, &verts, &open, eps);
-        let mut around = Vec::new();
-        // Vertices on each open side, ordered from its start.
-        let mut splits: HashMap<(u32, u32), Vec<(f64, u32)>> = HashMap::new();
-        for &(a, b) in &open {
-            let (Some(pa), Some(pb)) = (verts.get(a as usize), verts.get(b as usize)) else { continue };
-            let d = *pb - *pa;
-            let l2 = d.dot(d);
-            if !(l2 > 0.0) {
-                continue;
-            }
-            // The open-side vertices near the side, in the order of `cand`; all of them when the
-            // grid cannot narrow it down.
-            let looked = near.as_ref().is_some_and(|g| g.around(*pa, *pb, cand.len(), &mut around));
-            let mut on: Vec<(f64, u32)> = if looked { around.as_slice() } else { cand.as_slice() }
-                .iter()
-                .filter(|v| **v != a && **v != b)
-                .filter_map(|v| {
-                    let p = *verts.get(*v as usize)?;
-                    let t = (p - *pa).dot(d) / l2;
-                    (t > 1e-9 && t < 1.0 - 1e-9 && (*pa + d * t).dist(p) <= eps * 4.0).then_some((t, *v))
-                })
-                .collect();
-            if !on.is_empty() {
-                on.sort_by(|x, y| x.0.total_cmp(&y.0));
-                splits.insert((a, b), on);
-            }
-        }
-        if splits.is_empty() {
-            break;
-        }
-        for (side, on) in &splits {
-            split_sides.insert(*side, on.iter().map(|(_, v)| *v).collect());
-        }
-        let mut next = Vec::with_capacity(tris.len() + splits.len() * 2);
-        let mut next_tags = Vec::with_capacity(next.capacity());
-        for (t, tag) in tris.iter().zip(&tags) {
-            // Rotate so the split side (if any) is (t0, t1); split one side per pass.
-            let rot = [[t[0], t[1], t[2]], [t[1], t[2], t[0]], [t[2], t[0], t[1]]];
-            match rot.iter().find_map(|r| splits.get(&(r[0], r[1])).map(|s| (r, s))) {
-                Some((r, s)) => {
-                    let mut prev = r[0];
-                    for (_, v) in s {
-                        next.push([prev, *v, r[2]]);
-                        next_tags.push(*tag);
-                        prev = *v;
-                    }
-                    next.push([prev, r[1], r[2]]);
-                    next_tags.push(*tag);
-                }
-                None => {
-                    next.push(*t);
-                    next_tags.push(*tag);
-                }
-            }
-        }
-        tris = next;
-        tags = next_tags;
-    }
-    let (tris, tags) = cancel_folds(tris, tags);
-    if !split_sides.is_empty() {
-        for path in &mut paths {
-            *path = expand_splits(path, &split_sides);
-        }
-    }
-    (verts, tris, tags, paths)
-}
-
-/// `path` with the vertices splits put on its sides (either way round) inserted, splits of
-/// splits too (each pass of [`weld_tagged_lines`] splits a side at most once more).
-fn expand_splits(path: &[u32], splits: &HashMap<(u32, u32), Vec<u32>>) -> Vec<u32> {
-    let mut out: Vec<u32> = path.to_vec();
-    for _ in 0..8 {
-        let mut next = Vec::with_capacity(out.len());
-        let mut changed = false;
-        for (k, v) in out.iter().enumerate() {
-            if let Some(prev) = k.checked_sub(1).and_then(|k| out.get(k)) {
-                if let Some(on) = splits.get(&(*prev, *v)) {
-                    next.extend(on.iter().copied());
-                    changed = true;
-                } else if let Some(on) = splits.get(&(*v, *prev)) {
-                    next.extend(on.iter().rev().copied());
-                    changed = true;
-                }
-            }
-            next.push(*v);
-        }
-        out = next;
-        if !changed {
-            break;
-        }
-    }
-    out
-}
-
-/// Drops each pair of triangles on the same three vertices that run opposite ways: a fold of no
-/// area, left where welding collapsed a face's sliver triangles (thinner than the weld distance)
-/// onto their neighbours. Each side of the pair is then used once more each way than the surface
-/// needs, so the mesh is not manifold there; without the pair every side keeps one use each way.
-/// Copies running the same way are kept: dropping one of them could open the mesh.
-fn cancel_folds(tris: Vec<[u32; 3]>, tags: Vec<u32>) -> (Vec<[u32; 3]>, Vec<u32>) {
-    let key = |t: &[u32; 3]| {
-        let mut k = *t;
-        k.sort_unstable();
-        k
-    };
-    // The same cycle (one way round) whatever corner it starts at.
-    let turn = |t: &[u32; 3]| {
-        let mut r = *t;
-        let first = r.iter().enumerate().min_by_key(|(_, v)| **v).map_or(0, |(i, _)| i);
-        r.rotate_left(first);
-        r
-    };
-    let mut by: HashMap<[u32; 3], Vec<usize>> = HashMap::new();
-    for (i, t) in tris.iter().enumerate() {
-        by.entry(key(t)).or_default().push(i);
-    }
-    let mut dropped = vec![false; tris.len()];
-    let mut any = false;
-    for group in by.values().filter(|g| g.len() > 1) {
-        let Some(&first) = group.first() else { continue };
-        let Some(one_way) = tris.get(first).map(turn) else { continue };
-        let (fwd, back): (Vec<usize>, Vec<usize>) = group.iter().partition(|&&i| tris.get(i).map(turn) == Some(one_way));
-        // Paired from the last ones, so where a surface triangle and a fold share vertices the
-        // first one (the surface's, meshed before) is kept in its place.
-        for (a, b) in fwd.iter().rev().zip(back.iter().rev()) {
-            for i in [*a, *b] {
-                if let Some(d) = dropped.get_mut(i) {
-                    *d = true;
-                    any = true;
-                }
-            }
-        }
-    }
-    if !any {
-        return (tris, tags);
-    }
-    let keep = |i: usize| !dropped.get(i).copied().unwrap_or(false);
-    let tags = if tags.len() == tris.len() { tags.into_iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, t)| t).collect() } else { tags };
-    let tris = tris.into_iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, t)| t).collect();
-    (tris, tags)
-}
-
-/// The vertices of open sides binned on a grid, so the search for the vertices lying on a side
-/// looks only in the cells around it rather than at every open-side vertex: on a finely meshed
-/// body there are tens of thousands of open sides, and comparing each with every vertex took
-/// seconds to minutes.
-///
-/// A vertex found is one the full search could find (within `4 * eps` of the side, between its
-/// ends), so a side's box widened by more than that and its rounding holds all of them; the
-/// vertices come out in ascending order, as the full search goes through them, so the splits
-/// are the same, in the same order.
-struct SideGrid {
-    /// The edge of a cell: the mean length of the open sides, so a side spans a few cells.
-    size: f64,
-    /// The weld distance; a vertex on a side lies within `4 * eps` of it.
-    eps: f64,
-    cells: HashMap<[i64; 3], Vec<u32>>,
-}
-
-impl SideGrid {
-    /// The grid of `cand` (ascending vertex indices); `None` when the sides have no usable
-    /// length (then every side looks at every vertex, as before).
-    fn new(cand: &[u32], verts: &[Vec3], open: &[(u32, u32)], eps: f64) -> Option<SideGrid> {
-        let lengths: Vec<f64> =
-            open.iter().filter_map(|(a, b)| Some(verts.get(*a as usize)?.dist(*verts.get(*b as usize)?))).filter(|l| l.is_finite()).collect();
-        let mean = lengths.iter().sum::<f64>() / lengths.len().max(1) as f64;
-        let size = mean.max(eps * 8.0);
-        if !(size.is_finite() && size > 0.0) {
-            return None;
-        }
-        let mut grid = SideGrid { size, eps, cells: HashMap::new() };
-        for &v in cand {
-            // A vertex that is not finite never lies on a finite side (its projection is NaN or
-            // infinite), so it is left out of the grid.
-            let Some(p) = verts.get(v as usize).copied().filter(|p| p.x.is_finite() && p.y.is_finite() && p.z.is_finite()) else { continue };
-            grid.cells.entry(grid.cell(p)).or_default().push(v);
-        }
-        Some(grid)
-    }
-
-    /// The cell of a point. Saturating casts keep the order of the coordinates, so a point
-    /// inside a box falls in a cell between the cells of the box's corners.
-    fn cell(&self, p: Vec3) -> [i64; 3] {
-        [(p.x / self.size).floor() as i64, (p.y / self.size).floor() as i64, (p.z / self.size).floor() as i64]
-    }
-
-    /// The vertices in the cells around the side from `a` to `b`, ascending, into `out`. False
-    /// when the side is not finite or its box covers more than `most` cells: looking at every
-    /// vertex is then no slower.
-    fn around(&self, a: Vec3, b: Vec3, most: usize, out: &mut Vec<u32>) -> bool {
-        out.clear();
-        let (lo, hi) = (a.min(b), a.max(b));
-        let big = [lo.x, lo.y, lo.z, hi.x, hi.y, hi.z].iter().fold(0.0_f64, |m, x| m.max(x.abs()));
-        // Twice the reach of `4 * eps`, plus far more than the rounding of the coordinates.
-        let reach = 8.0 * self.eps + big * 1e-9;
-        if !(big.is_finite() && reach.is_finite()) {
-            return false;
-        }
-        let r = Vec3::new(reach, reach, reach);
-        let (c0, c1) = (self.cell(lo - r), self.cell(hi + r));
-        let span = |k: usize| i128::from(c1[k]) - i128::from(c0[k]) + 1;
-        if span(0) * span(1) * span(2) > most as i128 {
-            return false;
-        }
-        for x in c0[0]..=c1[0] {
-            for y in c0[1]..=c1[1] {
-                for z in c0[2]..=c1[2] {
-                    out.extend(self.cells.get(&[x, y, z]).into_iter().flatten());
-                }
-            }
-        }
-        out.sort_unstable();
-        true
-    }
+    solidcraft_kernel::mesh_weld::weld_tagged_lines(positions, triangles, tags, eps, lines)
 }
 
 /// The model part's XML.
@@ -1237,6 +932,7 @@ pub fn read_3mf(bytes: &[u8]) -> Result<(Vec<MeshObject>, Vec<String>)> {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use solidcraft_geom::Vec3Geom as _;
 
     fn tetra(name: &str) -> MeshObject {
         MeshObject {
@@ -1959,6 +1655,38 @@ pub(crate) mod tests {
         assert!(warnings.iter().any(|w| w.contains("too many triangles")), "{warnings:?}");
     }
 
+    /// Fold-pairing oracle for the all-pairs integration reference. It groups by sorted
+    /// vertices and cancels the last pair of opposite cycles, retaining source order.
+    fn reference_cancel_folds(triangles: Vec<[u32; 3]>, tags: Vec<u32>) -> (Vec<[u32; 3]>, Vec<u32>) {
+        let turn = |triangle: &[u32; 3]| {
+            let mut cycle = *triangle;
+            let first = cycle.iter().enumerate().min_by_key(|(_, v)| **v).map_or(0, |(i, _)| i);
+            cycle.rotate_left(first);
+            cycle
+        };
+        let mut by = std::collections::BTreeMap::<[u32; 3], Vec<usize>>::new();
+        for (index, triangle) in triangles.iter().enumerate() {
+            let mut key = *triangle;
+            key.sort_unstable();
+            by.entry(key).or_default().push(index);
+        }
+        let mut dropped = vec![false; triangles.len()];
+        for group in by.values() {
+            let Some(&first) = group.first() else { continue };
+            let first_turn = turn(&triangles[first]);
+            let (forward, backward): (Vec<_>, Vec<_>) = group.iter().copied().partition(|&index| turn(&triangles[index]) == first_turn);
+            for (&a, &b) in forward.iter().rev().zip(backward.iter().rev()) {
+                dropped[a] = true;
+                dropped[b] = true;
+            }
+        }
+        let keep = |index: usize| !dropped[index];
+        let tags =
+            if tags.len() == triangles.len() { tags.into_iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, tag)| tag).collect() } else { tags };
+        let triangles = triangles.into_iter().enumerate().filter(|(i, _)| keep(*i)).map(|(_, triangle)| triangle).collect();
+        (triangles, tags)
+    }
+
     /// [`weld_tagged`] as it was before the open-side vertices were binned on a grid: every open
     /// side looks at every open-side vertex. The reference the grid's result must equal.
     fn weld_tagged_all_pairs(positions: &[Vec3], triangles: &[[u32; 3]], tags: &[u32], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>) {
@@ -2001,7 +1729,7 @@ pub(crate) mod tests {
                 (a != b && b != c && c != a).then_some(([a, b, c], tags.get(k).copied().unwrap_or(0)))
             })
             .unzip();
-        let (mut tris, mut tags) = super::cancel_folds(tris, tags);
+        let (mut tris, mut tags) = reference_cancel_folds(tris, tags);
         // T-junctions: split open sides at open-side vertices lying on them.
         for _ in 0..8 {
             let mut half: HashMap<(u32, u32), usize> = HashMap::new();
@@ -2069,7 +1797,7 @@ pub(crate) mod tests {
             tags = next_tags;
         }
         // The folds are dropped after the search, the same way in both.
-        let (tris, tags) = super::cancel_folds(tris, tags);
+        let (tris, tags) = reference_cancel_folds(tris, tags);
         (verts, tris, tags)
     }
 
