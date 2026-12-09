@@ -764,6 +764,21 @@ fn hostile_input_is_an_error_not_a_panic() {
 }
 
 #[test]
+fn an_adaptive_run_that_cannot_fit_the_step_cap_is_refused_up_front() {
+    // 10 s in steps of at most 1e-8 s is at least 1e9 steps, over MAX_STEPS: the fixed-step run
+    // is refused before any work, and so is the adaptive one, not after 2 million steps.
+    let adaptive = |max_step: f64| Settings {
+        integrator: Integrator::Adaptive { rel_tol: 1e-6, abs_tol: 1e-6, min_step: 1e-9, max_step },
+        ..Settings::rk4(10.0, 1.0, 1.0)
+    };
+    assert!(matches!(Settings::rk4(10.0, 1e-8, 1.0).validate(), Err(DynamicsError::TooLarge(_))));
+    let refused = adaptive(1e-8).validate();
+    assert!(matches!(&refused, Err(DynamicsError::TooLarge(m)) if m.contains("1000000000 steps")), "{refused:?}");
+    // 10 s at most 1e-5 s a step is 1e6 steps: it fits.
+    assert_eq!(adaptive(1e-5).validate(), Ok(()));
+}
+
+#[test]
 fn models_round_trip_through_json() {
     let mut model = spring_mass(1.5);
     model.forces.push(Force::Load { body: 0, point: Vec3::new(1.0, 0.0, 0.0), force: Vec3::new(0.0, 5.0, 0.0), torque: Vec3::ZERO });
@@ -1050,4 +1065,24 @@ fn local_points_and_reaction_sizes() {
     assert!((p.x - 5.0).abs() < 1e-12 && p.y.abs() < 1e-12 && (p.z - 2.0).abs() < 1e-12, "{p:?}");
     let j = JointResult { values: vec![], rates: vec![], force: Vec3::new(3.0, 4.0, 0.0), torque: Vec3::new(0.0, 0.0, -2.0), at_stop: vec![] };
     assert!((j.force_size() - 5.0).abs() < 1e-12 && (j.torque_size() - 2.0).abs() < 1e-12);
+}
+
+#[test]
+fn samples_carry_the_accelerations_of_the_bodies() {
+    // A free body accelerates with gravity and does not turn.
+    let body = Body::at_rest(2.0, Vec3::new(10.0, 20.0, 30.0), Vec3::new(1.0, 2.0, 3.0));
+    let model = Model { bodies: vec![body], joints: vec![], forces: vec![], drives: vec![], links: vec![], stops: vec![], gravity: down() };
+    let traj = ok(simulate(&model, &Settings::rk4(0.1, 1e-3, 5e-2)));
+    for s in &traj.samples {
+        let b = &s.bodies[0];
+        assert!((b.acceleration.z + G).abs() < 1e-9 && b.acceleration.x.abs() < 1e-9 && b.acceleration.y.abs() < 1e-9, "{b:?}");
+        assert!(b.angular_acceleration.len() < 1e-9, "{b:?}");
+    }
+    // A body of inertia 100 kg·mm² and 1 kg held 100 mm from a hinge, released horizontal, turns at
+    // m·g·L / (I + m·L²) about the hinge; its centre accelerates at that rate times L.
+    let traj = ok(simulate(&pendulum(100.0, PI / 2.0, 0.0, 100.0), &Settings::rk4(0.01, 1e-3, 1e-2)));
+    let first = &traj.samples[0].bodies[0];
+    let alpha = G * 100.0 / (100.0 + 100.0 * 100.0);
+    assert!((first.angular_acceleration.len() - alpha).abs() < 1e-6 * alpha, "{first:?}");
+    assert!((first.acceleration.len() - alpha * 100.0).abs() < 1e-6 * alpha * 100.0, "{first:?}");
 }

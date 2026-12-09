@@ -165,7 +165,8 @@ impl Coord {
 
 /// A joint value's range (`at`'s `dof`, radians or mm): a value beyond it is stopped and held
 /// there, the rate that pushed it out taken away — a hard stop with no bounce. A drive that
-/// asks for a value beyond the range follows it to the stop and no further.
+/// asks for a value beyond the range follows it to the stop and no further. Each arrival on a
+/// limit is an impact ([`crate::Impact`]): the kinetic energy it takes is counted as dissipated.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Stop {
     pub at: Coord,
@@ -349,6 +350,20 @@ pub enum Force {
         force: Vec3,
         #[serde(default)]
         torque: Vec3,
+    },
+    /// A compliant end-stop on a joint value, or an end-of-stroke damper (see
+    /// [`crate::StopLaw`]): a force element that acts past `position` (rad or mm), at the upper or
+    /// lower end of the value. The rigid stops of a value's range are [`Model::stops`]; a damper's
+    /// stroke usually ends at one. `reference` is the value the joint has at the start in the
+    /// numbering the position is given in, when that counts whole turns differently from the
+    /// solver (an angle: the position is moved by the whole turns between the two).
+    EndStop {
+        at: Coord,
+        bound: crate::Bound,
+        position: f64,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        reference: Option<f64>,
+        law: crate::StopLaw,
     },
 }
 
@@ -543,6 +558,14 @@ impl Model {
                     self.check_coord(*at).map_err(|e| bad(format!("force {i}: {e}")))?;
                     effort.validate().map_err(|e| bad(format!("force {i}: {e}")))?;
                 }
+                Force::EndStop { at, position, reference, law, .. } => {
+                    self.check_coord(*at).map_err(|e| bad(format!("force {i}: {e}")))?;
+                    let fin = |x: f64| x.is_finite() && x.abs() < MAX_MAGNITUDE;
+                    if !fin(*position) || !reference.is_none_or(fin) {
+                        return Err(bad(format!("force {i}: an end-stop's position must be finite")));
+                    }
+                    law.validate().map_err(|e| bad(format!("force {i}: {e}")))?;
+                }
             }
         }
         for (i, d) in self.drives.iter().enumerate() {
@@ -618,6 +641,13 @@ impl Settings {
             Integrator::Adaptive { rel_tol, abs_tol, min_step, max_step } => {
                 if !pos(rel_tol) || !pos(abs_tol) || !pos(min_step) || !pos(max_step) || min_step > max_step {
                     return Err(DynamicsError::InvalidSettings("tolerances and step bounds must be positive, min ≤ max".into()));
+                }
+                // No step is longer than `max_step` or crosses an output sample, so a run takes at
+                // least this many: one that can't fit the cap is refused now, as a fixed step's is,
+                // not after the cap's worth of steps.
+                let steps = (self.duration / max_step.min(self.output_interval)).ceil();
+                if !(steps < MAX_STEPS as f64) {
+                    return Err(DynamicsError::TooLarge(format!("{steps} steps at the longest step (at most {MAX_STEPS})")));
                 }
             }
         }

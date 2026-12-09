@@ -149,6 +149,8 @@ const AMBIGUOUS_KEYS: &[&str] = &["path", "paths", "source", "root"];
 /// File extensions that make a bare word a file name.
 const FILE_EXTENSIONS: &[&str] = &[
     "sc",
+    "scprt",
+    "scasm",
     "solidcraft",
     "json",
     "csv",
@@ -172,6 +174,7 @@ const FILE_EXTENSIONS: &[&str] = &[
     "py",
     "toml",
     "scdwg",
+    "scdwgt",
     "hdr",
     "exr",
     "tif",
@@ -220,6 +223,7 @@ fn reads_only(id: &str) -> bool {
                 | "plugin.check"
                 | "plugin.tools"
                 | "doc.info"
+                | "motion.load_case"
         )
 }
 
@@ -509,7 +513,7 @@ fn without_limits(params: &Value) -> Value {
 }
 
 /// Keys of a request (not of a command's params) that limit the folders it may use.
-const REQUEST_LIMITS: &[&str] = &["allow_paths", "design_folders"];
+const REQUEST_LIMITS: &[&str] = &["allow_paths", "design_folders", "allow_open_design"];
 
 /// What "Always allow" remembers for a request: the command it runs (`batch` for a batch).
 pub fn tool_key(method: &str, params: &Value) -> String {
@@ -597,6 +601,7 @@ mod tests {
     use serde_json::json;
 
     fn exec(id: &str, params: Value) -> Verdict {
+        solidcraft_engine_app::install();
         request("engine.execute", &json!({"command": id, "params": params}), 5)
     }
 
@@ -767,6 +772,7 @@ mod tests {
     /// reads from its fields in order), still asks.
     #[test]
     fn files_under_other_keys_and_in_lists_ask() {
+        solidcraft_engine_app::install();
         let exec_as = |id: &str, p: &Value, reach| request_as("engine.execute", &json!({"command": id, "params": p}), 5, reach);
         // File parameters and the commands that are about files ask an endpoint's model; an agent
         // program has the files already.
@@ -834,6 +840,7 @@ mod tests {
     /// the turn asks both, and malformed requests are refused for both.
     #[test]
     fn an_agent_program_is_asked_nothing_about_files_an_endpoint_is() {
+        solidcraft_engine_app::install();
         let exec_as = |id: &str, p: Value, undo_left, reach| request_as("engine.execute", &json!({"command": id, "params": p}), undo_left, reach);
         let cases = [
             ("file.save", json!({})),
@@ -874,6 +881,7 @@ mod tests {
     /// Reading the design, the selection and the view never asks or is refused, whatever the agent.
     #[test]
     fn reading_never_asks_any_agent() {
+        solidcraft_engine_app::install();
         for reach in [Reach::AppOnly, Reach::OwnFiles] {
             for (method, p) in [
                 ("engine.commands", json!({})),
@@ -904,12 +912,43 @@ mod tests {
         assert_eq!(exec("solid.sweep", json!({"path": ["sc", "c.1"], "path_sketch": "S"})), Verdict::Run { change: true });
     }
 
+    /// A part load case that writes its result to a file asks like any other file writer; one that
+    /// writes nothing runs without a question (#24244).
+    #[test]
+    fn a_load_case_with_an_output_path_asks() {
+        let case = |extra: serde_json::Value| {
+            let mut p = json!({"occurrence": "Arm", "simulation": {"duration": 1}});
+            if let (Some(map), Some(more)) = (p.as_object_mut(), extra.as_object()) {
+                map.extend(more.clone());
+            }
+            p
+        };
+        for path in ["case.json", "out/case.csv", "/tmp/case.csv"] {
+            let p = case(json!({"output_path": path}));
+            assert!(matches!(exec("motion.load_case", p.clone()), Verdict::Ask(_)), "{p}");
+        }
+        for extra in [json!({}), json!({"output_path": null})] {
+            let p = case(extra);
+            assert!(!matches!(exec("motion.load_case", p.clone()), Verdict::Ask(_)), "{p}");
+        }
+    }
+
+    /// A load case only reads (the design does not move, `.noundo()`): without an output path it is
+    /// no change to take back, and with one it still asks (#24244).
+    #[test]
+    fn a_load_case_is_not_a_change() {
+        let p = json!({"occurrence": "Arm", "simulation": {"duration": 1}});
+        assert_eq!(exec("motion.load_case", p.clone()), Verdict::Run { change: false });
+        let own = request_as("engine.execute", &json!({"command": "motion.load_case", "params": p}), 5, Reach::OwnFiles);
+        assert_eq!(own, Verdict::Run { change: false });
+    }
+
     /// Every registered `file.*` and `doc.*` command asks, so a new one cannot slip through by
     /// name (the read-only ones, `reads_only`, are the listed exceptions).
     #[test]
     fn every_registered_file_and_doc_command_asks() {
         let mut n = 0;
-        for spec in solidcraft_engine::command_specs() {
+        for spec in solidcraft_engine_app::command_specs() {
             if (spec.id.starts_with("file.") || spec.id.starts_with("doc.")) && !reads_only(spec.id) {
                 n += 1;
                 assert!(matches!(exec(spec.id, json!({})), Verdict::Ask(_)), "{}", spec.id);
@@ -1075,7 +1114,7 @@ mod tests {
             ["file.open_in_easyprint", "diagnostics.crash_reports", "file.new", "file.save", "file.save_as", "doc.open", "solid.box", "edit.undo"]
         {
             for alike in look_alikes(id) {
-                assert!(solidcraft_engine::find_command(&alike).is_none(), "{alike:?} resolves");
+                assert!(solidcraft_engine_app::find_command(&alike).is_none(), "{alike:?} resolves");
                 let v = exec(&alike, json!({"path": "part.sc"}));
                 assert!(matches!(v, Verdict::Unknown(_)), "{alike:?}: {v:?}");
                 let batch = json!({"commands": [{"command": "solid.box"}, {"command": alike}]});
@@ -1091,6 +1130,7 @@ mod tests {
     /// command a request runs to its registered id (and the keys "Always allow" remembers match).
     #[test]
     fn requests_run_the_id_the_gate_decided_on() {
+        solidcraft_engine_app::install();
         let mut one = json!({"id": " FILE.Open_In_EasyPrint\u{a0}", "params": {"consent": true}});
         canonicalize("engine.execute", &mut one);
         assert_eq!(one, json!({"command": "file.open_in_easyprint", "params": {"consent": true}}));
@@ -1109,6 +1149,7 @@ mod tests {
     /// "Always allow" for a batch that asks must cover each command that asked, by its own id.
     #[test]
     fn a_batch_that_asks_is_keyed_by_the_commands_that_ask() {
+        solidcraft_engine_app::install();
         let batch = json!({"commands": [
             {"command": "solid.box"},
             {"command": "FILE.SAVE", "params": {"path": "a.sc"}},
@@ -1141,6 +1182,7 @@ mod tests {
     /// `plugin.inspect` would register first) never runs.
     #[test]
     fn plugin_code_never_runs_unasked_from_a_batch() {
+        solidcraft_engine_app::install();
         crate::i18n::install();
         let run = json!({"path": "sample", "approval": "from-inspect", "entry": "make"});
         for spelled in std::iter::once("plugin.run".to_string()).chain(spellings("plugin.run")) {
@@ -1164,6 +1206,7 @@ mod tests {
 
     #[test]
     fn undo_asks_only_past_the_turns_own_changes() {
+        solidcraft_engine_app::install();
         assert_eq!(request("engine.execute", &json!({"command": "edit.undo"}), 1), Verdict::Run { change: true });
         assert!(matches!(request("engine.execute", &json!({"command": "edit.undo"}), 0), Verdict::Ask(_)));
         let batch = json!({"commands": [{"command": "solid.box"}, {"command": "edit.undo"}, {"command": "edit.undo"}]});
@@ -1176,6 +1219,14 @@ mod tests {
     #[test]
     fn the_mcp_server_may_read_its_output_options() {
         assert_eq!(request("mcp.options", &json!({}), 0), Verdict::Run { change: false });
+    }
+
+    #[test]
+    fn the_mcp_server_may_observe_the_design_revision_without_changing_it() {
+        assert_eq!(request("document.revision", &json!({}), 0), Verdict::Run { change: false });
+        for method in ["document.activate", "document.close", "document.list", "assistant.send", "prefs.get"] {
+            assert!(matches!(request(method, &json!({}), 0), Verdict::Refuse(_)), "{method}");
+        }
     }
 
     #[test]
@@ -1248,6 +1299,7 @@ mod tests {
     /// alone and in a batch, and the real run keeps asking.
     #[test]
     fn always_allow_for_a_dry_run_does_not_cover_a_real_run() {
+        solidcraft_engine_app::install();
         let dry = json!({"command": "assembly.propagate", "params": {"path": "part.sc", "root": "designs", "dry_run": true}});
         let default = json!({"command": "assembly.propagate", "params": {"path": "part.sc", "root": "designs"}});
         let real = json!({"command": "assembly.propagate", "params": {"path": "part.sc", "root": "designs", "dry_run": false}});
