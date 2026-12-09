@@ -1,6 +1,15 @@
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -1647,6 +1647,27 @@
+@@ -1024,7 +1024,7 @@
+  "maybe-owned",
+  "rustix 1.1.6",
+  "rustix-linux-procfs",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+  "winx",
+ ]
+ 
+@@ -1679,6 +1679,27 @@
  checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
  dependencies = [
   "hybrid-array",
@@ -28,10 +37,21 @@
  ]
  
  [[package]]
-@@ -2361,6 +2382,18 @@
+@@ -2370,7 +2391,7 @@
+ checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
  ]
  
  [[package]]
+@@ -2407,6 +2428,18 @@
+  "event-listener",
+  "pin-project-lite",
+ ]
++
++[[package]]
 +name = "fallible-iterator"
 +version = "0.3.0"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -42,12 +62,10 @@
 +version = "0.1.9"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
 +checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
-+
-+[[package]]
+ 
+ [[package]]
  name = "fastrand"
- version = "2.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -2613,6 +2646,59 @@
+@@ -2661,6 +2694,59 @@
   "memchr",
   "pin-project-lite",
   "slab",
@@ -107,13 +125,10 @@
  ]
  
  [[package]]
-@@ -3560,6 +3646,17 @@
-  "libc",
-  "plain",
-  "redox_syscall 0.9.4",
-+]
-+
-+[[package]]
+@@ -3611,6 +3697,17 @@
+ ]
+ 
+ [[package]]
 +name = "libsqlite3-sys"
 +version = "0.38.2"
 +source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -122,10 +137,31 @@
 + "cc",
 + "pkg-config",
 + "vcpkg",
++]
++
++[[package]]
+ name = "linebender_resource_handle"
+ version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -3767,7 +3864,7 @@
+  "objc2-foundation 0.3.2",
+  "png",
+  "thiserror 2.0.21",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
  ]
  
  [[package]]
-@@ -5358,6 +5455,19 @@
+@@ -4465,7 +4562,7 @@
+ checksum = "7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967"
+ dependencies = [
+  "libc",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -5412,6 +5509,19 @@
  ]
  
  [[package]]
@@ -145,15 +181,33 @@
  name = "rustc-demangle"
  version = "0.1.28"
  source = "registry+https://github.com/rust-lang/crates.io-index"
-@@ -6175,6 +6285,7 @@
-  "solidcraft-cli",
+@@ -5461,7 +5571,7 @@
+  "errno",
+  "libc",
+  "linux-raw-sys 0.12.1",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -5528,7 +5638,7 @@
+  "security-framework 3.7.0",
+  "security-framework-sys",
+  "webpki-root-certs",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -6344,6 +6454,7 @@
   "solidcraft-control",
   "solidcraft-engine",
+  "solidcraft-engine-app",
 + "solidcraft-gendesign-client",
   "solidcraft-gpu",
   "solidcraft-look",
   "solidcraft-mcp",
-@@ -6191,6 +6302,7 @@
+@@ -6360,6 +6471,7 @@
   "winit",
   "winreg",
   "x11rb",
@@ -161,32 +215,31 @@
   "zbus 5.19.0",
  ]
  
-@@ -6209,6 +6321,7 @@
-  "solidcore-record",
+@@ -6408,6 +6520,7 @@
   "solidcraft-engine",
+  "solidcraft-engine-app",
   "solidcraft-exchange",
 + "solidcraft-gendesign-client",
   "solidcraft-gpu",
   "solidcraft-kernel",
-  "solidcraft-mcp",
-@@ -6275,6 +6388,7 @@
- name = "solidcraft-doc"
- version = "0.53.0"
+  "solidcraft-kernel-probe",
+@@ -6468,12 +6581,14 @@
  dependencies = [
+  "cad-geom",
+  "cad-values",
 + "gendesign-contracts",
   "log",
   "serde",
   "serde_json",
-@@ -6283,6 +6397,7 @@
+  "sha2 0.10.9",
   "solidcraft-color",
   "solidcraft-derive",
-  "solidcraft-develop",
 + "solidcraft-display-units",
-  "solidcraft-format",
-  "solidcraft-geom",
-  "solidcraft-kernel",
-@@ -6314,6 +6429,10 @@
-  "craft-plugin-wasm",
+  "solidcraft-feature-cam",
+  "solidcraft-feature-cell-grid",
+  "solidcraft-feature-drawing",
+@@ -6522,6 +6637,10 @@
+  "craft-script",
   "crc32fast",
   "flate2",
 + "gendesign-analysis",
@@ -196,12 +249,12 @@
   "image",
   "log",
   "png",
-@@ -6380,6 +6499,18 @@
+@@ -6789,6 +6908,18 @@
  ]
  
  [[package]]
 +name = "solidcraft-gendesign-client"
-+version = "0.53.0"
++version = "0.59.0"
 +dependencies = [
 + "gendesign-artifacts",
 + "gendesign-contracts",
@@ -213,9 +266,9 @@
 +
 +[[package]]
  name = "solidcraft-geom"
- version = "0.53.0"
+ version = "0.59.0"
  dependencies = [
-@@ -6677,6 +6808,7 @@
+@@ -7161,6 +7292,7 @@
   "egui-wgpu",
   "flate2",
   "fontdb",
@@ -223,7 +276,29 @@
   "getrandom 0.2.17",
   "image",
   "log",
-@@ -7553,14 +7685,21 @@
+@@ -7559,10 +7691,10 @@
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.6",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -7893,7 +8025,7 @@
+ dependencies = [
+  "memoffset",
+  "tempfile",
+- "windows-sys 0.60.2",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -8066,14 +8198,21 @@
  
  [[package]]
  name = "uuid"
@@ -249,6 +324,24 @@
  
  [[package]]
  name = "vello_common"
+@@ -8937,7 +9076,7 @@
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+@@ -9311,7 +9450,7 @@
+ checksum = "7d6f32a0ff4a9f6f01231eb2059cc85479330739333e0e58cadf03b6af2cca10"
+ dependencies = [
+  "cfg-if",
+- "windows-sys 0.59.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -3,7 +3,7 @@
@@ -259,7 +352,7 @@
 +exclude = ["solidcore", "vendor", "gendesign"]
  
  [workspace.package]
- version = "0.53.0"
+ version = "0.59.0"
 @@ -14,6 +14,10 @@
  repository = "https://github.com/bherbruck/solidcraft"
  
@@ -273,7 +366,7 @@
  craft-plugin = { path = "crates/craft-plugin" }
 --- a/README.md
 +++ b/README.md
-@@ -49,6 +49,13 @@
+@@ -50,6 +50,13 @@
  ![SolidCraft: model a Raspberry Pi 4 case from an empty design: a sketch dimensioned with parameters, extrude, fillets and shell, a rim rounded in one pick, standoffs patterned on the board's mounting holes, port cut-outs, vent slots, "Pi 4" engraved in a font, a PETG material with its mass in Properties, and a height change in Parameters](docs/screenshots/demo.gif)
  
  *A Raspberry Pi 4 case from an empty design: a sketch dimensioned with the board's parameters, extrude, fillet, shell, the rim rounded in one pick, an M2.5 standoff patterned on the 58 × 49 mm hole rectangle, port cut-outs, vent slots, "Pi 4" engraved in DejaVu Sans Bold and a PETG material defined in the design, with its mass in Properties, then height 24 → 32 mm in Parameters and it all rebuilds. 6× playback with the idle pauses cut. [Full video](https://github.com/tangency-labs/solidcraft/raw/refs/heads/main/docs/screenshots/demo.mp4), recorded with the [demo script](examples/demo/record_ui.sh).*
@@ -289,14 +382,14 @@
  
 --- a/apps/solidcraft-cli/Cargo.toml
 +++ b/apps/solidcraft-cli/Cargo.toml
-@@ -35,6 +35,7 @@
- solidcore-profile = ["solidcraft-engine/solidcore-profile"]
+@@ -60,6 +60,7 @@
  
  [dependencies]
+ cad-values = { workspace = true }
 +solidcraft-gendesign-client = { workspace = true }
  solidcraft-viewport-gpu = { workspace = true }
  solidcraft-viewport = { workspace = true }
- solidcore-record = { workspace = true }
+ solidcraft-engine = { workspace = true }
 --- a/apps/solidcraft-cli/src/main.rs
 +++ b/apps/solidcraft-cli/src/main.rs
 @@ -1,8 +1,13 @@
@@ -316,15 +409,15 @@
  }
 --- a/apps/solidcraft/Cargo.toml
 +++ b/apps/solidcraft/Cargo.toml
-@@ -38,6 +38,7 @@
- print_stderr = "deny"
- 
- [dependencies]
+@@ -65,6 +65,7 @@
+ # Without its default features: this package's own turn on the same ones (its features only
+ # forward to the engine), so a `--no-default-features` build of the app leaves them out too.
+ solidcraft-cli = { path = "../solidcraft-cli", default-features = false }
 +solidcraft-gendesign-client = { workspace = true }
  solidcraft-viewport-gpu = { workspace = true }
  # Our own window runner, when asked for (`own_runner`).
  solidcraft-window-gpu = { workspace = true }
-@@ -145,6 +146,8 @@
+@@ -170,6 +171,8 @@
  signal-hook = { version = "0.4.5", default-features = false, features = ["iterator"] }
  
  [target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
@@ -335,7 +428,7 @@
  # the window's id, and the window manager request winit doesn't send (MIT OR Apache-2.0; both
 --- a/apps/solidcraft/src/main.rs
 +++ b/apps/solidcraft/src/main.rs
-@@ -1757,6 +1757,8 @@
+@@ -1818,6 +1818,8 @@
          solidcraft_3dx_client::stop();
      }
  }
@@ -344,15 +437,15 @@
  
  /// Ends the process with the CLI's status.
  ///
-@@ -1783,6 +1785,7 @@
-     // it has no window to lose and no design to restore.
-     #[cfg(unix)]
+@@ -1848,6 +1850,7 @@
+     // window to lose and no design to restore. On Windows it loads none of the window's libraries
+     // (they are delay-loaded, build.rs), so it also runs on Server Core.
      if solidcraft_cli::invoked_as_cli() {
 +        study_client::install();
+         #[cfg(target_os = "windows")]
+         cli_console::attach_to_the_launchers_console();
          cli_exit(solidcraft_cli::run());
-     }
-     // macOS: the helper that starts the app again after a crash; it never shows anything.
-@@ -1796,6 +1799,8 @@
+@@ -1865,6 +1868,8 @@
      watchdog::supervise();
      // A start after a crash: open what the crashed run had open.
      let restart = watchdog::claim().flatten();
@@ -361,7 +454,7 @@
      #[cfg(target_os = "macos")]
      objc2_foundation::NSProcessInfo::processInfo().setProcessName(objc2_foundation::ns_string!("SolidCraft"));
      mark("main");
-@@ -2172,7 +2177,7 @@
+@@ -2327,7 +2332,7 @@
      #[cfg(all(unix, not(target_os = "macos")))]
      let mut options = options;
      #[cfg(all(unix, not(target_os = "macos")))]
@@ -370,7 +463,7 @@
          // SOLIDCRAFT_WAYLAND wins over Preferences › Graphics › Window system (#3083).
          let environment = solidcraft_engine::geom::env::var("WAYLAND");
          let preference = window_system_preference();
-@@ -2184,12 +2189,31 @@
+@@ -2339,12 +2344,31 @@
              std::env::var("XDG_CURRENT_DESKTOP").ok().as_deref(),
              wayland_override,
          );
@@ -434,7 +527,7 @@
  }
  
  /// Whether an environment value switches something on.
-@@ -789,6 +808,31 @@
+@@ -834,6 +853,31 @@
          assert_eq!(open_url_argument(args(&["--control", "1234", "part.sc"])), None);
          // The crafted text is refused by the link parser, so nothing is looked up.
          assert!(solidcraft_ui_egui::workshop::link::parse(crafted).is_none());
@@ -468,18 +561,18 @@
      use super::*;
 --- a/crates/doc/Cargo.toml
 +++ b/crates/doc/Cargo.toml
-@@ -14,6 +14,8 @@
+@@ -34,6 +34,8 @@
+ solidcraft-feature-plastic = { workspace = true }
  solidcraft-viewport = { workspace = true }
- solidcore-record = { workspace = true }
  solidcraft-color = { workspace = true }
 +solidcraft-display-units = { workspace = true }
 +gendesign-contracts = { workspace = true }
  solidcraft-geom = { workspace = true }
- solidcraft-develop = { workspace = true }
- solidcraft-sketch = { workspace = true }
+ solidcraft-feature-forms = { workspace = true }
+ solidcraft-feature-sheet-metal = { workspace = true }
 --- a/crates/doc/src/document.rs
 +++ b/crates/doc/src/document.rs
-@@ -5578,6 +5578,11 @@
+@@ -6656,6 +6656,11 @@
      /// this build couldn't read and keeps for the next save ([`crate::newer_file`]).
      #[serde(skip)]
      pub newer_file: Option<std::sync::Arc<crate::newer_file::NewerFile>>,
@@ -488,21 +581,21 @@
 +    pub gendesign_analysis: Option<gendesign_contracts::analysis_selection::AnalysisSelection>,
 +    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::generative_study::read")]
 +    pub gendesign_study: Option<gendesign_contracts::Study>,
-     /// Named image intent and immutable embedded HDR sources. Active jobs and device state are not saved.
-     #[serde(default, skip_serializing_if = "crate::render_settings::RenderSettings::is_empty")]
-     pub render: std::sync::Arc<crate::render_settings::RenderSettings>,
-@@ -6050,6 +6055,8 @@
+     /// Self-declared generator metadata from container.json, kept on container saves.
+     /// This is informational, not verified provenance, and is not part of document.json.
+     #[serde(skip)]
+@@ -7205,6 +7210,8 @@
          Document {
              load_warnings: Vec::new(),
              newer_file: None,
 +            gendesign_analysis: None,
 +            gendesign_study: None,
+             container_generator: None,
              render: Default::default(),
              format: default_format(),
-             format_pending: crate::format::pending_names(),
 --- a/crates/doc/src/format.rs
 +++ b/crates/doc/src/format.rs
-@@ -3770,6 +3770,96 @@
+@@ -3924,6 +3924,96 @@
          }
      }
  
@@ -601,17 +694,17 @@
      #[test]
 --- a/crates/doc/src/format_stream.rs
 +++ b/crates/doc/src/format_stream.rs
-@@ -47,6 +47,9 @@
+@@ -54,6 +54,9 @@
                      "metadata" | "drawings" => {
                          map.next_value::<IgnoredAny>()?;
                      }
 +                    "gendesign_study" => {
 +                        map.next_value_seed(StudyNumberSeed { depth: 1 })?;
 +                    }
-                     "user_materials" => {
-                         map.next_value_seed(UserMaterialsSeed { error: self.error, anchor_visited: &mut anchor_visited })?;
+                     "components" => {
+                         map.next_value_seed(ComponentsSeed { error: self.error, anchor_visited: &mut anchor_visited })?;
                      }
-@@ -86,6 +89,60 @@
+@@ -99,6 +102,60 @@
          return Err(err);
      }
      res.map_err(|e| DocError::Invalid(format!("not a SolidCraft design: {e}")))
@@ -674,25 +767,25 @@
  fn fail<E: de::Error>(slot: &mut Option<DocError>, err: DocError) -> E {
 --- a/crates/doc/src/json_budget.rs
 +++ b/crates/doc/src/json_budget.rs
-@@ -1200,7 +1200,8 @@
- 
+@@ -1201,7 +1201,8 @@
  /// Zero-allocation `serde::Serializer` checking that every serialized float in a typed `Document`
- /// (outside top-level `metadata` and `user_materials[*].physical_card`) is finite and within
--/// `±MAX_REAL`, and that nesting stays within depth 64.
-+/// `±MAX_REAL`, and that nesting stays within depth 64. The root generative study
-+/// carries SI engineering values, so it checks finiteness and depth without the CAD range bound.
+ /// (outside top-level `metadata`, `components[*].metadata`, `links.<id>.inherited_metadata`, and
+ /// `user_materials[*].physical_card`) is finite and within `±MAX_REAL`, and that nesting stays
+-/// within depth 64.
++/// within depth 64. The root generative study carries SI engineering values, so it checks
++/// finiteness and depth without the CAD range bound.
  pub(crate) fn check_typed_design_numbers(doc: &crate::Document) -> Result<()> {
      doc.serialize(NumberCheckSerializer { depth: 0, mode: CheckMode::Root }).map_err(|e| e.0)
  }
-@@ -1227,6 +1228,7 @@
-     Root,
+@@ -1232,6 +1233,7 @@
+     Link,
      UserMaterials,
      UserMaterial,
 +    Study,
      Skip,
      Normal,
  }
-@@ -1247,7 +1249,7 @@
+@@ -1252,7 +1254,7 @@
  
      fn check_float(self, v: f64) -> std::result::Result<(), CheckError> {
          self.check_depth()?;
@@ -701,49 +794,48 @@
              return Err(CheckError(DocError::Invalid(format!("damaged design: the number {v} is out of range"))));
          }
          Ok(())
-@@ -1278,6 +1280,8 @@
-                 return Err(CheckError(DocError::Invalid("document exceeds 1000 user materials".into())));
+@@ -1286,6 +1288,7 @@
+                 CheckMode::UserMaterial
              }
-             CheckMode::UserMaterial
-+        } else if self.mode == CheckMode::Study {
-+            CheckMode::Study
-         } else {
-             CheckMode::Normal
+             CheckMode::Components => CheckMode::Component,
++            CheckMode::Study => CheckMode::Study,
+             _ => CheckMode::Normal,
          };
-@@ -1334,6 +1338,7 @@
-     Metadata,
+         value.serialize(NumberCheckSerializer { depth: self.depth + 1, mode: child_mode })
+@@ -1344,6 +1347,7 @@
+     InheritedMetadata,
      UserMaterials,
      PhysicalCard,
 +    Study,
  }
  
  struct MapKeyProbe;
-@@ -1354,6 +1359,7 @@
-             "metadata" => MapKeyTag::Metadata,
+@@ -1367,6 +1371,7 @@
+             "inherited_metadata" => MapKeyTag::InheritedMetadata,
              "user_materials" => MapKeyTag::UserMaterials,
              "physical_card" => MapKeyTag::PhysicalCard,
 +            "gendesign_study" => MapKeyTag::Study,
              _ => MapKeyTag::Normal,
          })
      }
-@@ -1469,6 +1475,8 @@
+@@ -1482,6 +1487,8 @@
      fn child_mode(&self, tag: MapKeyTag) -> CheckMode {
          match (self.mode, tag) {
              (CheckMode::Skip, _) => CheckMode::Skip,
 +            (CheckMode::Study, _) => CheckMode::Study,
 +            (CheckMode::Root, MapKeyTag::Study) => CheckMode::Study,
              (CheckMode::Root, MapKeyTag::Metadata) => CheckMode::Skip,
-             (CheckMode::Root, MapKeyTag::UserMaterials) => CheckMode::UserMaterials,
-             (CheckMode::UserMaterial, MapKeyTag::PhysicalCard) => CheckMode::Skip,
-@@ -1511,6 +1519,7 @@
-             "metadata" => MapKeyTag::Metadata,
+             (CheckMode::Root, MapKeyTag::Components) => CheckMode::Components,
+             (CheckMode::Component, MapKeyTag::Metadata) => CheckMode::Skip,
+@@ -1532,6 +1539,7 @@
+             "inherited_metadata" => MapKeyTag::InheritedMetadata,
              "user_materials" => MapKeyTag::UserMaterials,
              "physical_card" => MapKeyTag::PhysicalCard,
 +            "gendesign_study" => MapKeyTag::Study,
              _ => MapKeyTag::Normal,
          };
          let mode = self.child_mode(tag);
-@@ -1626,7 +1635,7 @@
+@@ -1647,7 +1655,7 @@
              return Ok(());
          }
          self.check_depth()?;
@@ -752,7 +844,7 @@
      }
      fn serialize_seq(self, _: Option<usize>) -> std::result::Result<SeqCheck, CheckError> {
          self.check_depth()?;
-@@ -1645,9 +1654,9 @@
+@@ -1666,9 +1674,9 @@
              return Ok(SeqCheck { depth: self.depth, mode: CheckMode::Skip, count: 0 });
          }
          self.check_depth()?;
@@ -764,7 +856,7 @@
      }
      fn serialize_map(self, _: Option<usize>) -> std::result::Result<MapCheck, CheckError> {
          self.check_depth()?;
-@@ -1662,9 +1671,9 @@
+@@ -1683,9 +1691,9 @@
              return Ok(MapCheck { depth: self.depth, mode: CheckMode::Skip, pending_key: MapKeyTag::Normal });
          }
          self.check_depth()?;
@@ -783,10 +875,10 @@
  #![forbid(unsafe_code)]
  
 +pub mod analysis_selection;
+ pub mod annotations;
  pub mod appearance;
  pub mod appearance_pack;
- mod assembly;
-@@ -13,6 +14,7 @@
+@@ -15,6 +16,7 @@
  mod body_transfer_sheet;
  pub mod bom;
  mod browser_tree;
@@ -796,7 +888,7 @@
  pub use body_transfer::valid_transfer_matrix;
 --- a/crates/doc/src/placement_reuse.rs
 +++ b/crates/doc/src/placement_reuse.rs
-@@ -751,6 +751,8 @@
+@@ -1074,6 +1074,8 @@
          load_warnings: _,
          newer_file: _,
          render,
@@ -805,8 +897,8 @@
          format,
          format_pending,
          name,
-@@ -807,6 +809,7 @@
-         welds: _,
+@@ -1152,6 +1154,7 @@
+         deleted_feature_names: _,
      } = a;
      (Arc::ptr_eq(render, &b.render) || *render == b.render)
 +        && *gendesign_study == b.gendesign_study
@@ -815,23 +907,23 @@
          && *name == b.name
 --- a/crates/engine/Cargo.toml
 +++ b/crates/engine/Cargo.toml
-@@ -58,6 +58,8 @@
- solidcore-record = { workspace = true }
+@@ -91,6 +91,8 @@
+ solidcraft-views = { workspace = true }
  solidcraft-color = { workspace = true }
  solidcraft-control = { workspace = true }
 +gendesign-contracts = { workspace = true }
 +gendesign-analysis = { workspace = true }
  solidcraft-geom = { workspace = true }
+ solidcraft-feature-forms = { workspace = true }
  solidcraft-sketch = { workspace = true }
- solidcraft-kernel = { workspace = true }
-@@ -90,6 +92,8 @@
+@@ -137,6 +139,8 @@
  # The engine's own tests may stop a plugin call's time-limit clock.
  craft-plugin = { workspace = true, features = ["test-support"] }
  solidcraft-profile = { workspace = true, features = ["enabled"] }
 +gendesign-service = { path = "../../gendesign/crates/service", features = ["exact-jacobian"] }
 +gendesign-artifacts = { workspace = true }
- # Model-cache tests also run in a source tarball build (no git commit).
- solidcraft-io = { workspace = true, features = ["dxf-legacy-baseline-tests", "trust-unknown-source"] }
+ # Export tests simulate portal destinations. Model-cache tests also run without a git commit.
+ solidcraft-io = { workspace = true, features = ["cadir", "dxf-legacy-baseline-tests", "test-support", "trust-unknown-source"] }
  # Normal CI exercises profiling assertions without enabling the production feature.
 --- a/crates/engine/src/cmd/mod.rs
 +++ b/crates/engine/src/cmd/mod.rs
@@ -840,18 +932,18 @@
  }
  
 +mod analysis;
- mod board_import;
- mod board_layers;
- mod bom;
-@@ -335,6 +336,7 @@
- pub mod sketch_selection;
- mod sketch_store;
+ pub(crate) mod annotation;
+ pub(crate) mod annotation_check;
+ pub(crate) mod annotation_mode;
+@@ -422,6 +423,7 @@
  mod socket_reach;
+ mod split_files;
+ pub mod state;
 +mod study;
  mod surface;
  mod surface_analysis;
- mod surface_boundary;
-@@ -758,6 +760,8 @@
+ pub use surface_analysis::ThicknessJob;
+@@ -942,6 +944,8 @@
      v.extend(board_import::COMMANDS.iter());
      v.extend(print_face::COMMANDS.iter());
      v.extend(metadata::COMMANDS.iter());
@@ -870,7 +962,7 @@
  pub mod batch_failing;
  pub mod batch_params;
  pub mod batch_preflight;
-@@ -63,6 +64,7 @@
+@@ -67,6 +68,7 @@
  pub mod snap;
  pub mod status_details;
  pub mod status_items;
@@ -878,7 +970,7 @@
  pub mod thumbnail;
  pub mod timing;
  pub mod title_block_text;
-@@ -925,6 +927,7 @@
+@@ -1259,6 +1261,7 @@
  pub struct Session {
      /// Active Forms draft. Idle sessions and their UI snapshots only reserve a pointer.
      pub forms_prototype: Option<Box<forms_prototype::Form>>,
@@ -886,15 +978,15 @@
      pub doc: Arc<Document>,
      pub model: Model,
      pub undo: Vec<Snapshot>,
-@@ -1758,6 +1761,7 @@
-             visibility,
+@@ -2497,6 +2500,7 @@
              camera: None,
+             render_camera: None,
              render_viewport: None,
 +            study: study::Runtime::new(),
              render_jobs: Default::default(),
              dimension_values: Default::default(),
              drawing_scenes: Default::default(),
-@@ -3650,6 +3654,7 @@
+@@ -4948,6 +4952,7 @@
          }
          // The command, the evaluation it causes and the refresh after it: one profiler span.
          let _span = solidcraft_profile::span("command", spec.id);
@@ -902,7 +994,7 @@
          let host_viewport = self.render_viewport.clone();
          let model_focus = self.model_focus;
          let host_jobs = self.render_jobs.host.clone();
-@@ -3830,6 +3835,9 @@
+@@ -5158,6 +5163,9 @@
          };
          // New/open/recover can replace the Session. Device ownership belongs to the host,
          // so its capability metadata survives those document lifecycle commands.
@@ -912,15 +1004,23 @@
          self.render_viewport = host_viewport;
          // Which workspace undoes what is the host's too, whichever design is open.
          self.model_focus = model_focus;
-@@ -4399,6 +4407,7 @@
-             visibility: self.visibility.clone(),
+@@ -5793,6 +5801,7 @@
              camera: self.camera,
+             render_camera: self.render_camera,
              render_viewport: self.render_viewport.clone(),
 +            study: self.study.scratch(),
              render_jobs: self.render_jobs.scratch(),
              // The open drawing's lines are the sheet page's: a copy for an export takes them
              // (`scratch_as_shown`), the many others never read them.
-@@ -5533,6 +5542,8 @@
+@@ -6019,6 +6028,7 @@
+             camera: None,
+             render_camera: None,
+             render_viewport: None,
++            study: self.study.scratch(),
+             render_jobs: Default::default(),
+             drawing_scenes: Default::default(),
+             saved_visibility: Default::default(),
+@@ -7398,6 +7408,8 @@
      let Document {
          load_warnings: _,
          newer_file: _,
@@ -929,30 +1029,30 @@
          render,
          format,
          format_pending,
-@@ -5583,6 +5594,8 @@
-     } = a;
+@@ -7463,6 +7475,8 @@
      *plugin_data == b.plugin_data
+         && *markup_images == b.markup_images
          && *linked_bodies_left_out == b.linked_bodies_left_out
 +        && *gendesign_analysis == b.gendesign_analysis
 +        && *gendesign_study == b.gendesign_study
+         && *container_generator == b.container_generator
+         && *kernel == b.kernel
          && *render == b.render
-         && *format == b.format
-         && *format_pending == b.format_pending
 --- a/crates/engine/src/schema/mod.rs
 +++ b/crates/engine/src/schema/mod.rs
-@@ -55,6 +55,7 @@
+@@ -56,6 +56,7 @@
  
  // The contracts, by command file.
  pub mod align;
 +pub mod analysis;
+ pub mod annotation;
  pub mod appearance;
- pub mod board_import;
- pub mod bom;
+ pub mod assemble_mode;
 --- a/crates/io/src/lib.rs
 +++ b/crates/io/src/lib.rs
-@@ -23,6 +23,7 @@
- mod e57;
+@@ -24,6 +24,7 @@
  mod excellon;
+ pub mod export_stamp;
  pub mod formats;
 +pub mod gendesign_capture;
  mod gerber;
@@ -968,7 +1068,7 @@
  use std::collections::{BTreeMap, HashMap};
  use std::fmt::Write as _;
  use std::io::{Cursor, Read, Write};
-@@ -132,23 +131,17 @@
+@@ -138,23 +137,17 @@
      (verts, tris)
  }
  
@@ -1001,7 +1101,7 @@
  pub fn weld_tagged_lines(
      positions: &[Vec3],
      triangles: &[[u32; 3]],
-@@ -156,305 +149,7 @@
+@@ -162,305 +155,7 @@
      eps: f64,
      lines: &[Vec<Vec3>],
  ) -> (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, Vec<Vec<u32>>) {
@@ -1308,7 +1408,7 @@
  }
  
  /// The model part's XML.
-@@ -1237,6 +932,7 @@
+@@ -1450,6 +1145,7 @@
  #[cfg(test)]
  pub(crate) mod tests {
      use super::*;
@@ -1316,7 +1416,7 @@
  
      fn tetra(name: &str) -> MeshObject {
          MeshObject {
-@@ -1959,6 +1655,38 @@
+@@ -2213,6 +1909,38 @@
          assert!(warnings.iter().any(|w| w.contains("too many triangles")), "{warnings:?}");
      }
  
@@ -1355,7 +1455,7 @@
      /// [`weld_tagged`] as it was before the open-side vertices were binned on a grid: every open
      /// side looks at every open-side vertex. The reference the grid's result must equal.
      fn weld_tagged_all_pairs(positions: &[Vec3], triangles: &[[u32; 3]], tags: &[u32], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>) {
-@@ -2001,7 +1729,7 @@
+@@ -2255,7 +1983,7 @@
                  (a != b && b != c && c != a).then_some(([a, b, c], tags.get(k).copied().unwrap_or(0)))
              })
              .unzip();
@@ -1364,7 +1464,7 @@
          // T-junctions: split open sides at open-side vertices lying on them.
          for _ in 0..8 {
              let mut half: HashMap<(u32, u32), usize> = HashMap::new();
-@@ -2069,7 +1797,7 @@
+@@ -2323,7 +2051,7 @@
              tags = next_tags;
          }
          // The folds are dropped after the search, the same way in both.
@@ -1373,14 +1473,14 @@
          (verts, tris, tags)
      }
  
---- a/crates/kernel/src/body.rs
-+++ b/crates/kernel/src/body.rs
-@@ -583,6 +583,16 @@
-     pub length: f64,
- }
+--- a/crates/kernel-solidcore/src/body.rs
++++ b/crates/kernel-solidcore/src/body.rs
+@@ -681,6 +681,16 @@
+ pub use solidcraft_kernel_api::body_values::{EdgeInfo, FaceInfo};
+ pub use solidcraft_kernel_api::look::{COLOUR_NAME_MAX, FacePaint, Paint, colour_name};
  
 +/// Native oriented line edge for non-admitting source-geometry diagnostics.
-+#[derive(Clone, Debug, Serialize)]
++#[derive(Clone, Debug, serde::Serialize)]
 +pub struct ResearchLineEdge {
 +    pub start: Vec3,
 +    pub end: Vec3,
@@ -1389,10 +1489,10 @@
 +    pub line_end: Vec3,
 +}
 +
- /// A B-rep face.
- #[derive(Clone, Debug, Serialize)]
- pub struct FaceInfo {
-@@ -1346,6 +1356,55 @@
+ /// How closely [`Body::mesh`] follows the exact surfaces, and the facet angle a viewport draws
+ /// at: the mesher's own (solidcore-tess).
+ pub use solidcore_tess::{DISPLAY_ANGLE, MeshTolerance};
+@@ -2070,6 +2080,55 @@
              | FaceSource::ShellPlanar { plane, .. } => Some(*plane),
              FaceSource::Imported { .. } => self.planar_face(index),
          }
@@ -1448,9 +1548,9 @@
      }
  
      /// Exact current planar surface for an explicitly fixed snapshot, without source lineage: the
-@@ -3632,3 +3691,34 @@
- fn members_closest(c: solidcore_ops::measure::MembersClosest) -> solidcraft_kernel_api::MembersClosest {
-     solidcraft_kernel_api::MembersClosest { distance: c.distance, from: c.from, to: c.to }
+@@ -5655,3 +5714,34 @@
+         }
+     }
  }
 +
 +#[cfg(test)]
@@ -1483,17 +1583,9 @@
 +        assert!((0..cylinder.face_count()).any(|i| cylinder.research_face_line_loops(i).is_none()));
 +    }
 +}
---- a/crates/kernel/src/lib.rs
-+++ b/crates/kernel/src/lib.rs
-@@ -108,6 +108,7 @@
- mod memory;
- mod mesh_cache;
- mod meshbody;
-+pub use solidcore_ops::mesh_weld;
- #[cfg(test)]
- mod modify_history_tests;
- mod native;
-@@ -172,6 +173,7 @@
+--- a/crates/kernel-solidcore/src/lib.rs
++++ b/crates/kernel-solidcore/src/lib.rs
+@@ -225,6 +225,7 @@
  mod step_in;
  mod step_out;
  mod stitch_split;
@@ -1501,17 +1593,25 @@
  mod surface_extend;
  mod surface_kind;
  mod surface_offset;
-@@ -265,6 +267,7 @@
+@@ -321,6 +322,7 @@
  pub use body::PointClass;
  pub use body::RayPick;
  pub use body::Refusal;
 +pub use body::ResearchLineEdge;
  pub use body::SeamExtreme;
  pub use body::SeamExtremes;
- pub use body::ShapeLimit;
+ pub use body::SectionNearest;
+@@ -591,6 +593,7 @@
+ pub use solidcore_ops::measure::rigid_pose_delta;
+ pub use solidcore_ops::measure::turn_to_parallel;
+ pub use solidcore_ops::measure::{Straight, StraightBy};
++pub use solidcore_ops::mesh_weld;
+ pub use solidcore_tess::DisplayGuide;
+ pub use solidcore_tess::DisplayGuidePoint;
+ pub use solidcore_tess::GuidedMesh;
 --- a/crates/look/icons/design/requested_icons.txt
 +++ b/crates/look/icons/design/requested_icons.txt
-@@ -379,6 +379,7 @@
+@@ -387,6 +387,7 @@
  status_error	false
  status_pin	false
  status_recovery	false
@@ -1521,17 +1621,17 @@
  style_shaded	false
 --- a/crates/ui-egui/Cargo.toml
 +++ b/crates/ui-egui/Cargo.toml
-@@ -24,6 +24,7 @@
- solidcraft-views = { workspace = true }
- solidcore-record = { workspace = true }
+@@ -45,6 +45,7 @@
  solidcraft-kernel = { workspace = true }
+ # Record value types (Vec3, ...) come through kernel-api (docs/design/kernel-layer.md §3).
+ solidcraft-kernel-api = { workspace = true }
 +gendesign-contracts = { workspace = true }
  solidcraft-engine = { workspace = true }
- solidcraft-control = { workspace = true }
- solidcraft-control-egui = { workspace = true }
+ solidcraft-engine-app = { workspace = true }
+ solidcraft-feature-forms = { workspace = true }
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -122,6 +122,8 @@
+@@ -138,6 +138,8 @@
  pub mod forms_prototype;
  pub use solidcraft_ui_kit::frame;
  pub mod frame_rate;
@@ -1540,7 +1640,7 @@
  pub mod gizmo;
  pub mod gpu;
  pub mod help;
-@@ -5145,6 +5147,7 @@
+@@ -5658,6 +5660,7 @@
          if resume_ui::is_long_pause(self.now, frame_time) {
              resume_ui::after_long_pause(ctx);
          }
@@ -1548,30 +1648,17 @@
          frame_watch::begin(self);
          refused_part::next_frame(self, ctx);
          gpu::tick_tessellation(self);
-@@ -5241,6 +5244,7 @@
+@@ -5774,6 +5777,7 @@
          workshop::tick(self, ctx);
-         if self.issue_report.draft.is_none() && self.file_picker.is_none() {
+         if fresh_input && self.issue_report.draft.is_none() && self.file_picker.is_none() {
              // Files dropped on the theme Import tile are themes (#8226).
 +            #[cfg(not(target_arch = "wasm32"))]
              prefs::take_theme_drops(self, ctx);
              // Files dropped on the agent chat attach to its next message instead.
              agent_chat::take_drops(self, ctx);
---- a/crates/ui-egui/src/move_preview.rs
-+++ b/crates/ui-egui/src/move_preview.rs
-@@ -13,9 +13,9 @@
- use std::sync::Arc;
- 
- use serde_json::Value;
--use solidcore_record::Vec3;
- use solidcraft_engine::doc::{Document, IDENTITY, Mat, apply_point, apply_vector, expr::Kind, mat_inverse, mat_mul, rigid};
- use solidcraft_engine::geom::{Aabb3, Mesh};
-+use solidcraft_kernel::api::Vec3;
- 
- use crate::{
-     SolveApp,
 --- a/crates/ui-egui/src/panel_runtime/app.rs
 +++ b/crates/ui-egui/src/panel_runtime/app.rs
-@@ -1789,11 +1789,14 @@
+@@ -1811,11 +1811,14 @@
      /// The caller keeps the app bar, ribbon, existing
      /// viewport/navigation and late feature/system overlays in their normal flow.
      pub(crate) fn universal_workspace_ui(&mut self, ui: &mut egui::Ui) {
@@ -1590,7 +1677,7 @@
          self.viewport.host_windows.get_or_insert_with(Vec::new);
 --- a/crates/ui-egui/src/prefs.rs
 +++ b/crates/ui-egui/src/prefs.rs
-@@ -3740,6 +3740,7 @@
+@@ -4022,6 +4022,7 @@
  }
  
  /// Files dropped on the theme Import tile are themes to import, not designs to open (#8226).
@@ -1600,8 +1687,8 @@
          return;
 --- a/crates/ui-egui/src/render_workspace_setups.rs
 +++ b/crates/ui-egui/src/render_workspace_setups.rs
-@@ -525,6 +525,8 @@
-         welds,
+@@ -536,6 +536,8 @@
+         bend_notes,
          visibility,
          plugin_data,
 +        gendesign_analysis,
@@ -1640,233 +1727,61 @@
  }
  
  pub fn raster(h: &mut Harness, textures: &HashMap<TextureId, ColorImage>, out: egui::FullOutput) -> image::RgbaImage {
---- a/crates/window-gpu/src/runner.rs
-+++ b/crates/window-gpu/src/runner.rs
-@@ -224,8 +224,16 @@
-             None => run_without_window(ctx, immediate),
-         }
-     });
--    let mut runner =
--        Runner { shared, app: None, create: Some(Box::new(create)), waker, saved_at: Instant::now(), error: None, reset: DeviceReset::default() };
-+    let mut runner = Runner {
-+        shared,
-+        app: None,
-+        create: Some(Box::new(create)),
-+        waker,
-+        saved_at: Instant::now(),
-+        error: None,
-+        reset: DeviceReset::default(),
-+        input: AppInput::default(),
-+    };
-     event_loop.run_app(&mut runner)?;
-     match runner.error.take() {
-         Some(error) => Err(error),
-@@ -634,6 +642,35 @@
-     drop(ctx.run_ui(raw, |ui| viewport_ui_cb(ui)));
- }
- 
-+/// Hook-generated input held across logic-only ticks until a painted UI pass consumes it.
-+#[derive(Default)]
-+struct AppInput {
-+    pending: egui::RawInput,
-+}
-+
-+impl AppInput {
-+    fn prepare(&mut self, app: &mut dyn App, ctx: &egui::Context, next: egui::RawInput) -> egui::RawInput {
-+        let mut input = std::mem::take(&mut self.pending);
-+        input.append(next);
-+        app.raw_input_hook(ctx, &mut input);
-+        input
-+    }
-+
-+    fn run_logic(&mut self, app: &mut dyn App, ctx: &egui::Context, frame: &Frame<'_>, next: egui::RawInput) -> egui::LogicOutput {
-+        let input = self.prepare(app, ctx, next);
-+        let output = ctx.run_logic(&input, |ctx| app.logic(ctx, frame));
-+        // Logic does not consume UI events. Keep everything the hook produced, as eframe
-+        // does, and prepend it to the next painted pass's window input.
-+        self.pending = input;
-+        if !self.pending.events.is_empty() {
-+            // The last queued release may have emptied the app's synthetic queue, so its
-+            // logic no longer asks for a repaint. This input still needs a UI pass.
-+            ctx.request_repaint();
-+        }
-+        output
-+    }
-+}
-+
- struct Runner<'a> {
-     shared: Rc<RefCell<Shared>>,
-     /// Made once the main window is up.
-@@ -646,6 +683,7 @@
-     error: Option<RunError>,
-     /// The app's requests for a new device ([`Created::reset`]).
-     reset: DeviceReset,
-+    input: AppInput,
- }
- 
- impl Runner<'_> {
-@@ -681,17 +719,16 @@
-         ctx.request_repaint();
-     }
- 
--    /// The app's logic alone, without painting: no input is taken, so the next pass still has it.
-+    /// The app's logic alone, without painting: input from the hook waits for the next UI pass.
-     fn run_logic(&mut self, event_loop: &ActiveEventLoop) {
-         let Some(app) = self.app.as_mut() else { return };
--        let (ctx, render_state, mut raw) = {
-+        let (ctx, render_state, raw) = {
-             let shared = self.shared.borrow();
-             let mut raw = egui::RawInput { viewport_id: ViewportId::ROOT, ..Default::default() };
-             raw.viewports = shared.viewports.iter().map(|(id, v)| (*id, v.info.clone())).collect();
-             (shared.ctx.clone(), shared.painter.render_state(), raw)
-         };
--        app.raw_input_hook(&ctx, &mut raw);
--        let output = ctx.run_logic(&raw, |ctx| app.logic(ctx, &Frame { render_state: render_state.as_ref() }));
-+        let output = self.input.run_logic(app.as_mut(), &ctx, &Frame { render_state: render_state.as_ref() }, raw);
-         let mut shared = self.shared.borrow_mut();
-         if let Some(viewport) = shared.viewports.get_mut(&ViewportId::ROOT)
-             && let (Some(window), Some(state)) = (viewport.window.clone(), viewport.state.as_mut())
-@@ -761,7 +798,7 @@
-         // No borrow is held here: immediate viewports shown by this pass take it.
-         let root = ui_cb.is_none();
-         if root {
--            app.raw_input_hook(&ctx, &mut input);
-+            input = self.input.prepare(app.as_mut(), &ctx, input);
-         }
-         let close_requested = root && input.viewport().close_requested();
-         let output = match &ui_cb {
-@@ -1037,6 +1074,89 @@
-         assert_eq!(new_surface(true, true), NewSurface::Drawn);
-     }
- 
-+    /// Control requests can wake several logic-only ticks between two real UI passes.
-+    /// Hook input (including the last release) must survive those ticks, in order and once.
-+    #[test]
-+    fn logic_only_ticks_keep_control_input_for_one_painted_click() {
-+        struct ClickApp {
-+            queued: std::collections::VecDeque<egui::Event>,
-+            clicks: usize,
-+            button: egui::Rect,
-+        }
-+        impl super::App for ClickApp {
-+            fn raw_input_hook(&mut self, _: &egui::Context, raw: &mut egui::RawInput) {
-+                if let Some(event) = self.queued.pop_front() {
-+                    raw.events.push(event);
-+                }
-+            }
-+            fn ui(&mut self, ui: &mut egui::Ui, _: &super::Frame<'_>) {
-+                if ui.put(self.button, egui::Button::new("Keep")).clicked() {
-+                    self.clicks += 1;
-+                }
-+            }
-+        }
-+        let ctx = egui::Context::default();
-+        let frame = super::Frame { render_state: None };
-+        let button = egui::Rect::from_min_size(egui::pos2(20.0, 20.0), egui::vec2(100.0, 30.0));
-+        let at = button.center();
-+        let input =
-+            || egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(320.0, 240.0))), ..Default::default() };
-+        let events = vec![
-+            egui::Event::PointerMoved(at),
-+            egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: true, modifiers: Default::default() },
-+            egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed: false, modifiers: Default::default() },
-+        ];
-+        let mut app = ClickApp { queued: Default::default(), clicks: 0, button };
-+        // First show the real widget, as the control channel's handles discover it.
-+        drop(ctx.run_ui(input(), |ui| super::App::ui(&mut app, ui, &frame)));
-+        app.queued.extend(events.clone());
-+        let mut pending = super::AppInput::default();
-+        for _ in 0..6 {
-+            drop(pending.run_logic(&mut app, &ctx, &frame, input()));
-+            assert_eq!(app.clicks, 0, "logic-only ticks never activate widgets");
-+        }
-+        let painted = pending.prepare(&mut app, &ctx, input());
-+        assert_eq!(painted.events, events, "read-only control wakes must not lose or reorder hook input");
-+        assert!(ctx.has_requested_repaint(), "even the last release asks for the painted pass that consumes it");
-+        drop(ctx.run_ui(painted, |ui| super::App::ui(&mut app, ui, &frame)));
-+        assert_eq!(app.clicks, 1, "the queued press and release reach the real button");
-+        let next = pending.prepare(&mut app, &ctx, input());
-+        assert!(next.events.is_empty(), "the painted pass consumes the retained input once");
-+        drop(ctx.run_ui(next, |ui| super::App::ui(&mut app, ui, &frame)));
-+        assert_eq!(app.clicks, 1);
-+    }
-+
-+    #[test]
-+    fn pending_hook_input_precedes_new_window_input_without_replaying_it() {
-+        struct HookApp;
-+        impl super::App for HookApp {
-+            fn raw_input_hook(&mut self, _: &egui::Context, raw: &mut egui::RawInput) {
-+                raw.events.push(egui::Event::Text("hook".into()));
-+            }
-+            fn ui(&mut self, _: &mut egui::Ui, _: &super::Frame<'_>) {}
-+        }
-+        let mut pending = super::AppInput { pending: egui::RawInput { events: vec![egui::Event::Text("retained".into())], ..Default::default() } };
-+        let next = egui::RawInput {
-+            events: vec![egui::Event::Text("window".into()), egui::Event::ModifiersChanged(egui::Modifiers::ALT)],
-+            focused: false,
-+            time: Some(2.0),
-+            ..Default::default()
-+        };
-+        let prepared = pending.prepare(&mut HookApp, &egui::Context::default(), next);
-+        assert_eq!(
-+            prepared.events,
-+            vec![
-+                egui::Event::Text("retained".into()),
-+                egui::Event::Text("window".into()),
-+                egui::Event::ModifiersChanged(egui::Modifiers::ALT),
-+                egui::Event::Text("hook".into()),
-+            ]
-+        );
-+        assert!(!prepared.focused, "the newest window state wins");
-+        assert_eq!(prepared.time, Some(2.0));
-+        assert!(pending.pending.events.is_empty(), "the next painted pass takes the retained input");
-+    }
-+
-     #[test]
-     fn a_repaint_asked_for_during_the_last_pass_still_paints() {
-         assert!(super::repaint_still_wanted(7, 7), "asked before the running pass ended");
---- a/solidcore/crates/solidcore-ops/src/lib.rs
-+++ b/solidcore/crates/solidcore-ops/src/lib.rs
-@@ -108,6 +108,8 @@
- pub mod measure;
- pub mod mesh;
- pub mod mesh_edit;
-+pub mod mesh_region;
-+pub mod mesh_weld;
- pub mod mid_joint;
- pub mod mid_sheet;
- pub mod morph;
---- a/solidcore/crates/solidcore/src/lib.rs
-+++ b/solidcore/crates/solidcore/src/lib.rs
-@@ -64,6 +64,8 @@
- pub mod line_split;
+--- a/solidcore/crates/solidcore-kernel/src/lib.rs
++++ b/solidcore/crates/solidcore-kernel/src/lib.rs
+@@ -57,6 +57,8 @@
+ pub mod intersect;
  pub mod mass;
  pub mod mesh_reduce;
 +pub mod mesh_region;
 +pub mod mesh_weld;
  pub mod nurbs;
  pub mod offset;
- pub mod plate_contact;
+ pub mod primitive;
+--- a/solidcore/crates/solidcore-ops/src/lib.rs
++++ b/solidcore/crates/solidcore-ops/src/lib.rs
+@@ -106,6 +106,8 @@
+ pub mod measure;
+ pub mod mesh_edit;
+ pub mod mesh_fit;
++pub mod mesh_region;
++pub mod mesh_weld;
+ pub mod mid_joint;
+ pub mod mid_sheet;
+ pub mod morph;
 --- a/xtask/app-geometry.txt
 +++ b/xtask/app-geometry.txt
-@@ -861,7 +861,6 @@
- crates/io/src/threemf.rs:indexed triangles
- crates/io/src/threemf.rs:parse_model triangles
- crates/io/src/threemf.rs:read_3mf triangles
--crates/io/src/threemf.rs:weld_tagged_lines dot
- crates/io/src/urdf.rs:append triangles
- crates/io/src/urdf.rs:inertial dot
- crates/io/src/urdf.rs:metres triangles
+@@ -1532,7 +1532,6 @@
+ crates/io/src/threemf.rs:indexed triangles=1
+ crates/io/src/threemf.rs:parse_model triangles=2
+ crates/io/src/threemf.rs:read_3mf triangles=1
+-crates/io/src/threemf.rs:weld_tagged_lines dot=2
+ crates/io/src/urdf.rs:append triangles=2
+ crates/io/src/urdf.rs:metres triangles=1
+ crates/io/src/urdf.rs:parts triangles=5
 --- a/xtask/src/layers.rs
 +++ b/xtask/src/layers.rs
-@@ -72,6 +72,7 @@
-     // the stable snapshot analysis tools read designs through (reads designs with io)
-     ("exchange", Class::Layer(3)),
-     ("engine", Class::Layer(4)),
+@@ -107,6 +107,7 @@
+     // every family to the engine for each program (solidcraft_engine_app::install)
+     ("engine-cam", Class::Layer(4)),
+     ("engine-app", Class::Layer(4)),
 +    ("gendesign-client", Class::Layer(5)),
      ("ui-egui", Class::Layer(5)),
      ("gpu", Class::Layer(5)),
      ("mcp", Class::Layer(5)),
+--- a/xtask/src/mesh_decisions.rs
++++ b/xtask/src/mesh_decisions.rs
+@@ -67,6 +67,10 @@
+     ("crates/kernel-solidcore/src/meshbody.rs", "mesh bodies"),
+     ("crates/kernel-solidcore/src/native/preview.rs", "a feature's preview mesh"),
+     ("crates/kernel-solidcore/src/polybool.rs", "mesh bodies: booleans of a body with a closed triangle mesh"),
++    (
++        "crates/kernel-solidcore/src/study_capture.rs",
++        "the explicit-chord surface mesh exported to the generative-design service, and the face regions labelled on that same export",
++    ),
+ ];
+ 
+ /// Functions, in modules that also decide geometry, whose job is the display mesh itself, a
 --- /dev/null
 +++ b/assets/locales/pending/gendesign-custom-material.json
 @@ -0,0 +1,146 @@
@@ -13908,7 +13823,7 @@
 +    }
 +}
 --- /dev/null
-+++ b/crates/kernel/src/study_capture.rs
++++ b/crates/kernel-solidcore/src/study_capture.rs
 @@ -0,0 +1,26 @@
 +//! Study capture orchestration: tessellate here, compute geometry in solidcore.
 +use crate::{Body, KernelError, MeshTolerance, Result};
@@ -16222,127 +16137,7 @@
 +    assert!(h.widget("CPU (automatic)").is_some());
 +}
 --- /dev/null
-+++ b/solidcore/crates/solidcore-ops/src/mesh_region.rs
-@@ -0,0 +1,62 @@
-+//! Portable-record adapters for kernel capture-surface and face-region operations.
-+use crate::{Error, Result};
-+pub use solidcore::mesh_region::{FaceRegion, FaceShape};
-+use solidcore_convert::{record_vec3, vec3};
-+use solidcore_record::Vec3;
-+
-+/// Recognize the selected patch of an already tessellated body.
-+pub fn face_selector(
-+    positions: &[Vec3],
-+    facets: &[[u32; 3]],
-+    tags: &[u32],
-+    mesh_body: bool,
-+    size: f64,
-+    face: Option<usize>,
-+    point: Option<[f64; 3]>,
-+    chord_mm: f64,
-+) -> Result<FaceRegion> {
-+    if positions.len() > 1_000_000 || facets.len() > 2_000_000 || facets.len() != tags.len() {
-+        return Err(Error::Refused {
-+            operation: "mesh_region",
-+            reason: "face mesh too large or untagged",
-+        });
-+    }
-+    let points: Vec<_> = positions.iter().copied().map(vec3).collect();
-+    solidcore::mesh_region::face_selector(
-+        &points, facets, tags, mesh_body, size, face, point, chord_mm,
-+    )
-+    .map_err(crate::error::status)
-+}
-+
-+/// Weld a complete face-tagged surface without losing its tags.
-+pub fn tagged_surface(
-+    positions: &[Vec3],
-+    facets: &[[u32; 3]],
-+    tags: &[u32],
-+    faces: usize,
-+    size: f64,
-+) -> Result<TaggedSurface> {
-+    if positions.len() > 1_000_000
-+        || facets.is_empty()
-+        || facets.len() > 2_000_000
-+        || facets.len() != tags.len()
-+    {
-+        return Err(Error::Refused {
-+            operation: "mesh_region",
-+            reason: "study tessellation tags or size invalid",
-+        });
-+    }
-+    let points: Vec<_> = positions.iter().copied().map(vec3).collect();
-+    let (points, facets, tags, faces) =
-+        solidcore::mesh_region::tagged_surface(&points, facets, tags, faces, size)
-+            .map_err(crate::error::status)?;
-+    Ok((
-+        points.into_iter().map(record_vec3).collect(),
-+        facets,
-+        tags,
-+        faces,
-+    ))
-+}
-+
-+/// Welded positions, facets, source face tags and total face count.
-+pub type TaggedSurface = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, u32);
---- /dev/null
-+++ b/solidcore/crates/solidcore-ops/src/mesh_weld.rs
-@@ -0,0 +1,52 @@
-+//! Tagged source/display mesh welding at the record boundary.
-+//!
-+//! Geometry is computed only by `solidcore::mesh_weld`; this layer copies vector fields
-+//! through `solidcore-convert` and forwards triangles, tags and polyline indices unchanged.
-+
-+use solidcore_convert::{record_vec3, vec3};
-+use solidcore_record::Vec3;
-+
-+/// Welded positions and triangles with one retained source tag per triangle.
-+pub type TaggedMesh = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>);
-+/// A tagged mesh and each supplied polyline's welded vertex indices.
-+pub type TaggedMeshLines = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, Vec<Vec<u32>>);
-+
-+/// Weld vertices and stitch open-side T-junctions, without source tags.
-+pub fn weld(positions: &[Vec3], triangles: &[[u32; 3]], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>) {
-+    let (positions, triangles, _) = weld_tagged(positions, triangles, &[], eps);
-+    (positions, triangles)
-+}
-+
-+/// Weld and stitch a mesh while retaining the source tag of each surviving or split triangle.
-+pub fn weld_tagged(
-+    positions: &[Vec3],
-+    triangles: &[[u32; 3]],
-+    tags: &[u32],
-+    eps: f64,
-+) -> TaggedMesh {
-+    let (positions, triangles, tags, _) = weld_tagged_lines(positions, triangles, tags, eps, &[]);
-+    (positions, triangles, tags)
-+}
-+
-+/// Weld and stitch a tagged mesh, carrying each supplied polyline through the same splits.
-+pub fn weld_tagged_lines(
-+    positions: &[Vec3],
-+    triangles: &[[u32; 3]],
-+    tags: &[u32],
-+    eps: f64,
-+    lines: &[Vec<Vec3>],
-+) -> TaggedMeshLines {
-+    let native = positions.iter().copied().map(vec3).collect::<Vec<_>>();
-+    let native_lines = lines
-+        .iter()
-+        .map(|line| line.iter().copied().map(vec3).collect())
-+        .collect::<Vec<_>>();
-+    let (positions, triangles, tags, paths) =
-+        solidcore::mesh_weld::weld_tagged_lines(&native, triangles, tags, eps, &native_lines);
-+    (
-+        positions.into_iter().map(record_vec3).collect(),
-+        triangles,
-+        tags,
-+        paths,
-+    )
-+}
---- /dev/null
-+++ b/solidcore/crates/solidcore/src/mesh_region.rs
++++ b/solidcore/crates/solidcore-kernel/src/mesh_region.rs
 @@ -0,0 +1,731 @@
 +//! Mesh regions for experimental study captures, evaluated on the exported tessellation.
 +//! These are tolerance-based selectors, not certified analytic B-rep definitions.
@@ -17076,7 +16871,7 @@
 +/// Welded positions, facets, source face tags and total face count.
 +pub type TaggedSurface = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, u32);
 --- /dev/null
-+++ b/solidcore/crates/solidcore/src/mesh_weld.rs
++++ b/solidcore/crates/solidcore-kernel/src/mesh_weld.rs
 @@ -0,0 +1,546 @@
 +//! Tagged mesh welding, fold cancellation and open-side T-junction stitching.
 +//!
@@ -17623,4 +17418,124 @@
 +        ));
 +        assert!(out.is_empty());
 +    }
++}
+--- /dev/null
++++ b/solidcore/crates/solidcore-ops/src/mesh_region.rs
+@@ -0,0 +1,62 @@
++//! Portable-record adapters for kernel capture-surface and face-region operations.
++use crate::{Error, Result};
++pub use solidcore::mesh_region::{FaceRegion, FaceShape};
++use solidcore_convert::{record_vec3, vec3};
++use solidcore_record::Vec3;
++
++/// Recognize the selected patch of an already tessellated body.
++pub fn face_selector(
++    positions: &[Vec3],
++    facets: &[[u32; 3]],
++    tags: &[u32],
++    mesh_body: bool,
++    size: f64,
++    face: Option<usize>,
++    point: Option<[f64; 3]>,
++    chord_mm: f64,
++) -> Result<FaceRegion> {
++    if positions.len() > 1_000_000 || facets.len() > 2_000_000 || facets.len() != tags.len() {
++        return Err(Error::Refused {
++            operation: "mesh_region",
++            reason: "face mesh too large or untagged",
++        });
++    }
++    let points: Vec<_> = positions.iter().copied().map(vec3).collect();
++    solidcore::mesh_region::face_selector(
++        &points, facets, tags, mesh_body, size, face, point, chord_mm,
++    )
++    .map_err(crate::error::status)
++}
++
++/// Weld a complete face-tagged surface without losing its tags.
++pub fn tagged_surface(
++    positions: &[Vec3],
++    facets: &[[u32; 3]],
++    tags: &[u32],
++    faces: usize,
++    size: f64,
++) -> Result<TaggedSurface> {
++    if positions.len() > 1_000_000
++        || facets.is_empty()
++        || facets.len() > 2_000_000
++        || facets.len() != tags.len()
++    {
++        return Err(Error::Refused {
++            operation: "mesh_region",
++            reason: "study tessellation tags or size invalid",
++        });
++    }
++    let points: Vec<_> = positions.iter().copied().map(vec3).collect();
++    let (points, facets, tags, faces) =
++        solidcore::mesh_region::tagged_surface(&points, facets, tags, faces, size)
++            .map_err(crate::error::status)?;
++    Ok((
++        points.into_iter().map(record_vec3).collect(),
++        facets,
++        tags,
++        faces,
++    ))
++}
++
++/// Welded positions, facets, source face tags and total face count.
++pub type TaggedSurface = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, u32);
+--- /dev/null
++++ b/solidcore/crates/solidcore-ops/src/mesh_weld.rs
+@@ -0,0 +1,52 @@
++//! Tagged source/display mesh welding at the record boundary.
++//!
++//! Geometry is computed only by `solidcore::mesh_weld`; this layer copies vector fields
++//! through `solidcore-convert` and forwards triangles, tags and polyline indices unchanged.
++
++use solidcore_convert::{record_vec3, vec3};
++use solidcore_record::Vec3;
++
++/// Welded positions and triangles with one retained source tag per triangle.
++pub type TaggedMesh = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>);
++/// A tagged mesh and each supplied polyline's welded vertex indices.
++pub type TaggedMeshLines = (Vec<Vec3>, Vec<[u32; 3]>, Vec<u32>, Vec<Vec<u32>>);
++
++/// Weld vertices and stitch open-side T-junctions, without source tags.
++pub fn weld(positions: &[Vec3], triangles: &[[u32; 3]], eps: f64) -> (Vec<Vec3>, Vec<[u32; 3]>) {
++    let (positions, triangles, _) = weld_tagged(positions, triangles, &[], eps);
++    (positions, triangles)
++}
++
++/// Weld and stitch a mesh while retaining the source tag of each surviving or split triangle.
++pub fn weld_tagged(
++    positions: &[Vec3],
++    triangles: &[[u32; 3]],
++    tags: &[u32],
++    eps: f64,
++) -> TaggedMesh {
++    let (positions, triangles, tags, _) = weld_tagged_lines(positions, triangles, tags, eps, &[]);
++    (positions, triangles, tags)
++}
++
++/// Weld and stitch a tagged mesh, carrying each supplied polyline through the same splits.
++pub fn weld_tagged_lines(
++    positions: &[Vec3],
++    triangles: &[[u32; 3]],
++    tags: &[u32],
++    eps: f64,
++    lines: &[Vec<Vec3>],
++) -> TaggedMeshLines {
++    let native = positions.iter().copied().map(vec3).collect::<Vec<_>>();
++    let native_lines = lines
++        .iter()
++        .map(|line| line.iter().copied().map(vec3).collect())
++        .collect::<Vec<_>>();
++    let (positions, triangles, tags, paths) =
++        solidcore::mesh_weld::weld_tagged_lines(&native, triangles, tags, eps, &native_lines);
++    (
++        positions.into_iter().map(record_vec3).collect(),
++        triangles,
++        tags,
++        paths,
++    )
 +}

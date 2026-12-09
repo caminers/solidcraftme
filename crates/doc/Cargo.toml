@@ -34,7 +34,6 @@ solidcraft-feature-drawing = { workspace = true }
 solidcraft-feature-plastic = { workspace = true }
 solidcraft-viewport = { workspace = true }
 solidcraft-color = { workspace = true }
-solidcraft-display-units = { workspace = true }
 gendesign-contracts = { workspace = true }
 solidcraft-geom = { workspace = true }
 solidcraft-feature-forms = { workspace = true }

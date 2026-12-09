@@ -4,8 +4,8 @@ from pathlib import Path
 import argparse,difflib,hashlib,json,shutil,tarfile
 import gendesign_source
 ROOT=Path(__file__).resolve().parents[1]
-REV='7591b9ff4822093d2040529072602266506ccfd0'
-SHA='071dddd5f91184cc21bf1b2f4f84f9e6a12592e31774a3ad806ae1e8006c7011'
+REV='8f18802984636b8e91717bbe6b7b601b969e6326'
+SHA='2ff6defd2ce5ff5da3f3e95d3efe6c3cef225edd047243e9ff220479bedb0a17'
 def main():
     p=argparse.ArgumentParser();p.add_argument('--archive',type=Path,required=True);p.add_argument('--host',type=Path,default=ROOT/'.work/solidcraft');a=p.parse_args();assert hashlib.sha256(a.archive.read_bytes()).hexdigest()==SHA
     host=a.host.resolve();overlay=ROOT/'integrations/solidcraft/overlay';patch=[];hashes={}

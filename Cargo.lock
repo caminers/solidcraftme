@@ -6588,7 +6588,6 @@ dependencies = [
  "sha2 0.10.9",
  "solidcraft-color",
  "solidcraft-derive",
- "solidcraft-display-units",
  "solidcraft-feature-cam",
  "solidcraft-feature-cell-grid",
  "solidcraft-feature-drawing",

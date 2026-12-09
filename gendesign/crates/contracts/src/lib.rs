@@ -21,7 +21,7 @@ use serde_json::Value;
 use sha2::{Digest, Sha256};
 
 pub const VERSION: u32 = 1;
-pub const HOST_COMMIT: &str = "7591b9ff4822093d2040529072602266506ccfd0";
+pub const HOST_COMMIT: &str = "8f18802984636b8e91717bbe6b7b601b969e6326";
 pub const MAX_ARTIFACT: usize = 32 * 1024 * 1024;
 /// Separate cap for versioned numerical-analysis artifacts (request inputs, native
 /// geometry/boundary evidence, worker mesh/field outputs and analysis bundle blobs).

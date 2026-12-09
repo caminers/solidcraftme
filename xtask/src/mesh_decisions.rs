@@ -67,6 +67,10 @@ pub const SKIPPED_MODULES: &[(&str, &str)] = &[
     ("crates/kernel-solidcore/src/meshbody.rs", "mesh bodies"),
     ("crates/kernel-solidcore/src/native/preview.rs", "a feature's preview mesh"),
     ("crates/kernel-solidcore/src/polybool.rs", "mesh bodies: booleans of a body with a closed triangle mesh"),
+    (
+        "crates/kernel-solidcore/src/study_capture.rs",
+        "the explicit-chord surface mesh exported to the generative-design service, and the face regions labelled on that same export",
+    ),
 ];
 
 /// Functions, in modules that also decide geometry, whose job is the display mesh itself, a
