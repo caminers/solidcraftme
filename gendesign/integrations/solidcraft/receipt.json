@@ -59,7 +59,7 @@
     "crates/engine/src/schema/analysis.rs": "18ebba80129da72b42b236613a8e93d7ffa1a6f063a730b3935e7fe8b7e414d8",
     "crates/engine/src/schema/mod.rs": "a425cfbe7e02cef4f8171a1000a1b62aa5a78be19b5da4ed69ff746fcd423638",
     "crates/engine/src/study.rs": "9d1ebae2611111195c6f64e626d3ca5a19170869d13139f5d9211c57a6c9538c",
-    "crates/gendesign-client/Cargo.toml": "21d58d996395cb39f0262b083bc5b6bda1e76116357df61cf332226da454ac0d",
+    "crates/gendesign-client/Cargo.toml": "ff8b540e4c10f5bce9a4edc644e9ef819bdf70ce146c5d14fa07c25ec1c89838",
     "crates/gendesign-client/examples/generation_workflow.rs": "cc37ef5c7319982ed684464d60cda666f71a1cfe3013e5fe20830c520868c64c",
     "crates/gendesign-client/examples/inprocess_research_summary.rs": "a5a7ed2328008af387d331e0d54838c8fa88e5d753c6f9e65f6ad7b94db3473c",
     "crates/gendesign-client/examples/live_research_workflow.rs": "d413624ce33b1d4543ef47082dec911276dfb8225f74d4ddbcc047e09b9b60a4",
@@ -1070,5 +1070,5 @@
     "scripts/verify-shear-swap-control.py": "c2e33696874f231b2c0110039fae8c07eb3156d96ddafa0fecf673fcda938dac"
   },
   "host_commit": "8f18802984636b8e91717bbe6b7b601b969e6326",
-  "patch_sha256": "bb7551db0e83ff0223372e6e9b31da5c13644e3489e75a7b0441f04f0544daa0"
+  "patch_sha256": "5aa876d0972d2af31c23a92077d1ebe0b9b84f0a48e7813ed61696de766d9718"
 }

@@ -12037,7 +12037,7 @@
 +}
 --- /dev/null
 +++ b/crates/gendesign-client/Cargo.toml
-@@ -0,0 +1,21 @@
+@@ -0,0 +1,23 @@
 +[package]
 +name = "solidcraft-gendesign-client"
 +description = "Native generative-design service transport for SolidCraft"
@@ -12057,8 +12057,10 @@
 +[dev-dependencies]
 +gendesign-service = { path = "../../gendesign/crates/service", features = ["exact-jacobian"] }
 +solidcraft-io = { workspace = true }
-+# The examples drive engine commands, so each installs every command family first.
-+solidcraft-engine-app = { workspace = true }
++# The examples drive engine commands: they install every command family first, and run them on
++# solidcore, which the workspace leaves off until a program turns it on.
++solidcraft-engine = { workspace = true, features = ["solidcore"] }
++solidcraft-engine-app = { workspace = true, features = ["solidcore"] }
 --- /dev/null
 +++ b/crates/gendesign-client/examples/generation_workflow.rs
 @@ -0,0 +1,180 @@
