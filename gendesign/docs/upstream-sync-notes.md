@@ -1103,3 +1103,103 @@ comparison cover 20,557 entries. The local daemon was updated after checking its
 idle catalog and backing up the database; state counts remain unchanged. The full
 upstream CI suite was not rerun, and these changes have not been committed or
 pushed.
+
+
+## 2026-12-09 — Upstream 0.59.0 reconciliation (14,246 commits)
+
+Merged upstream `8f18802984636b8e91717bbe6b7b601b969e6326` (SolidCraft **0.59.0**)
+into the isolated `gendesign-reconcile-20261209` branch. This is 14,246 commits
+(2,803 first-parent merges) after the previous pin `7591b9ff`, and the branch
+carries the 2026-11-30 capture/material increment, which was committed first as
+`2a8d293d`. The archive SHA-256 is
+`2ff6defd2ce5ff5da3f3e95d3efe6c3cef225edd047243e9ff220479bedb0a17`. The host pin,
+both archive pins, patch, host lockfile and receipt moved together. The merged
+lockfile is upstream's, plus only the integration's packages and its UUID
+resolution.
+
+Upstream restructured several areas the integration touches:
+
+- `solidcore` was split into sub-crates. Our `mesh_region` and `mesh_weld`
+  modules moved into `solidcore-kernel`, and the ops facade still re-exports them.
+- `crates/kernel` is now a router over `crates/kernel-solidcore`. The study
+  capture moved to `kernel-solidcore/src/study_capture.rs`. Its mesh-decision
+  exemption now names that path, described as the explicit-chord analysis export.
+  The ledger was not enlarged.
+- Command families are now installed by `solidcraft_engine_app::install()`, and
+  solidcore is behind a feature. Engine and `gendesign-client` examples now call
+  `install()`, and the client's examples turn solidcore on.
+- `ui-egui` builds one integration-test binary. `generative_boundary.rs` is wired
+  into it; before that it was silently not compiled.
+- The window runner's logic pass no longer calls the input hook, so our earlier
+  input workaround was dropped in favour of upstream's file.
+
+Three smaller fixes followed. The unused doc→display-units dependency was
+removed, because it changed the model-cache key coverage. Two English messages
+now use US spelling (Canceled, millimeters), as upstream's i18n check requires.
+The 55 `study.*` commands are now listed in `tests/kernel-cases/EXEMPT`, with
+where they are tested, as upstream's kernel-case coverage gate requires. They
+make no kernel geometry.
+
+The design format moved from `solidcraft/77` to **`solidcraft/85`**. The
+synthetic service fixture was reopened and recaptured by the new compiled host.
+Its source SHA-256 is now
+`abe223804a07f3da81edf5d77d66369e1a31b01f287888aa9548a988be0f5356`. The README
+describes this capture, and the old input is kept at
+`.work/reconcile-20261209/analysis-capture-before.json`.
+`SUPPORTED_HOST_COMMIT` stays at **`506f79c0`** (`/42` only), so current
+native preparation is unqualified. No retained capture or revision chain was
+retagged.
+
+**Validation** (evidence in `outputs/upstream-sync/reconcile-20261209/`; summary in [reconcile evidence](evidence/reconcile-20261209.json)):
+
+| Check | Result |
+|---|---|
+| Workspace and project checks | pass |
+| Structural `xtask` checks (lists, layers, app-geometry, mesh-decisions, ui-containers, skills) | pass; app-geometry has one upstream STALE note |
+| Formatting | pass |
+| Selected host Clippy and project Clippy, `-D warnings` | pass |
+| Host crate tests (doc, io, kernel-solidcore, kernel, window-gpu, gendesign-client) | pass, except 5 `kernel-solidcore` blend/corner-G2 failures that also fail on pristine upstream and are on its known-failing list |
+| Project suite, `--all-features --all-targets` | 406 passed, 0 failed, 65 ignored (11-30: 403 passed, same 65 ignored) |
+| Headless capture, solve, export and reconnect | pass |
+| CUDA service checks | all 10 pass |
+| Desktop GPU flow | all 7 checks pass; 90 GPU solves, 0 CPU |
+| Desktop missing-worker fallback | all 7 checks pass; 90 CPU solves |
+| Fresh archive and patch install | identical to the branch tree |
+
+Solve counts differ from 11-30 because the fixture's source spec differs.
+
+**Environment.** Running `cargo xtask ci` here needs `PYTHONNOUSERSITE=1`,
+because a stray user-site `tests` package shadows the repo's. It also needs a
+`TMPDIR` without dot-components, because the plugin sandbox refuses hidden
+paths. One CLI profile test,
+`run_results::a_profile_names_the_feature_and_step_part_of_each_span`, failed
+once under full CI. It hit a stored STEP import in the per-user import cache
+(`~/.local/share/solidcraft/imports`), which upstream tests share with the
+user's data. It passed twice in isolation, with a fresh cache and with the
+shared one. The integration does not touch STEP import.
+
+**Full upstream CI (`cargo xtask ci --base origin/main`) has not passed in one
+uninterrupted run on this machine.**
+
+- **Runs 1–2:** stopped by the environment problems above.
+- **Runs 3 and 5:** stopped by Claude Code under memory pressure, in the test step.
+  Run 5 had no failures up to that point.
+- **Runs 4 and 6:** passed steps 1–17 and ran all 117 test binaries. Every
+  failure outside upstream's known-failing list falls into one of two groups:
+  - Fixed: the two British spellings, which come from the integration.
+  - Load-sensitive upstream tests in files the integration does not change:
+    - the CLI profile span test (run 4);
+    - `sketch` `many_line_symmetries_solve_in_linear_time` (a wall-clock ratio);
+    - `ui-egui` `a_working_agent_shows_how_long_it_has_been_thinking`;
+    - `plugin_dialog_reopen_remembers_dragged_window_position`.
+
+  Each of these passed on its own on every rerun: the CLI test twice, the other
+  three three times each. Only one of the two runs failed each test.
+- **Inside the test step:** the wasm check (60 crates) and doc tests passed.
+- **Steps 19–21, run directly:** `i18n --check`, `plugin-examples` and
+  `web-offline-test` pass. `kernel-cases --coverage` failed until the exemption
+  above, and now passes.
+
+Without `cargo-nextest`, every test binary runs with libtest, with up to 119
+concurrent commands, which explains the load-sensitivity. Logs:
+`ci-run4.log`, `ci-run6.log`, `ci-tail-steps.log`.

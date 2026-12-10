@@ -1,0 +1,52 @@
+{
+  "archive_sha256": "2ff6defd2ce5ff5da3f3e95d3efe6c3cef225edd047243e9ff220479bedb0a17",
+  "current_host_native_codec_qualified": false,
+  "desktop_fallback_cpu_rhs": 90,
+  "desktop_gpu_cpu_rhs": 0,
+  "desktop_gpu_rhs": 90,
+  "fixture": {
+    "host_commit": "8f18802984636b8e91717bbe6b7b601b969e6326",
+    "scope": "synthetic fixture recaptured by current host; not native-codec qualification",
+    "source_format": "solidcraft/85",
+    "source_sha256": "abe223804a07f3da81edf5d77d66369e1a31b01f287888aa9548a988be0f5356",
+    "study_preserved": true
+  },
+  "full_upstream_ci": "no single uninterrupted green run: steps 1-17 pass; step 18 failures outside the known-failing list were two integration spellings (fixed) and four load-sensitive upstream tests in unchanged files that pass in isolation on every rerun; steps 19-21 run directly pass after the kernel-case exemptions",
+  "host_commit": "8f18802984636b8e91717bbe6b7b601b969e6326",
+  "host_version": "0.59.0",
+  "limitations": [
+    "current native geometry codec not requalified",
+    "synthetic numerical and integration tests; no new material, strength or physical print qualification",
+    "retained captures and revision chains not retagged",
+    "full upstream CI not green in one run on this machine (no cargo-nextest; memory pressure)"
+  ],
+  "load_sensitive_upstream_tests": [
+    "solidcraft-cli::integration::run_results::a_profile_names_the_feature_and_step_part_of_each_span",
+    "solidcraft-sketch::tests::many_line_symmetries_solve_in_linear_time",
+    "solidcraft-ui-egui::agent_chat::tests::a_working_agent_shows_how_long_it_has_been_thinking",
+    "solidcraft-ui-egui::plugin_menu::tests::plugin_dialog_reopen_remembers_dragged_window_position"
+  ],
+  "native_codec_commit": "506f79c0922c1c25d0b3159f2b42485a1f2bccdb",
+  "native_codec_format": "solidcraft/42",
+  "passed_checks": [
+    "workspace and project check",
+    "xtask lists, layers, app-geometry, mesh-decisions, ui-containers, skills, i18n, plugin-examples, web-offline-test, kernel-cases coverage",
+    "formatting",
+    "selected host and project all-target Clippy -D warnings",
+    "wasm32 check (60 crates) and doc tests",
+    "host crate tests with only upstream known failures",
+    "headless capture, mock solve, exact export and reconnect",
+    "ten CUDA service checks",
+    "desktop CUDA generation and import",
+    "desktop missing-worker CPU fallback and import",
+    "fresh archive install identical to the branch tree"
+  ],
+  "previous_fork_main": "3d706bceb21ca1e69fa986cd04e00b883e908bf4",
+  "previous_host_commit": "7591b9ff4822093d2040529072602266506ccfd0",
+  "project_tests": {
+    "failed": 0,
+    "ignored": 65,
+    "passed": 406
+  },
+  "upstream_commits_merged": 14246
+}

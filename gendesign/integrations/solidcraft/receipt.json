@@ -18,11 +18,11 @@
     "assets/locales/pending/generative-generation.json": "ccf852e8f638589f719b8e57f9f556c4c3e389b5adf624946f2be66f5e5f46ba",
     "assets/locales/pending/generative-limit-observation.json": "d1de0a28eccf4be5b8bd65e5d2fa5534c27b8e974dc4d9ed20ae36a29ddb471a",
     "assets/locales/pending/generative-material-comparison.json": "cd125c612238bc1c3588b07ce3c4cd128648a355bfe5aa70791b5ec7f50309c8",
-    "assets/locales/pending/generative-numerical-analysis.json": "ab7415d74e2551bf383d66a0919388bdddd8be5abc3a9d2c87026e1f7b569e99",
+    "assets/locales/pending/generative-numerical-analysis.json": "346dc0169df7ecd66e280e752ff9a76f6dab4dfd5ba66d8a69de48ffeb006a93",
     "assets/locales/pending/generative-preparation.json": "f3721f45bdbdf936c515aee1ac10619ae6b1e9154f7aa9494abda1bb3d48c1eb",
     "assets/locales/pending/generative-resource-limits.json": "45a702b64ad13ec7c683042e471c198824524e83ac52f540c4254b912740778d",
     "assets/locales/pending/generative-sealed-worker.json": "87ed3c50013918d51234340592e259b839daf09012d2e75c1745170cdef0f65e",
-    "assets/locales/pending/generative-study.json": "349940ad865c2895269faac16b21824564bb7524178ed57d0e84adc5586e8a1b",
+    "assets/locales/pending/generative-study.json": "6b056708e450d7302e159db7e2c8ba14d7d821a85a1019279ef0963efb9da5e7",
     "assets/locales/pending/generative-surface-history.json": "98f4e3c0659ac9418df5c155fcf4e4c235b268a240245f05b618c2cde27697e4",
     "assets/locales/pending/generative-surface-pairs.json": "49065579a2de6fbfa3636995b1c3b4a35a3f69a00626eda53428dcfa5b77c28d",
     "attribution/pending/gendesign-project.md": "791bd77e2ce6b6d7160017be68f868434c4368428cc788b9a3b4ae91f4806acf",
@@ -89,6 +89,7 @@
     "solidcore/crates/solidcore-ops/src/lib.rs": "831e1a1d0c3b7e415db0569eec68e0e594f60e060386fa069c25b2b127aafb4d",
     "solidcore/crates/solidcore-ops/src/mesh_region.rs": "22c8897a65bf27d8af8deb351674a97561158bca0955b8f0a0f8d118046e1d67",
     "solidcore/crates/solidcore-ops/src/mesh_weld.rs": "78d271527bd68e3f5f11e3be75ff3fd08ac2dd3c84e80d0366e84bb7ccadc289",
+    "tests/kernel-cases/EXEMPT": "db9db52deb2196882f5847f4eb788e0979667055a767ca4517d6238248dc9cc7",
     "xtask/app-geometry.txt": "de702b9fa3bf526e7dcfc0d66c38d6963bf1fa52b1bf956ba450e0ad8e2ab9b3",
     "xtask/src/layers.rs": "d956a130c967db11c5b47e9ff340fc86976319bbc40441610624bb4494507e6e",
     "xtask/src/mesh_decisions.rs": "6118406dde607b75f17c4af67021f573f4832c6aa78fd7fa72042591bc4614d9"
@@ -480,6 +481,7 @@
     "docs/evidence/public-execution-contracts-20261029.md": "fbfd7965d8652439bdd56a028ee5a10891f0448a1d472255fc92fb84be142fae",
     "docs/evidence/reconcile-20261129.json": "28b4d0d40de66ee4c7a6774b8c2eb69b5f26e8d52bfc39c480df04fffd51a5d7",
     "docs/evidence/reconcile-20261130.json": "a7b1acbfab1af24825130112d170516d0eace4b9bd739b8d87685c46a0fa633c",
+    "docs/evidence/reconcile-20261209.json": "bb111cb10389e75f7c78f64dc5659adf7fd8bf5c640907a1f70e1f561094bfed",
     "docs/evidence/runtime-source-audit-20261028.md": "209cbe2b88ab0be9af16f4b6f39302d611f1a110bec7671a26a4053e4c5868f0",
     "docs/evidence/runtime-source-preservation-20261029.md": "d86431b62bdf414d2094361b7bc4338826939aae1e1d80aac557da09ef634882",
     "docs/evidence/rust-global-median-20261029.md": "3c416454105a7c4365f692381088952ca25c6c908ecc89bc457ae86ebddea46e",
@@ -517,7 +519,7 @@
     "docs/stage-2-plan.md": "8bfa155dba9f305ab69e4449ebbce5f941677f03c0b2cc8b77f405f94c400d0c",
     "docs/stage-3-plan.md": "e9bf92e95468f56b68970fcb5488f4088417802fe3271647e4d0cbcdef7af39b",
     "docs/stage-4-multi-material.md": "390f92a24f6625fe9ec59d69d59bc65528d9937a06b2a608d29eb01c7cdc9e9f",
-    "docs/upstream-sync-notes.md": "dc66f0bd2be032859bf48f6c8e851343ae525ef4d99d739df60fdbe527a82714",
+    "docs/upstream-sync-notes.md": "38782d2c53a282cea367c8990332d47515a95ab684235b78c836669e9831d37e",
     "fdm-generative-design-outline.md": "13dceca4d1fc43077e2ecf71a6636d903bd9af300f59d5a04b31a693d4c97160",
     "rustfmt.toml": "7e1c845eb4c10735ee1060760592a18b47a53aaf45e63b7e0932c005b523a6ea",
     "schemas/analysis/v1/analysis_bundle.schema.json": "e2ab87de5617a3d6e082e22d513ba2318780c6b0d74fe6195e2cb78f878b0a35",
@@ -1070,5 +1072,5 @@
     "scripts/verify-shear-swap-control.py": "c2e33696874f231b2c0110039fae8c07eb3156d96ddafa0fecf673fcda938dac"
   },
   "host_commit": "8f18802984636b8e91717bbe6b7b601b969e6326",
-  "patch_sha256": "5aa876d0972d2af31c23a92077d1ebe0b9b84f0a48e7813ed61696de766d9718"
+  "patch_sha256": "0a0bc651f4959ad64c2b12ec3b91c3059df645b9f6f23e96d26cd86e5f4178d1"
 }
