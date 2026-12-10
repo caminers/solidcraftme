@@ -1203,3 +1203,9 @@ uninterrupted run on this machine.**
 Without `cargo-nextest`, every test binary runs with libtest, with up to 119
 concurrent commands, which explains the load-sensitivity. Logs:
 `ci-run4.log`, `ci-run6.log`, `ci-tail-steps.log`.
+
+A successful live check at 2026-12-10 05:06 UTC found upstream at
+`32188e23bd4153bc71d87da4bc659789c68a4ff6`, 552 commits past the validated
+`8f188029` pin. Fork main was still `3d706bce`, an ancestor of this branch, so
+publishing is a fast-forward. This publication keeps its validated pin. Reconcile
+the new drift in a later isolated pass.
