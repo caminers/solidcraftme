@@ -552,7 +552,8 @@ Add a test only when a real failure shows up.
 - STEP or B-rep output. Outcomes are mesh-only (STL/3MF). B-rep edits go on the
   preserved bodies before regenerating.
 - Slicer integration (Stage 4), hole or shrink compensation, automatic collars on
-  selected faces, tet meshing, level-set methods, multi-material and remote workers.
+  selected faces, tet meshing, level-set methods, multi-material (planned in
+  [stage-4-multi-material.md](stage-4-multi-material.md)) and remote workers.
 
 ## Risks
 
