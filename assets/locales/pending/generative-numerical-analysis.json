@@ -69,7 +69,7 @@
     "cmd.study.inspect_analysis_bundle": "Inspect Numerical Analysis Bundle",
     "cmd.study.inspect_analysis_field": "Inspect Numerical Analysis Field",
     "ui.gendesign.numerical.bundle": "Historical bundle folder",
-    "ui.gendesign.numerical.cancelled": "Cancelled",
+    "ui.gendesign.numerical.cancelled": "Canceled",
     "ui.gendesign.numerical.case": "Exact case name",
     "ui.gendesign.numerical.completed": "Completed",
     "ui.gendesign.numerical.displacement": "Displacement",
